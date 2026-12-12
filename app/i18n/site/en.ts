@@ -221,6 +221,22 @@ export const siteEn = {
       rows: ['Who is in session and who is arriving', 'The record with the plan, notes and payments', 'Call, message or book without going to the desk'],
       alts: ['My day in the team app, with takings and this week’s visits', 'Today’s calendar on the phone, each patient with their status', 'A patient record on the phone, with her care plan'],
     },
+    claude: {
+      h2: 'Ask Claude about your calendar',
+      lead: 'QuiroFlow is in Claude’s connector directory. Connect it with your QuiroFlow login and ask the way you would ask the front desk: who is coming tomorrow, what is free on Thursday or when a patient is next in.',
+      rows: ['Read-only: it never books, moves or cancels anything', 'It sees what your login sees, and the owner decides which roles may connect it', 'No clinical notes, documents or payments'],
+      link: 'How to connect it',
+      chat: {
+        title: 'Claude',
+        channel: 'QuiroFlow connector',
+        day: 'Today, 20:15',
+        question: 'Who am I seeing tomorrow morning? Any first visits?',
+        answer: ['Tomorrow morning you have 9 appointments. ', 'Two are first visits', ': Adrián S. at 9:45 and Ana P. at 12:45.'],
+        sources: ['Calendar', 'Patient records'],
+        reply: 'What is free on Thursday for an adjustment?',
+        input: 'Write to Claude',
+      },
+    },
     automations: {
       h2: 'Automations you build yourself',
       lead: 'You choose what starts it, such as an appointment the patient missed, and what happens next: messages, waits and a different path depending on the reply.',

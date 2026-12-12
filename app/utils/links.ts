@@ -15,3 +15,8 @@ export const SIGNUP_URL = 'https://app.quiroflow.com/signup'
 // never puts a "coming soon" box in front of a visitor. Set this to the
 // embed URL (YouTube/Vimeo player URL, not the watch page) to switch it on.
 export const PRODUCT_VIDEO_URL = ''
+
+// How a clinic connects QuiroFlow to Claude (or any MCP assistant): the
+// developer portal's guide, which also links the privacy terms. The directory
+// listing itself is claude.ai/directory/connectors/quiroflow.
+export const AI_ASSISTANTS_DOCS_URL = 'https://developers.quiroflow.com/ai-assistants'
