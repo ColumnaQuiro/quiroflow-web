@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BOOKING_URL } from '~/utils/links'
+import { AI_ASSISTANTS_DOCS_URL, BOOKING_URL } from '~/utils/links'
 import type { LocalisedText } from '~/composables/usePageSeo'
 
 // The homepage, redesigned on the kit (layouts/kit.vue). It is the summary:
@@ -67,6 +67,14 @@ usePageSeo({
     <KitStatement id="ficha" :copy="home.statement" />
     <KitHomeTeamApp />
     <KitHomeAutomations />
+    <KitSplitChat
+      id="claude"
+      :h2="home.claude.h2"
+      :lead="home.claude.lead"
+      :rows="home.claude.rows"
+      :link="{ href: AI_ASSISTANTS_DOCS_URL, label: home.claude.link }"
+      :chat="home.claude.chat"
+    />
     <KitHomeSpecialties />
     <KitHomeSwitch />
     <KitHomePricing />

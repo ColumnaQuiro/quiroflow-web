@@ -226,6 +226,22 @@ export const siteEs = {
       rows: ['Quién está en consulta y quién llega ahora', 'La ficha con su plan, sus notas y sus cobros', 'Llamar, escribir o reservar sin ir al ordenador'],
       alts: ['Mi día en la app del equipo, con los ingresos y las visitas de la semana', 'La agenda del día en el móvil, con cada paciente y su estado', 'La ficha de una paciente en el móvil, con su plan de cuidados'],
     },
+    claude: {
+      h2: 'Pregúntale a Claude por tu agenda',
+      lead: 'QuiroFlow está en el directorio de conectores de Claude. Lo conectas con tu usuario de QuiroFlow y le preguntas como a alguien de recepción: quién viene mañana, qué huecos quedan el jueves o cuándo vuelve un paciente.',
+      rows: ['Solo consulta: no reserva, no cambia ni cancela nada', 'Ve lo mismo que tu usuario, y el dueño decide qué roles pueden conectarlo', 'Sin notas clínicas, documentos ni pagos'],
+      link: 'Cómo conectarlo',
+      chat: {
+        title: 'Claude',
+        channel: 'Conector QuiroFlow',
+        day: 'Hoy, 20:15',
+        question: '¿A quién veo mañana por la mañana? ¿Hay alguna primera visita?',
+        answer: ['Mañana por la mañana tienes 9 citas. ', 'Dos son primeras visitas', ': Adrián S. a las 9:45 y Ana P. a las 12:45.'],
+        sources: ['Agenda', 'Fichas'],
+        reply: '¿Qué huecos quedan el jueves para un ajuste?',
+        input: 'Escribe a Claude',
+      },
+    },
     automations: {
       h2: 'Automatizaciones que montas tú',
       lead: 'Eliges qué la pone en marcha, como una cita a la que el paciente no vino, y qué pasa después: mensajes, esperas y un camino distinto según responda.',

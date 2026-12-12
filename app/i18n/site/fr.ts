@@ -221,6 +221,22 @@ export const siteFr = {
       rows: ['Qui est en séance et qui arrive', 'Le dossier avec le plan, les notes et les paiements', 'Appeler, écrire ou réserver sans aller à l’ordinateur'],
       alts: ['Ma journée dans l’app de l’équipe, avec le chiffre d’affaires et les séances de la semaine', 'L’agenda du jour sur le téléphone, chaque patient avec son statut', 'Le dossier d’une patiente sur le téléphone, avec son plan de soins'],
     },
+    claude: {
+      h2: 'Demandez à Claude ce que dit votre agenda',
+      lead: 'QuiroFlow figure dans l’annuaire des connecteurs de Claude. Vous le connectez avec votre identifiant QuiroFlow et vous lui posez vos questions comme à l’accueil : qui vient demain, quels créneaux restent jeudi ou quand revient un patient.',
+      rows: ['En lecture seule : il ne réserve, ne déplace et n’annule rien', 'Il voit ce que voit votre identifiant, et le titulaire choisit quels rôles peuvent le connecter', 'Ni notes cliniques, ni documents, ni paiements'],
+      link: 'Comment le connecter',
+      chat: {
+        title: 'Claude',
+        channel: 'Connecteur QuiroFlow',
+        day: 'Aujourd’hui, 20:15',
+        question: 'Qui je vois demain matin ? Il y a des premières consultations ?',
+        answer: ['Demain matin, vous avez 9 rendez-vous. ', 'Deux sont des premières consultations', ' : Adrián S. à 9:45 et Ana P. à 12:45.'],
+        sources: ['Agenda', 'Dossiers'],
+        reply: 'Quels créneaux restent jeudi pour un ajustement ?',
+        input: 'Écrire à Claude',
+      },
+    },
     automations: {
       h2: 'Des automatisations que vous créez',
       lead: 'Vous choisissez ce qui la déclenche, comme un rendez-vous manqué, et ce qui se passe ensuite : messages, attentes et un chemin différent selon la réponse.',
