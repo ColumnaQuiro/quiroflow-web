@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // Switching software in three steps, with the line drawing of papers and a
-// spreadsheet moving into a QuiroFlow record. No other program is named here.
+// spreadsheet moving into a QuiroFlow record. One line names the programs
+// QuiroFlow imports from directly.
 const c = useCopy()
 const s = computed(() => c('home.v2.switch'))
 const localePath = useLocalePath()
@@ -12,6 +13,7 @@ const localePath = useLocalePath()
       <div class="hs-panel__text">
         <h2 id="cam-h" class="hs-h2">{{ s.h2 }}</h2>
         <p class="hs-p">{{ s.lead }}</p>
+        <p class="hs-note">{{ s.from }}</p>
         <p><a class="link" :href="localePath('cambiar-de-programa')">{{ s.link }}</a></p>
         <svg class="hs-ill" viewBox="0 0 440 210" role="img" :aria-label="s.illAlt" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <g transform="rotate(-8 80 110)"><rect x="34" y="52" width="96" height="124" rx="8" fill="#fff" /><path d="M48 76h54M48 92h68M48 108h60M48 124h68M48 140h40" stroke="#C7CBF7" /></g>

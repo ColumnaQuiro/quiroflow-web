@@ -6,6 +6,10 @@ import { BOOKING_URL, SIGNUP_URL } from '~/utils/links'
 // (the day's calendar on a tablet, the patient app on a phone).
 const c = useCopy()
 const h = computed(() => c('home.v2.hero'))
+// Five notices around the screens, the kind the program raises during a day.
+// Invented people; decoration only, so hidden from screen readers and from
+// screens too narrow to hold them beside the calendar.
+const DOTS = ['#16A34A', '#4F46E5', '#D97706', '#0EA5E9', '#22252F']
 </script>
 
 <template>
@@ -26,6 +30,13 @@ const h = computed(() => c('home.v2.hero'))
       <div class="hs-stage hs-stage--hero">
         <img class="hs-tablet" src="/screens/tablet-dia.webp" :alt="h.alts[0]" width="1398" height="1053" fetchpriority="high">
         <img class="hs-phone hs-stage__phone" src="/screens/movil-paciente.webp" :alt="h.alts[1]" width="518" height="1110">
+        <div class="hs-notices" aria-hidden="true">
+          <div v-for="(n, i) in h.notices" :key="n[0]" class="hs-notice" :class="`hs-notice--${i + 1}`">
+            <p class="hs-notice__k"><span :style="{ background: DOTS[i] }" />{{ n[0] }}</p>
+            <p class="hs-notice__t">{{ n[1] }}</p>
+            <p class="hs-notice__s">{{ n[2] }}</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
