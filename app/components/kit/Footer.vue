@@ -59,10 +59,10 @@ const localeHref = (l: Locale) => switchLocalePath(l) || localePath('index', l)
           <div class="span-2 footer__col">
             <h3>{{ site.footer.clinics }}</h3>
             <ul>
-              <li><a :href="localePath('software-quiropractica')">{{ site.clinicsMenu.chiro[0] }}</a></li>
-              <li><a :href="localePath('software-fisioterapia')">{{ site.clinicsMenu.physio[0] }}</a></li>
-              <li><a :href="localePath('software-osteopatia')">{{ site.clinicsMenu.osteo[0] }}</a></li>
-              <li><a :href="localePath('software-podologia')">{{ site.clinicsMenu.podo[0] }}</a></li>
+              <li><a :href="localePath('software-quiropractica')">{{ site.footer.clinicLinks.chiro }}</a></li>
+              <li><a :href="localePath('software-fisioterapia')">{{ site.footer.clinicLinks.physio }}</a></li>
+              <li><a :href="localePath('software-osteopatia')">{{ site.footer.clinicLinks.osteo }}</a></li>
+              <li><a :href="localePath('software-podologia')">{{ site.footer.clinicLinks.podo }}</a></li>
             </ul>
           </div>
           <div class="span-2 footer__col">

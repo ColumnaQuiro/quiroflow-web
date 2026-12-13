@@ -62,6 +62,7 @@ export const siteEs = {
       lede: 'Software de gestión para clínicas de quiropráctica, fisioterapia, osteopatía y podología.',
       product: 'Producto',
       clinics: 'Clínicas',
+      clinicLinks: { chiro: 'Software para quiroprácticos', physio: 'Software para fisioterapeutas', osteo: 'Software para osteópatas', podo: 'Software para podólogos' },
       switch: 'Cambiar',
       company: 'Empresa',
       features: 'Funcionalidades',

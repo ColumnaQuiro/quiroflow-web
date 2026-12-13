@@ -57,6 +57,7 @@ export const siteFr = {
       lede: 'Logiciel de gestion pour cabinets de chiropraxie, kinésithérapie, ostéopathie et podologie.',
       product: 'Produit',
       clinics: 'Cabinets',
+      clinicLinks: { chiro: 'Logiciel pour chiropracteurs', physio: 'Logiciel pour kinésithérapeutes', osteo: 'Logiciel pour ostéopathes', podo: 'Logiciel pour podologues' },
       switch: 'Changer',
       company: 'Entreprise',
       features: 'Fonctionnalités',

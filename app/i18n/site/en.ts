@@ -57,6 +57,7 @@ export const siteEn = {
       lede: 'Practice management software for chiropractic, physiotherapy, osteopathy and podiatry clinics.',
       product: 'Product',
       clinics: 'Clinics',
+      clinicLinks: { chiro: 'Chiropractic software', physio: 'Physiotherapy software', osteo: 'Osteopathy software', podo: 'Podiatry software' },
       switch: 'Switch',
       company: 'Company',
       features: 'Features',
