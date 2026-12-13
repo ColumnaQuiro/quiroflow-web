@@ -57,6 +57,7 @@ export const siteFr = {
       lede: 'Logiciel de gestion pour cabinets de chiropraxie, kinésithérapie, ostéopathie et podologie.',
       product: 'Produit',
       clinics: 'Cabinets',
+      clinicLinks: { chiro: 'Logiciel pour chiropracteurs', physio: 'Logiciel pour kinésithérapeutes', osteo: 'Logiciel pour ostéopathes', podo: 'Logiciel pour podologues' },
       switch: 'Changer',
       company: 'Entreprise',
       features: 'Fonctionnalités',
@@ -78,6 +79,104 @@ export const siteFr = {
   },
 
   home: {
+    v2: {
+      hero: {
+        h1: 'Logiciel de gestion de cabinet : agenda, WhatsApp et factures dans un seul logiciel',
+        lead: 'Pour les cabinets de kinésithérapie, de chiropraxie, d’ostéopathie et de podologie. À partir de 45 € par mois et par praticien.',
+        checks: ['Rappels et messagerie WhatsApp inclus', 'Factures VeriFactu dans toutes les formules', 'Migration incluse, même depuis un tableur'],
+        cta: 'Essayer gratuitement 15 jours',
+        note: 'Sans carte bancaire · Migration incluse',
+        alts: ['La journée de tout le cabinet dans l’agenda QuiroFlow, une colonne par praticien', 'L’app patient avec le prochain rendez-vous et le forfait'],
+      },
+      facts: ['15 jours d’essai', 'Sans carte bancaire', 'Migration incluse', 'VeriFactu inclus', 'Données dans l’Union européenne'],
+      problems: {
+        h2: 'Votre cabinet vit entre l’agenda, WhatsApp et un tableur ?',
+        items: [
+          ['WhatsApp ne s’arrête jamais', 'Rendez-vous, changements et questions arrivent à toute heure, et y répondre prend du temps de consultation.'],
+          ['Des créneaux qui restent vides', 'Quelqu’un annule à la dernière minute et personne n’a le temps de proposer cette heure à un autre patient.'],
+          ['Forfaits et factures à la main', 'Séances notées sur papier, factures dans un autre logiciel et écarts en fin de mois.'],
+        ],
+      },
+      video: {
+        h2: 'Une journée au cabinet avec QuiroFlow, en 90 secondes',
+        label: 'Vidéo : une journée au cabinet avec QuiroFlow, de la réservation en ligne à la facture',
+      },
+      benefits: {
+        h2: 'Ce qui change avec un logiciel de gestion de cabinet',
+        items: [
+          ['Moins d’absences', 'Le patient confirme le rendez-vous depuis le rappel WhatsApp.'],
+          ['Des créneaux qui se remplissent', 'La liste d’attente reçoit le créneau annulé avec un lien pour le réserver.'],
+          ['WhatsApp répondu', 'La réceptionniste IA répond et réserve, y compris en dehors des horaires.'],
+          ['Des forfaits sans écarts', 'Chaque séance se déduit seule. Toute la famille peut partager un forfait.'],
+          ['Des factures en un clic', 'Avec leur QR et envoyées à l’AEAT à l’émission. VeriFactu n’est pas facturé à part.'],
+          ['Des patients qui ne se perdent pas', 'Il vous prévient quand un patient avec un plan de traitement ne vient plus.'],
+        ],
+      },
+      tabs: {
+        h2: 'Un logiciel pour cabinets avec tout ce qu’il vous faut',
+        label: 'Fonctions de QuiroFlow',
+        items: [
+          { label: 'Agenda en ligne', h3: 'Agenda en ligne pour cabinets : salles, statuts et liste d’attente', text: 'Vous voyez qui est arrivé, qui est en séance et qui est en caisse.', points: ['Salle ou table attribuée seule', 'Une liste d’attente qui remplit les créneaux', 'Réservation en ligne sur votre propre page'], link: 'Voir l’agenda', alt: 'La semaine complète de l’agenda dans QuiroFlow' },
+          { label: 'WhatsApp et réceptionniste IA', h3: 'Rappels WhatsApp et une réceptionniste IA', text: 'Elle répond avec vos tarifs et vos horaires, consulte l’agenda et réserve.', points: ['Des rappels que le patient confirme', 'Répond en dehors des horaires ou toute la journée', 'Elle n’annule pas de rendez-vous : elle le confie à une personne'], link: 'Voir la réceptionniste IA', alt: 'La messagerie WhatsApp avec une conversation menée par la réceptionniste IA' },
+          { label: 'Dossier patient', h3: 'Dossier patient numérique avec notes et formulaires signés', text: 'Créez vos propres notes cliniques, avec les champs que vous utilisez. Le patient signe ses formulaires sur son téléphone avant de venir.', points: ['Notes cliniques personnalisées : vos modèles et vos champs', 'Une note S/O/A/P prête à l’emploi', 'Consentement signé dans le dossier', 'Photos et documents joints'], link: 'Voir le dossier patient', alt: 'La note clinique d’une séance, rédigée sur un modèle' },
+          { label: 'Forfaits et paiements', h3: 'Forfaits de séances, abonnements et paiements', text: 'Chaque séance se déduit seule et la caisse du jour tombe juste.', points: ['Des forfaits partagés par la famille', 'Des abonnements prélevés seuls chaque mois', 'Carte, espèces et prélèvement'], link: 'Voir forfaits et paiements', alt: 'L’encaissement d’une séance et la réservation du prochain rendez-vous depuis le téléphone' },
+          { label: 'Facturation VeriFactu', h3: 'Facturation pour cabinets avec VeriFactu inclus', text: 'Chaque facture porte son QR et part à l’AEAT à l’émission.', points: ['Une facture avec son QR en un clic', 'Envoi à l’AEAT sans coût supplémentaire', 'Paiements et factures dans le même dossier'], link: 'Voir la facturation', alt: 'Les factures et les montants d’un patient dans l’app' },
+          { label: 'Automatisations', h3: 'Automatisations pour cabinets : des messages qui partent seuls', text: 'Vous choisissez quand et à qui ; QuiroFlow envoie le WhatsApp ou l’e-mail.', points: ['Faire revenir ceux qui ne viennent plus depuis des mois', 'Un message après la première séance et à l’anniversaire', 'Des campagnes e-mail à un groupe de patients'], link: 'Voir les automatisations', alt: 'L’éditeur d’automatisations avec un flux de messages et d’attentes' },
+          { label: 'Téléconsultation', h3: 'Téléconsultation depuis le rendez-vous', text: 'Le patient entre avec un lien, sans rien installer.', points: ['S’ouvre depuis le rendez-vous, sans autre logiciel', 'Reste dans le dossier comme une séance de plus', 'Pour les suivis et les séances à distance'], link: 'Voir toutes les fonctions', alt: 'Une téléconsultation ouverte depuis le rendez-vous' },
+          { label: 'App patient', h3: 'Une app pour les patients : rendez-vous, exercices et paiements', text: 'La même app pour iPhone et Android.', points: ['Ils confirment ou déplacent le rendez-vous', 'Ils cochent les exercices faits à la maison', 'Ils paient et téléchargent leurs factures'], link: 'Voir l’app patient', alt: 'L’app patient avec le plan, le forfait et l’historique' },
+        ],
+      },
+      more: {
+        h3: 'Et aussi',
+        items: [
+          ['Acquisition de patients', 'Les contacts de Facebook et d’Instagram arrivent seuls, avec leur suivi.'],
+          ['Plans de traitement et exercices', 'Séances prévues, vidéos pour la maison et alerte si le patient arrête.'],
+          ['Rapports', 'Caisse du jour, revenus, fidélisation et provenance de chaque patient.'],
+          ['Plusieurs sites et une équipe', 'Un agenda avec tous les cabinets et des droits par personne.'],
+          ['Analyse posturale', 'Des photos avec leurs points de repère et la comparaison entre deux dates.'],
+          ['Des attentions pour le patient', 'Le forfait dans Apple Wallet et Google Wallet, et des comptes famille dans l’app.'],
+        ],
+      },
+      phones: {
+        h2: 'Le cabinet sur le téléphone, pour l’équipe et pour le patient',
+        items: [
+          ['Votre journée', 'La prochaine séance et qui est arrivé.', 'L’écran Ma journée avec la prochaine séance et les rendez-vous du jour'],
+          ['Le dossier avec son plan', 'Séances faites, réservées et en retard.', 'Le dossier d’une patiente avec son plan de soins et ses séances'],
+          ['L’app patient', 'Son rendez-vous, son forfait et ses documents.', 'L’app patient avec le prochain rendez-vous et le forfait'],
+        ],
+      },
+      specialties: {
+        h2: 'Un logiciel pour chaque spécialité',
+        items: [
+          ['Logiciel de kinésithérapie', 'Une salle ou une table à chaque rendez-vous, des forfaits et des exercices pour la maison.'],
+          ['Logiciel pour chiropracteurs', 'Beaucoup de séances par jour et des plans de soins avec leur cadence.'],
+          ['Logiciel pour ostéopathes', 'Une anamnèse que le patient remplit sur son téléphone avant de venir.'],
+          ['Logiciel pour podologues', 'Photos de l’évolution dans le dossier et vente de produits avec stock.'],
+        ],
+      },
+      switch: {
+        h2: 'Changez de logiciel sans perdre vos dossiers',
+        lead: 'La migration est incluse. Nous importons patients, rendez-vous, paiements et notes, et vous pouvez relancer l’import sans rien dupliquer.',
+        link: 'Voir comment se passe le changement',
+        illAlt: 'Les papiers et le tableur de l’ancien logiciel passent dans le dossier QuiroFlow',
+        steps: [
+          ['1. Vous connectez ou exportez', 'Une connexion directe à votre logiciel actuel, ou un CSV ou un tableur.'],
+          ['2. Nous importons', 'Vous vérifiez le résultat avant de commencer à travailler.'],
+          ['3. Vous ouvrez lundi', 'Avec votre agenda, vos dossiers et vos forfaits déjà dedans.'],
+        ],
+      },
+      data: {
+        h2: 'Protection des données de santé : RGPD et serveurs dans l’UE',
+        items: [
+          ['Données dans l’Union européenne', 'Sur des serveurs européens, sauvegardés chaque jour.'],
+          ['Connexion en deux étapes', 'Et un journal de qui ouvre ou modifie chaque dossier.'],
+          ['Vos données sont à vous', 'Vous les emportez en CSV et PDF quand vous voulez, sans frais.'],
+        ],
+      },
+      cta: {
+        illAlt: 'Un agenda avec des rendez-vous confirmés et un message sur un téléphone',
+      },
+    },
     seoTitle: 'QuiroFlow — Logiciel de gestion pour cabinets',
     seoDescription: 'Agenda, réceptionniste IA sur WhatsApp, forfaits, facturation VeriFactu et app patient. Pour la chiropraxie, la kinésithérapie, l’ostéopathie et la podologie.',
     hero: {
@@ -265,7 +364,7 @@ export const siteFr = {
       },
     },
     pricing: {
-      h2: 'Tarifs par praticien',
+      h2: 'Combien coûte QuiroFlow',
       lead: 'Seuls les praticiens qui consultent comptent : l’accueil et l’administration ne paient pas, et les patients sont illimités. Prix mensuels, hors TVA.',
       annual: 'en annuel',
       tryPlan: 'Essayer',
@@ -277,15 +376,18 @@ export const siteFr = {
       },
     },
     faq: {
-      h2: 'Questions avant de changer',
+      h2: 'Questions fréquentes sur le logiciel de gestion de cabinet',
       lead: 'Si la vôtre n’y est pas, nous y répondons pendant une démo.',
       link: 'Réserver une démo de 30 minutes',
       items: [
-        { q: 'Où sont stockées les données de mes patients ?', a: 'Sur des serveurs dans l’Union européenne, sauvegardés chaque jour. Votre cabinet est responsable du traitement et QuiroFlow signe le contrat de sous-traitance.' },
-        { q: 'Puis-je récupérer mes données si je pars ?', a: 'Oui. Patients, rendez-vous, notes, formulaires et facturation s’exportent en CSV et PDF depuis votre compte, sans frais.' },
-        { q: 'Combien coûte la réceptionniste IA ?', a: '19 € par mois avec 1 000 réponses, ou incluse dans Practice et Clinic. Au-delà, 19 € les 1 000, uniquement celles utilisées.' },
-        { q: 'VeriFactu est-il payant ?', a: 'Non. Il est inclus dans toutes les formules, y compris pour l’envoi réel à l’AEAT.' },
+        { q: 'Qu’est-ce qu’un logiciel de gestion de cabinet ?', a: 'Un logiciel qui réunit l’agenda, le dossier patient, les paiements et la facturation d’un cabinet, pour ne plus les répartir entre le papier, un tableur et WhatsApp.' },
+        { q: 'Combien coûte un logiciel de gestion de cabinet ?', a: 'QuiroFlow démarre à 45 € par mois et par praticien, hors TVA, avec des patients illimités. L’accueil et l’administration ne paient pas.' },
         { q: 'Que comprend l’essai de 15 jours ?', a: 'Tout le produit, sans carte bancaire. Si vous restez, nous migrons vos données avant votre premier paiement.' },
+        { q: 'VeriFactu est-il payant ?', a: 'Non. Il est inclus dans toutes les formules, y compris pour l’envoi réel à l’AEAT.' },
+        { q: 'Puis-je reprendre mes patients depuis un autre logiciel ou un tableur ?', a: 'Oui. La migration est incluse, et vous pouvez relancer l’import sans rien dupliquer.' },
+        { q: 'Où sont stockées les données de mes patients ?', a: 'Sur des serveurs dans l’Union européenne, sauvegardés chaque jour. Votre cabinet est responsable du traitement et QuiroFlow signe le contrat de sous-traitance.' },
+        { q: 'Combien coûte la réceptionniste IA ?', a: '19 € par mois avec 1 000 réponses, ou incluse dans Growth, Practice et Clinic. Au-delà, 19 € les 1 000, uniquement celles utilisées.' },
+        { q: 'Est-ce que ça fonctionne sur téléphone et tablette ?', a: 'Oui. Il y a une app pour l’équipe et pour les patients, sur iPhone, iPad et Android.' },
       ],
     },
   },

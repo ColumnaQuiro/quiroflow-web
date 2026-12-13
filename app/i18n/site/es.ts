@@ -62,6 +62,7 @@ export const siteEs = {
       lede: 'Software de gestión para clínicas de quiropráctica, fisioterapia, osteopatía y podología.',
       product: 'Producto',
       clinics: 'Clínicas',
+      clinicLinks: { chiro: 'Software para quiroprácticos', physio: 'Software para fisioterapeutas', osteo: 'Software para osteópatas', podo: 'Software para podólogos' },
       switch: 'Cambiar',
       company: 'Empresa',
       features: 'Funcionalidades',
@@ -83,6 +84,104 @@ export const siteEs = {
   },
 
   home: {
+    v2: {
+      hero: {
+        h1: 'Software de gestión clínica: agenda, WhatsApp y facturas en un solo programa',
+        lead: 'Para clínicas de fisioterapia, quiropráctica, osteopatía y podología. Desde 45 € al mes por profesional.',
+        checks: ['Recordatorios y bandeja de WhatsApp incluidos', 'Facturas VeriFactu en todos los planes', 'Migración incluida, también desde un Excel'],
+        cta: 'Probar gratis 15 días',
+        note: 'Sin tarjeta · Migración incluida',
+        alts: ['La agenda del día de toda la clínica en QuiroFlow, con una columna por profesional', 'La app del paciente con su próxima cita y su bono'],
+      },
+      facts: ['15 días de prueba', 'Sin tarjeta', 'Migración incluida', 'VeriFactu incluido', 'Datos en la Unión Europea'],
+      problems: {
+        h2: '¿Tu clínica vive entre la agenda, el WhatsApp y un Excel?',
+        items: [
+          ['El WhatsApp no para', 'Citas, cambios y dudas entran a todas horas, y contestar quita tiempo de consulta.'],
+          ['Huecos que se quedan vacíos', 'Alguien cancela a última hora y nadie llega a ofrecer esa hora a otro paciente.'],
+          ['Bonos y facturas a mano', 'Sesiones apuntadas en papel, facturas en otro programa y descuadres a final de mes.'],
+        ],
+      },
+      video: {
+        h2: 'Un día de clínica con QuiroFlow, en 90 segundos',
+        label: 'Vídeo: un día de clínica con QuiroFlow, de la reserva online a la factura',
+      },
+      benefits: {
+        h2: 'Lo que cambia con un programa de gestión de clínicas',
+        items: [
+          ['Menos ausencias', 'El paciente confirma la cita desde el recordatorio de WhatsApp.'],
+          ['Huecos que se rellenan', 'La lista de espera recibe el hueco cancelado con un enlace para reservarlo.'],
+          ['WhatsApp contestado', 'La recepcionista con IA responde y reserva, también fuera de horario.'],
+          ['Bonos sin descuadres', 'Cada sesión se descuenta sola. Un bono lo puede usar toda la familia.'],
+          ['Facturas en un clic', 'Con su QR y enviadas a la AEAT al emitirlas. VeriFactu no se paga aparte.'],
+          ['Pacientes que no se pierden', 'Te avisa cuando alguien con plan de tratamiento deja de venir.'],
+        ],
+      },
+      tabs: {
+        h2: 'Un software para clínicas con todo lo que necesitas',
+        label: 'Funciones de QuiroFlow',
+        items: [
+          { label: 'Agenda online', h3: 'Agenda online para clínicas: salas, estados y lista de espera', text: 'Ves quién ha llegado, quién está en sesión y quién en caja.', points: ['Sala o camilla asignada sola', 'Lista de espera que rellena los huecos', 'Reserva online en tu propia página'], link: 'Ver la agenda', alt: 'La semana completa de la agenda en QuiroFlow' },
+          { label: 'WhatsApp y recepcionista IA', h3: 'Recordatorios por WhatsApp y una recepcionista con IA', text: 'Responde con tus precios y horarios, mira la agenda y reserva.', points: ['Recordatorios que el paciente confirma', 'Contesta fuera de horario o todo el día', 'No cancela citas: eso lo pasa a una persona'], link: 'Ver la recepcionista con IA', alt: 'La bandeja de WhatsApp con una conversación llevada por la recepcionista con IA' },
+          { label: 'Historia clínica', h3: 'Historia clínica digital con notas y formularios firmados', text: 'Crea tus propias notas clínicas, con los campos que usas tú. El paciente firma sus formularios en el móvil antes de venir.', points: ['Notas clínicas personalizadas: tus plantillas y tus campos', 'Nota S/O/A/P lista para usar', 'Consentimiento firmado en la ficha', 'Fotos y documentos adjuntos'], link: 'Ver la historia clínica', alt: 'La nota clínica de una visita, escrita sobre una plantilla' },
+          { label: 'Bonos y cobros', h3: 'Bonos de sesiones, membresías y cobros', text: 'Cada sesión se descuenta sola y la caja del día cuadra.', points: ['Bonos compartidos por la familia', 'Membresías que se cobran solas cada mes', 'Tarjeta, efectivo y domiciliación'], link: 'Ver bonos y cobros', alt: 'El cobro de una visita y la reserva de la próxima cita desde el móvil' },
+          { label: 'Facturación VeriFactu', h3: 'Facturación para clínicas con VeriFactu incluido', text: 'Cada factura sale con su QR y se envía a la AEAT al emitirla.', points: ['Factura con su QR en un clic', 'Envío a la AEAT sin coste añadido', 'Cobros y facturas en la misma ficha'], link: 'Ver la facturación', alt: 'Las facturas y los cargos de un paciente en la app' },
+          { label: 'Automatizaciones', h3: 'Automatizaciones para clínicas: mensajes que salen solos', text: 'Eliges cuándo y a quién; QuiroFlow envía el WhatsApp o el email.', points: ['Recuperar a quien lleva meses sin venir', 'Mensaje tras la primera visita y en el cumpleaños', 'Campañas por email a un grupo de pacientes'], link: 'Ver las automatizaciones', alt: 'El editor de automatizaciones con un flujo de mensajes y esperas' },
+          { label: 'Videoconsulta', h3: 'Videoconsulta desde la propia cita', text: 'El paciente entra con un enlace, sin instalar nada.', points: ['Se abre desde la cita, sin otro programa', 'Queda en la ficha como una visita más', 'Para seguimientos y sesiones a distancia'], link: 'Ver todas las funciones', alt: 'Una videoconsulta abierta desde la cita' },
+          { label: 'App del paciente', h3: 'App para pacientes: citas, ejercicios y pagos', text: 'La misma app para iPhone y Android.', points: ['Confirman o cambian la cita', 'Marcan los ejercicios que hacen en casa', 'Pagan y descargan sus facturas'], link: 'Ver la app del paciente', alt: 'La app del paciente con su plan, su bono y su historial' },
+        ],
+      },
+      more: {
+        h3: 'Y además',
+        items: [
+          ['Captación de pacientes', 'Los contactos de Facebook e Instagram entran solos, con su seguimiento.'],
+          ['Planes de tratamiento y ejercicios', 'Visitas previstas, vídeos para casa y aviso si el paciente lo deja.'],
+          ['Informes', 'Caja del día, ingresos, retención y de dónde llega cada paciente.'],
+          ['Varias sedes y equipo', 'Una agenda con todas las clínicas y permisos por persona.'],
+          ['Análisis postural', 'Fotos con sus puntos de referencia y la comparación entre dos fechas.'],
+          ['Detalles para el paciente', 'Bono en Apple Wallet y Google Wallet, y cuentas de familia en la app.'],
+        ],
+      },
+      phones: {
+        h2: 'La clínica en el móvil, para el equipo y para el paciente',
+        items: [
+          ['Tu día', 'La siguiente visita y quién ha llegado.', 'La pantalla Mi día con la siguiente visita y las citas de hoy'],
+          ['La ficha con su plan', 'Visitas hechas, reservadas y con retraso.', 'La ficha de una paciente con su plan de cuidados y sus visitas'],
+          ['La app del paciente', 'Su cita, su bono y sus documentos.', 'La app del paciente con su próxima cita y su bono'],
+        ],
+      },
+      specialties: {
+        h2: 'Un software para cada especialidad',
+        items: [
+          ['Software de fisioterapia', 'Box o camilla en cada cita, bonos y ejercicios para casa.'],
+          ['Software para quiroprácticos', 'Muchas visitas al día y planes de cuidado con su cadencia.'],
+          ['Software para osteópatas', 'Anamnesis que el paciente rellena en el móvil antes de venir.'],
+          ['Software para podólogos', 'Fotos de la evolución en la ficha y venta de productos con stock.'],
+        ],
+      },
+      switch: {
+        h2: 'Cambia de programa sin perder historiales',
+        lead: 'La migración va incluida. Importamos pacientes, citas, pagos y notas, y puedes repetir la importación sin duplicar nada.',
+        link: 'Ver cómo funciona el cambio',
+        illAlt: 'Los papeles y la hoja de cálculo del programa anterior pasan a la ficha de QuiroFlow',
+        steps: [
+          ['1. Conectas o exportas', 'Conexión directa con tu programa actual, o un CSV o un Excel.'],
+          ['2. Importamos', 'Revisas el resultado antes de empezar a trabajar.'],
+          ['3. Abres el lunes', 'Con tu agenda, tus fichas y tus bonos ya dentro.'],
+        ],
+      },
+      data: {
+        h2: 'Protección de datos de salud: RGPD y servidores en la UE',
+        items: [
+          ['Datos en la Unión Europea', 'En servidores europeos y con copia diaria.'],
+          ['Acceso en dos pasos', 'Y un registro de quién abre o cambia cada ficha.'],
+          ['Tus datos son tuyos', 'Te los llevas en CSV y PDF cuando quieras, sin coste.'],
+        ],
+      },
+      cta: {
+        illAlt: 'Una agenda con citas confirmadas y un mensaje en el móvil',
+      },
+    },
     seoTitle: 'QuiroFlow — Software de gestión para clínicas',
     seoDescription: 'Agenda, recepcionista con IA en WhatsApp, bonos, facturación VeriFactu y app para pacientes. Para quiropráctica, fisioterapia, osteopatía y podología.',
     hero: {
@@ -270,11 +369,11 @@ export const siteEs = {
       },
     },
     pricing: {
-      h2: 'Precios por profesional',
+      h2: 'Cuánto cuesta QuiroFlow',
       lead: 'Solo cuenta quien pasa consulta: recepción y administración no pagan, y los pacientes son ilimitados. Precios al mes, sin IVA.',
       annual: 'con pago anual',
       tryPlan: 'Probar',
-      link: 'Ver precios, extras y Enterprise',
+      link: 'Ver planes, precios y extras',
       checks: {
         solo: ['Agenda con sala asignada sola', 'WhatsApp: bandeja y recordatorios', 'Lista de espera y avisos de plan', 'Facturación, pagos y bonos', 'App para equipo y pacientes'],
         practice: ['Todo lo de Solo', 'Recepcionista con IA incluida', 'Leads de Facebook e Instagram', 'Reseñas de Google tras la visita', 'Informes de PVA, retención y conversión'],
@@ -282,15 +381,18 @@ export const siteEs = {
       },
     },
     faq: {
-      h2: 'Preguntas antes de cambiar',
+      h2: 'Preguntas frecuentes sobre el software de gestión clínica',
       lead: 'Si la tuya no está, te la contestamos en una demo.',
       link: 'Reservar una demo de 30 minutos',
       items: [
-        { q: '¿Dónde se guardan los datos de mis pacientes?', a: 'En servidores dentro de la Unión Europea, con copia diaria. Tu clínica es la responsable y QuiroFlow firma el contrato de encargado del tratamiento.' },
-        { q: '¿Puedo llevarme mis datos si me voy?', a: 'Sí. Pacientes, citas, notas, formularios y facturación se exportan en CSV y PDF desde tu cuenta, sin coste.' },
-        { q: '¿Cuánto cuesta la recepcionista con IA?', a: '19 € al mes con 1.000 respuestas, o incluida en Practice y Clinic. Las de más, a 19 € cada 1.000, solo las que uses.' },
-        { q: '¿Cuesta algo VeriFactu?', a: 'No. Está incluido en todos los planes, también cuando envías de verdad a la AEAT.' },
+        { q: '¿Qué es un software de gestión clínica?', a: 'Un programa que reúne la agenda, la ficha del paciente, los cobros y la facturación de una clínica, para no repartirlos entre papel, Excel y WhatsApp.' },
+        { q: '¿Cuánto cuesta un programa de gestión para clínicas?', a: 'QuiroFlow cuesta desde 45 € al mes por profesional, sin IVA, con pacientes ilimitados. Recepción y administración no pagan.' },
         { q: '¿Qué incluye la prueba de 15 días?', a: 'El producto entero, sin tarjeta. Si te quedas, migramos tus datos antes de que empieces a pagar.' },
+        { q: '¿Cuesta algo VeriFactu?', a: 'No. Está incluido en todos los planes, también cuando envías de verdad a la AEAT.' },
+        { q: '¿Puedo traer mis pacientes desde otro programa o un Excel?', a: 'Sí. La migración va incluida, y puedes repetir la importación sin que se duplique nada.' },
+        { q: '¿Dónde se guardan los datos de mis pacientes?', a: 'En servidores dentro de la Unión Europea, con copia diaria. Tu clínica es la responsable y QuiroFlow firma el contrato de encargado del tratamiento.' },
+        { q: '¿Cuánto cuesta la recepcionista con IA?', a: '19 € al mes con 1.000 respuestas, o incluida en Growth, Practice y Clinic. Las de más, a 19 € cada 1.000, solo las que uses.' },
+        { q: '¿Funciona en móvil y tablet?', a: 'Sí. Hay app para el equipo y para los pacientes, en iPhone, iPad y Android.' },
       ],
     },
   },

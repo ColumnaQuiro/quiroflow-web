@@ -57,6 +57,7 @@ export const siteEn = {
       lede: 'Practice management software for chiropractic, physiotherapy, osteopathy and podiatry clinics.',
       product: 'Product',
       clinics: 'Clinics',
+      clinicLinks: { chiro: 'Chiropractic software', physio: 'Physiotherapy software', osteo: 'Osteopathy software', podo: 'Podiatry software' },
       switch: 'Switch',
       company: 'Company',
       features: 'Features',
@@ -78,6 +79,104 @@ export const siteEn = {
   },
 
   home: {
+    v2: {
+      hero: {
+        h1: 'Practice management software: calendar, WhatsApp and invoices in one program',
+        lead: 'For physiotherapy, chiropractic, osteopathy and podiatry clinics. From €45 a month per practitioner.',
+        checks: ['WhatsApp reminders and inbox included', 'VeriFactu invoices in every plan', 'Migration included, also from a spreadsheet'],
+        cta: 'Try it free for 15 days',
+        note: 'No card · Migration included',
+        alts: ['The whole clinic’s day in the QuiroFlow calendar, one column per practitioner', 'The patient app with the next appointment and the package'],
+      },
+      facts: ['15-day trial', 'No card', 'Migration included', 'VeriFactu included', 'Data in the European Union'],
+      problems: {
+        h2: 'Does your clinic live between the calendar, WhatsApp and a spreadsheet?',
+        items: [
+          ['WhatsApp never stops', 'Bookings, changes and questions come in at all hours, and answering takes time away from patients.'],
+          ['Slots left empty', 'Someone cancels at the last minute and nobody gets to offer that time to another patient.'],
+          ['Packages and invoices by hand', 'Sessions noted on paper, invoices in another program and totals that do not match at month end.'],
+        ],
+      },
+      video: {
+        h2: 'A day at the clinic with QuiroFlow, in 90 seconds',
+        label: 'Video: a day at the clinic with QuiroFlow, from the online booking to the invoice',
+      },
+      benefits: {
+        h2: 'What changes with clinic management software',
+        items: [
+          ['Fewer no-shows', 'The patient confirms the appointment from the WhatsApp reminder.'],
+          ['Slots that fill again', 'The waitlist gets the cancelled slot with a link to book it.'],
+          ['WhatsApp answered', 'The AI receptionist replies and books, also out of hours.'],
+          ['Packages that add up', 'Each session is deducted for you. A whole family can share one package.'],
+          ['Invoices in one click', 'With their QR code and sent to the AEAT when issued. VeriFactu costs nothing extra.'],
+          ['Patients who do not drift away', 'It tells you when someone on a treatment plan stops coming.'],
+        ],
+      },
+      tabs: {
+        h2: 'Software for clinics with everything you need',
+        label: 'QuiroFlow features',
+        items: [
+          { label: 'Online calendar', h3: 'Online calendar for clinics: rooms, statuses and waitlist', text: 'You see who has arrived, who is in session and who is at the till.', points: ['Room or table assigned for you', 'A waitlist that fills the gaps', 'Online booking on your own page'], link: 'See the calendar', alt: 'A full week of the calendar in QuiroFlow' },
+          { label: 'WhatsApp and AI receptionist', h3: 'WhatsApp reminders and an AI receptionist', text: 'It answers with your prices and hours, checks the calendar and books.', points: ['Reminders the patient confirms', 'Answers out of hours or all day', 'It does not cancel appointments: it hands that to a person'], link: 'See the AI receptionist', alt: 'The WhatsApp inbox with a conversation handled by the AI receptionist' },
+          { label: 'Clinical records', h3: 'Digital clinical records with notes and signed forms', text: 'Build your own clinical notes, with the fields you use. The patient signs the forms on their phone before coming.', points: ['Custom clinical notes: your templates and your fields', 'A SOAP note ready to use', 'Signed consent in the record', 'Photos and documents attached'], link: 'See clinical records', alt: 'The clinical note of a visit, written on a template' },
+          { label: 'Packages and payments', h3: 'Session packages, memberships and payments', text: 'Each session is deducted for you and the day’s takings add up.', points: ['Packages shared by the family', 'Memberships charged each month on their own', 'Card, cash and direct debit'], link: 'See packages and payments', alt: 'Charging a visit and booking the next appointment from the phone' },
+          { label: 'VeriFactu invoicing', h3: 'Invoicing for clinics with VeriFactu included', text: 'Every invoice carries its QR code and goes to the AEAT when issued.', points: ['An invoice with its QR in one click', 'Sent to the AEAT at no extra cost', 'Payments and invoices in the same record'], link: 'See invoicing', alt: 'A patient’s invoices and charges in the app' },
+          { label: 'Automations', h3: 'Automations for clinics: messages that go out on their own', text: 'You choose when and to whom; QuiroFlow sends the WhatsApp or the email.', points: ['Win back people who have not come for months', 'A message after the first visit and on birthdays', 'Email campaigns to a group of patients'], link: 'See automations', alt: 'The automation editor with a flow of messages and waits' },
+          { label: 'Video consultation', h3: 'Video consultation from the appointment itself', text: 'The patient joins with a link, with nothing to install.', points: ['Opens from the appointment, with no other program', 'Stays in the record like any other visit', 'For follow-ups and remote sessions'], link: 'See all features', alt: 'A video consultation opened from the appointment' },
+          { label: 'Patient app', h3: 'An app for patients: appointments, exercises and payments', text: 'The same app for iPhone and Android.', points: ['They confirm or change the appointment', 'They tick off the exercises they do at home', 'They pay and download their invoices'], link: 'See the patient app', alt: 'The patient app with the plan, the package and the history' },
+        ],
+      },
+      more: {
+        h3: 'And also',
+        items: [
+          ['Getting new patients', 'Contacts from Facebook and Instagram come in on their own, with their follow-up.'],
+          ['Treatment plans and exercises', 'Planned visits, videos for home and an alert if the patient drops out.'],
+          ['Reports', 'The day’s takings, revenue, retention and where each patient comes from.'],
+          ['Several locations and a team', 'One calendar with every clinic and permissions per person.'],
+          ['Posture analysis', 'Photos with their reference points and a comparison between two dates.'],
+          ['Details for the patient', 'The package in Apple Wallet and Google Wallet, and family accounts in the app.'],
+        ],
+      },
+      phones: {
+        h2: 'The clinic on the phone, for the team and for the patient',
+        items: [
+          ['Your day', 'The next visit and who has arrived.', 'The My day screen with the next visit and today’s appointments'],
+          ['The record with the plan', 'Visits done, booked and overdue.', 'A patient’s record with the care plan and the visits'],
+          ['The patient app', 'Their appointment, their package and their documents.', 'The patient app with the next appointment and the package'],
+        ],
+      },
+      specialties: {
+        h2: 'Software for each specialty',
+        items: [
+          ['Physiotherapy software', 'A room or table on every appointment, packages and home exercises.'],
+          ['Software for chiropractors', 'Many visits a day and care plans with their cadence.'],
+          ['Software for osteopaths', 'An intake form the patient fills in on their phone before coming.'],
+          ['Software for podiatrists', 'Progress photos in the record and product sales with stock.'],
+        ],
+      },
+      switch: {
+        h2: 'Switch software without losing your records',
+        lead: 'Migration is included. We import patients, appointments, payments and notes, and you can run the import again without duplicating anything.',
+        link: 'See how switching works',
+        illAlt: 'The papers and the spreadsheet from the previous program move into the QuiroFlow record',
+        steps: [
+          ['1. Connect or export', 'A direct connection to your current program, or a CSV or spreadsheet.'],
+          ['2. We import', 'You check the result before you start working.'],
+          ['3. Open on Monday', 'With your calendar, records and packages already inside.'],
+        ],
+      },
+      data: {
+        h2: 'Health data protection: GDPR and servers in the EU',
+        items: [
+          ['Data in the European Union', 'On European servers, backed up daily.'],
+          ['Two-step sign-in', 'And a log of who opens or changes each record.'],
+          ['Your data is yours', 'You take it with you as CSV and PDF whenever you like, at no cost.'],
+        ],
+      },
+      cta: {
+        illAlt: 'A calendar with confirmed appointments and a message on a phone',
+      },
+    },
     seoTitle: 'QuiroFlow — Practice management software for clinics',
     seoDescription: 'Calendar, AI receptionist on WhatsApp, packages, VeriFactu invoicing and a patient app. For chiropractic, physiotherapy, osteopathy and podiatry clinics.',
     hero: {
@@ -265,7 +364,7 @@ export const siteEn = {
       },
     },
     pricing: {
-      h2: 'Priced per practitioner',
+      h2: 'What QuiroFlow costs',
       lead: 'Only people who see patients count: front desk and admin are free, and patients are unlimited. Monthly prices, VAT not included.',
       annual: 'billed yearly',
       tryPlan: 'Try',
@@ -277,15 +376,18 @@ export const siteEn = {
       },
     },
     faq: {
-      h2: 'Questions before switching',
+      h2: 'Frequently asked questions about practice management software',
       lead: 'If yours is not here, we will answer it in a demo.',
       link: 'Book a 30-minute demo',
       items: [
-        { q: 'Where is my patients’ data stored?', a: 'On servers inside the European Union, backed up daily. Your clinic is the data controller and QuiroFlow signs the data processing agreement.' },
-        { q: 'Can I take my data with me if I leave?', a: 'Yes. Patients, appointments, notes, forms and invoicing export as CSV and PDF from your account, at no cost.' },
-        { q: 'What does the AI receptionist cost?', a: '€19 a month with 1,000 replies, or included in Practice and Clinic. Past them, €19 per 1,000, only the ones used.' },
-        { q: 'Does VeriFactu cost extra?', a: 'No. It is included in every plan, also once you send to the AEAT for real.' },
+        { q: 'What is practice management software?', a: 'A program that brings together a clinic’s calendar, patient records, payments and invoicing, so they are not spread across paper, spreadsheets and WhatsApp.' },
+        { q: 'How much does clinic management software cost?', a: 'QuiroFlow starts at €45 a month per practitioner, VAT not included, with unlimited patients. Front desk and admin are free.' },
         { q: 'What is included in the 15-day trial?', a: 'The whole product, with no card. If you stay, we move your data over before you start paying.' },
+        { q: 'Does VeriFactu cost extra?', a: 'No. It is included in every plan, also once you send to the AEAT for real.' },
+        { q: 'Can I bring my patients from another program or a spreadsheet?', a: 'Yes. Migration is included, and you can run the import again without duplicating anything.' },
+        { q: 'Where is my patients’ data stored?', a: 'On servers inside the European Union, backed up daily. Your clinic is the data controller and QuiroFlow signs the data processing agreement.' },
+        { q: 'What does the AI receptionist cost?', a: '€19 a month with 1,000 replies, or included in Growth, Practice and Clinic. Past them, €19 per 1,000, only the ones used.' },
+        { q: 'Does it work on phones and tablets?', a: 'Yes. There is an app for the team and for patients, on iPhone, iPad and Android.' },
       ],
     },
   },
