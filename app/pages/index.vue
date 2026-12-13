@@ -2,31 +2,37 @@
 import { AI_ASSISTANTS_DOCS_URL, BOOKING_URL } from '~/utils/links'
 import type { LocalisedText } from '~/composables/usePageSeo'
 
-// The homepage, redesigned on the kit (layouts/kit.vue). It is the summary:
-// pricing, features, comparison and switching each have their own page now,
-// so each can rank for its own search instead of one long page for all.
-// The root URL still targets the category itself (practice management
-// software for clinics), not one specialty.
+// The homepage. It answers one search, the category itself ("software de
+// gestión clínica" and its variants), in the order a clinic owner reads it:
+// what it is, the problems it takes away, the functions with a real screen
+// each, the specialties, switching, data, price, questions. Pricing, features,
+// comparison, switching and each specialty have their own page, so each can
+// rank for its own search.
+//
+// Its sections are as tall as their content, not one per screen like the
+// other kit pages: they sit inside .hs, which the kit's main > section rules
+// do not reach. The styles are at the foot of this file.
 definePageMeta({ layout: 'kit' })
 
 const c = useCopy()
 const home = computed(() => c('home'))
+const v2 = computed(() => c('home.v2'))
 const localePath = useLocalePath()
 
 const titles: LocalisedText = {
-  es: 'QuiroFlow — Software de gestión para clínicas',
-  en: 'QuiroFlow — Practice management software for clinics',
-  fr: 'QuiroFlow — Logiciel de gestion pour cabinets',
+  es: 'Software de gestión clínica: agenda, WhatsApp y VeriFactu · QuiroFlow',
+  en: 'Practice management software: calendar, WhatsApp, invoices · QuiroFlow',
+  fr: 'Logiciel de gestion de cabinet : agenda, WhatsApp, factures · QuiroFlow',
 }
 const descriptions: LocalisedText = {
-  es: 'Agenda, recepcionista con IA en WhatsApp, bonos, facturación VeriFactu y app para pacientes. Para quiropráctica, fisioterapia, osteopatía y podología.',
-  en: 'Calendar, AI receptionist on WhatsApp, packages, VeriFactu invoicing and a patient app. For chiropractic, physiotherapy, osteopathy and podiatry clinics.',
-  fr: 'Agenda, réceptionniste IA sur WhatsApp, forfaits, facturation VeriFactu et app patient. Pour la chiropraxie, la kinésithérapie, l’ostéopathie et la podologie.',
+  es: 'Software para clínicas con agenda online, recordatorios y recepcionista con IA en WhatsApp, historia clínica, bonos y facturas VeriFactu. Pruébalo 15 días sin tarjeta.',
+  en: 'Software for clinics with an online calendar, WhatsApp reminders and AI receptionist, clinical records, packages and VeriFactu invoices. Try it 15 days, no card.',
+  fr: 'Logiciel pour cabinets : agenda en ligne, rappels et réceptionniste IA sur WhatsApp, dossier patient, forfaits et factures VeriFactu. 15 jours d’essai sans carte.',
 }
 const imageAlts: LocalisedText = {
-  es: 'QuiroFlow — software de gestión para clínicas de terapia manual',
-  en: 'QuiroFlow — practice management software for manual therapy clinics',
-  fr: 'QuiroFlow — logiciel de gestion pour cabinets de thérapie manuelle',
+  es: 'QuiroFlow — software de gestión clínica',
+  en: 'QuiroFlow — practice management software for clinics',
+  fr: 'QuiroFlow — logiciel de gestion de cabinet',
 }
 
 // The FAQ schema lists exactly the questions shown on the page.
@@ -50,43 +56,120 @@ usePageSeo({
 
 <template>
   <main id="top">
-    <KitHomeHero />
-    <KitHomeAgenda />
-    <KitHomeFeatures />
-    <KitSplitChat
-      id="recepcionista"
-      :h2="home.receptionist.h2"
-      :lead="home.receptionist.lead"
-      :rows="home.receptionist.rows"
-      :link="{ href: localePath('precios'), label: home.receptionist.link }"
-      :chat="home.receptionist.chat"
-      :shot="{ alt: c('site.shots.recepcionista') }"
-    />
-    <KitHomeMoney />
-    <KitHomePatientApp />
-    <KitStatement id="ficha" :copy="home.statement" />
-    <KitHomeTeamApp />
-    <KitHomeAutomations />
-    <KitSplitChat
-      id="claude"
-      :h2="home.claude.h2"
-      :lead="home.claude.lead"
-      :rows="home.claude.rows"
-      :link="{ href: AI_ASSISTANTS_DOCS_URL, label: home.claude.link }"
-      :chat="home.claude.chat"
-    />
-    <KitHomeSpecialties />
-    <KitHomeSwitch />
-    <KitHomePricing />
-    <KitFaq
-      id="preguntas"
-      :hm="2"
-      :h2="home.faq.h2"
-      :lead="home.faq.lead"
-      :items="home.faq.items"
-      :link="{ href: BOOKING_URL, label: home.faq.link }"
-    >
-      <KitEmailCapture />
-    </KitFaq>
+    <div class="hs">
+      <HsHero />
+      <HsFacts />
+      <HsCards id="problemas" :h2="v2.problems.h2" :items="v2.problems.items" />
+      <HsVideo />
+      <HsCards id="ventajas" :h2="v2.benefits.h2" :items="v2.benefits.items" tint />
+      <HsTabs />
+      <HsPhones />
+      <KitSplitChat
+        id="claude"
+        :h2="home.claude.h2"
+        :lead="home.claude.lead"
+        :rows="home.claude.rows"
+        :link="{ href: AI_ASSISTANTS_DOCS_URL, label: home.claude.link }"
+        :chat="home.claude.chat"
+      />
+      <HsSpecialties />
+      <HsSwitch />
+      <HsCards id="datos" :h2="v2.data.h2" :items="v2.data.items" />
+      <KitHomePricing class="hs-tint" />
+      <KitFaq
+        id="preguntas"
+        :h2="home.faq.h2"
+        :lead="home.faq.lead"
+        :items="home.faq.items"
+        :link="{ href: BOOKING_URL, label: home.faq.link }"
+      >
+        <KitEmailCapture />
+      </KitFaq>
+      <HsCta />
+    </div>
   </main>
 </template>
+
+<style>
+/* The home's own sections (components/hs). Everything is under .hs so it
+   outranks the kit's element rules whatever order the stylesheets load in. */
+.hs > section, .hs > .section { padding-block: clamp(64px, 7vw, 104px); }
+.hs .hs-tint { background: #F7F8FF; }
+.hs .hs-stack { display: flex; flex-direction: column; gap: clamp(24px, 3vw, 40px); }
+.hs .hs-h2 { max-width: 24ch; text-wrap: balance; }
+.hs .hs-p, .hs .hs-lead { color: var(--muted); font-size: var(--t-lead); line-height: 1.55; max-width: 56ch; }
+.hs .hs-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+@media (min-width: 960px) { .hs .hs-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .hs .hs-split--top { align-items: start; } }
+
+/* hero */
+.hs .hs-hero { padding-top: calc(var(--nav) + clamp(32px, 5vw, 64px)); padding-bottom: clamp(56px, 6vw, 88px); }
+.hs .hs-hero h1 { font-size: clamp(34px, 2.6vw + 18px, 54px); line-height: 1.08; letter-spacing: var(--display-tracking); text-wrap: balance; }
+.hs .hs-hero__text { display: flex; flex-direction: column; gap: var(--s-5); }
+.hs .hs-ticks { list-style: none; padding: 0; display: grid; gap: var(--s-2); }
+.hs .hs-ticks li { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-2); }
+.hs .hs-ticks li::before { content: "\2713"; color: #4F46E5; font-weight: 600; }
+.hs .hs-note { font-size: var(--t-small); color: var(--muted); }
+
+/* real screens on the brand tint */
+.hs .hs-stage { position: relative; background: #EEF0FE; border: 1px solid #D8DCFB; border-radius: 20px; padding: clamp(16px, 2.4vw, 28px); display: grid; place-items: center; min-width: 0; }
+.hs .hs-stage img { display: block; height: auto; max-width: 100%; }
+.hs .hs-tablet { width: 100%; border-radius: 3.4% / 4.5%; box-shadow: 0 24px 48px -28px rgb(21 23 30 / .45); }
+.hs .hs-phone { width: min(52%, 280px); border-radius: 12.5% / 5.8%; box-shadow: 0 24px 48px -28px rgb(21 23 30 / .45); }
+.hs .hs-plain { width: 100%; border-radius: 10px; border: 1px solid #E8E9ED; }
+.hs .hs-plain-phone { width: min(52%, 280px); border-radius: 18px; border: 1px solid #E8E9ED; }
+.hs .hs-stage--hero { padding-bottom: clamp(40px, 5vw, 56px); margin-bottom: 32px; }
+.hs .hs-stage__phone { position: absolute; right: 12px; bottom: -32px; width: 27%; }
+
+/* the strip of checkable facts */
+.hs .hs-facts { border-block: 1px solid #E8E9ED; }
+.hs .hs-facts ul { list-style: none; padding: 20px 0; display: flex; flex-wrap: wrap; gap: 10px 40px; justify-content: space-between; font-size: 15px; color: var(--muted); }
+.hs .hs-facts li::before { content: "\2713\00a0"; color: #4F46E5; font-weight: 600; }
+
+/* text cards under a hairline */
+.hs .hs-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 40px; }
+@media (min-width: 900px) { .hs .hs-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hs .hs-cards--links { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hs .hs-card { display: block; border-top: 1px solid var(--line); padding: 22px 0 26px; color: inherit; text-decoration: none; }
+.hs .hs-card :is(h3, h4) { font: 600 18px/1.35 var(--font-text); letter-spacing: 0; margin-bottom: 8px; }
+.hs .hs-card p { font-size: 15px; line-height: 1.5; color: var(--muted); max-width: 44ch; }
+.hs a.hs-card:hover h3 { color: #4F46E5; }
+.hs .hs-steps { list-style: none; padding: 0; margin: 0; }
+
+/* the functions in tabs */
+.hs .hs-tablist { display: flex; flex-wrap: wrap; gap: 0 28px; border-bottom: 1px solid var(--line); }
+.hs .hs-tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 12px 2px; min-height: 44px; font: 400 15px/1.3 var(--font-text); color: var(--muted); cursor: pointer; }
+.hs .hs-tab:hover { color: var(--ink); }
+.hs .hs-tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: #4F46E5; }
+.hs .hs-tab:focus-visible { outline: 2px solid #4F46E5; outline-offset: 2px; border-radius: 4px; }
+.hs .hs-panel[hidden] { display: none; }
+.hs .hs-panel__text { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+.hs .hs-panel__text h3 { font: 500 clamp(22px, 1vw + 16px, 28px)/1.2 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.hs .hs-points { list-style: none; padding: 0; }
+.hs .hs-points li { border-top: 1px solid var(--line); padding: 12px 0; }
+.hs .hs-more { font: 500 22px/1.3 var(--font-display); letter-spacing: -0.01em; margin-top: clamp(16px, 2vw, 32px); }
+
+/* three phones */
+.hs .hs-phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 32px; }
+.hs .hs-phones figure { display: grid; justify-items: center; gap: 16px; text-align: center; }
+.hs .hs-phones .hs-phone { width: min(100%, 280px); height: auto; }
+.hs .hs-phones figcaption { font-size: 15px; line-height: 1.5; color: var(--muted); }
+.hs .hs-phones strong { display: block; font-weight: 600; color: var(--ink); }
+
+/* line drawings */
+.hs .hs-ill { width: 100%; max-width: 440px; height: auto; margin-top: var(--s-3); }
+.hs .hs-ill--cta { max-width: 380px; justify-self: center; margin: 0; }
+
+/* the closing band in the brand colour */
+.hs .hs-cta { background: #4F46E5; color: #fff; }
+.hs .hs-cta .hs-h2 { color: #fff; }
+.hs .hs-cta .hs-p { color: #E0E3FF; }
+.hs .hs-cta__btn { background: #fff; color: #4F46E5; }
+.hs .hs-cta__btn:hover { background: #EEF0FE; }
+.hs .hs-cta__link { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+
+/* the footer without its closing row (KitFooter on the home): as tall as its links */
+footer.closing.closing--bare { height: auto; min-height: 0; display: block; padding: clamp(48px, 6vw, 72px) 0 var(--s-6); }
+footer.closing.closing--bare > .wrap { display: block; height: auto; }
+
+/* the kit sections reused here keep their own insides */
+.hs .faq__item h3 { text-wrap: balance; }
+</style>

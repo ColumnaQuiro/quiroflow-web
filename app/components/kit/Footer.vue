@@ -11,6 +11,12 @@ const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
 const { reopen } = useConsent()
 
+// The home closes with its own band (HsCta), so the footer there is the
+// links alone and as tall as they are.
+const route = useRoute()
+const routeBaseName = useRouteBaseName()
+const bare = computed(() => routeBaseName(route) === 'index')
+
 // Same constants and reasons as TheFooter.vue: the declaración responsable
 // has to be reachable before a clinic buys (Orden HAC/1177/2024, art. 15.3),
 // and an address with @ cannot live in a vue-i18n message.
@@ -26,9 +32,9 @@ const localeHref = (l: Locale) => switchLocalePath(l) || localePath('index', l)
 </script>
 
 <template>
-  <footer id="contact" class="footer closing footer--dark ground-inverse" aria-labelledby="close-h">
+  <footer id="contact" class="footer closing footer--dark ground-inverse" :class="{ 'closing--bare': bare }" :aria-labelledby="bare ? undefined : 'close-h'">
     <div class="wrap">
-      <div class="closing__cta close--type">
+      <div v-if="!bare" class="closing__cta close--type">
         <div class="section-head">
           <h2 id="close-h">{{ site.close.title }}</h2>
           <p>{{ site.close.line }} <a class="link" :href="BOOKING_URL">{{ site.demoLong }}</a></p>

@@ -11,8 +11,8 @@ site (no server, no database) since it's a single landing page today.
 ## Run it
 
 ```bash
-npm install --legacy-peer-deps
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 `--legacy-peer-deps` works around a known npm/arborist crash
@@ -51,10 +51,11 @@ page, which is where the speciality keyword and wording live:
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Neutral category page; carries the FAQ, the data/exit section and the email capture |
+| `/` | Category page ("software de gestión clínica"): the functions in tabs with real screens, specialties, switching, data, pricing, the FAQ and the email capture. Its sections are in `app/components/hs/` |
 | `/software-quiropractica` | Chiropractic vertical (holds the "software para quiroprácticos" term the homepage used to) |
 | `/software-fisioterapia` | Physiotherapy vertical |
-| `/quienes-somos` | Who is behind the product |
+| `/software-osteopatia`, `/software-podologia` | Osteopathy and podiatry verticals |
+| `/precios`, `/funcionalidades`, `/automatizaciones`, `/comparativa`, `/cambiar-de-programa` | One page per search: pricing, features, automations, comparison, switching |
 | `/recursos` | Blog/resources -- scaffolding only, see below |
 | `/aviso-legal`, `/politica-de-privacidad` | Legal, `noindex` |
 
@@ -81,7 +82,7 @@ content:
   `app/pages/recursos/index.vue`.
 - **Two infrastructure claims to confirm.** The `data.items` entries in the
   three dictionaries state EU hosting and daily backups with point-in-time
-  restore, and the same claims appear in the FAQs and on `/quienes-somos`.
+  restore, and the same claims appear in the FAQs.
   They match how the product is meant to run, but nothing in this repo
   proves them -- confirm against the actual infrastructure before this goes
   live, since they are exactly the claims a prospective clinic will hold you
@@ -97,8 +98,8 @@ content:
 
 ## Deploying (Netlify)
 
-`netlify.toml` runs `npm run generate` (static export) and publishes
-`.output/public`. Point the `quiroflow.com` domain at a new Netlify site
+`netlify.toml` runs the static export (`pnpm generate`) and publishes `dist`
+(see below for why it is not `.output/public`). Point the `quiroflow.com` domain at a new Netlify site
 built from this repo.
 
 ## Deployment status
