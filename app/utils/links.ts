@@ -20,7 +20,7 @@ export const PRODUCT_VIDEO_URL = ''
 // so it plays without a third-party player or its cookies. Empty until the
 // video exists; the section renders nothing meanwhile. Set it to the .mp4
 // (a .webm of the same name beside it is offered first).
-export const HOME_VIDEO_URL = ''
+export const HOME_VIDEO_URL = '/video/quiroflow-dia.mp4'
 // The still shown before it plays.
 export const HOME_VIDEO_POSTER = '/video/quiroflow-dia.jpg'
 
