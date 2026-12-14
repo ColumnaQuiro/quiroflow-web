@@ -59,6 +59,7 @@ usePageSeo({
     <div class="hs">
       <HsHero />
       <HsFacts />
+      <HsVisit />
       <HsCards id="problemas" :h2="v2.problems.h2" :items="v2.problems.items" />
       <HsVideo />
       <HsCards id="ventajas" :h2="v2.benefits.h2" :items="v2.benefits.items" tint />
@@ -75,6 +76,7 @@ usePageSeo({
       <HsSpecialties />
       <HsSwitch />
       <HsCards id="datos" :h2="v2.data.h2" :items="v2.data.items" />
+      <HsSupport />
       <KitHomePricing class="hs-tint" />
       <KitFaq
         id="preguntas"
@@ -143,9 +145,57 @@ usePageSeo({
 .hs .hs-panel[hidden] { display: none; }
 .hs .hs-panel__text { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
 .hs .hs-panel__text h3 { font: 500 clamp(22px, 1vw + 16px, 28px)/1.2 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
-.hs .hs-points { list-style: none; padding: 0; }
-.hs .hs-points li { border-top: 1px solid var(--line); padding: 12px 0; }
-.hs .hs-more { font: 500 22px/1.3 var(--font-display); letter-spacing: -0.01em; margin-top: clamp(16px, 2vw, 32px); }
+.hs .hs-eyebrow, .hs .hs-panel__text h3.hs-eyebrow { font: 400 13px/1.4 var(--font-text); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-wrap: balance; }
+.hs .hs-big { font: 500 clamp(24px, 1vw + 18px, 30px)/1.15 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; margin-top: -6px; }
+.hs .hs-mini { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 24px; font-size: 15px; }
+@media (min-width: 520px) { .hs .hs-mini { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hs .hs-mini li { position: relative; border-top: 1px solid var(--line); padding: 12px 0 12px 22px; line-height: 1.4; }
+.hs .hs-mini li::before { content: "\2713"; position: absolute; left: 0; color: #4F46E5; font-weight: 600; }
+.hs .hs-pay { display: grid; gap: 8px; }
+.hs .hs-pay__label { font-size: 13px; color: var(--muted); }
+.hs .hs-pay ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 0; font-size: 15px; }
+.hs .hs-pay li:not(:last-child) { padding-right: 14px; margin-right: 14px; border-right: 1px solid var(--line); }
+
+/* everything else the plans include, one line each */
+.hs .hs-inc { margin-top: clamp(16px, 2vw, 32px); }
+.hs .hs-inc__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; border-bottom: 1px solid var(--ink); padding-bottom: 12px; }
+.hs .hs-inc__head h3 { font: 500 22px/1.3 var(--font-display); letter-spacing: -0.01em; }
+.hs .hs-inc ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0 28px; font-size: 15px; }
+.hs .hs-inc li { border-bottom: 1px solid var(--line); padding: 11px 0; line-height: 1.4; }
+
+/* one visit in five steps, under the facts */
+.hs > section.hs-visit { padding-top: clamp(40px, 5vw, 56px); padding-bottom: 0; }
+.hs .hs-visit .wrap { display: grid; gap: 22px; }
+.hs .hs-visit ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 24px 28px; }
+.hs .hs-visit li { border-top: 1px solid var(--ink); padding-top: 16px; }
+.hs .hs-visit__n { font-size: 13px; letter-spacing: .04em; color: var(--muted); }
+.hs .hs-visit h3 { font: 600 17px/1.35 var(--font-text); letter-spacing: 0; margin: 6px 0; }
+.hs .hs-visit li p { font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+
+/* the notices around the hero's screens */
+.hs .hs-notices { display: none; }
+@media (min-width: 1180px) {
+  .hs .hs-notices { display: block; }
+  .hs .hs-notice { position: absolute; min-width: 178px; background: #fff; border: 1px solid #E8E9ED; border-radius: 10px; padding: 9px 12px; box-shadow: 0 6px 20px rgb(34 37 47 / .08); text-align: left; }
+  .hs .hs-notice__k { display: flex; align-items: center; gap: 6px; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .hs .hs-notice__k span { width: 6px; height: 6px; border-radius: 50%; }
+  .hs .hs-notice__t { font-size: 13px; font-weight: 500; margin-top: 3px; color: var(--ink); }
+  .hs .hs-notice__s { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .hs .hs-notice--1 { top: -18px; left: -34px; }
+  .hs .hs-notice--2 { top: 38%; left: -48px; }
+  .hs .hs-notice--3 { bottom: -26px; left: 8%; }
+  .hs .hs-notice--4 { top: 18%; right: -24px; }
+  .hs .hs-notice--5 { top: 56%; right: 31%; }
+}
+
+/* support: a person answers */
+.hs > section.hs-support { padding-top: 0; }
+.hs .hs-chat { justify-self: start; width: 100%; max-width: 440px; background: #F6F7F9; border: 1px solid #E8E9ED; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.45; }
+.hs .hs-chat__head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #E8E9ED; font-weight: 500; }
+.hs .hs-chat__logo { width: 28px; height: 28px; border-radius: 8px; background: #4F46E5; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; }
+.hs .hs-chat__now { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--muted); }
+.hs .hs-chat__me { align-self: flex-end; background: #4F46E5; color: #fff; border-radius: 12px 12px 4px 12px; padding: 9px 12px; max-width: 80%; }
+.hs .hs-chat__them { align-self: flex-start; background: #fff; border: 1px solid #E8E9ED; border-radius: 12px 12px 12px 4px; padding: 9px 12px; max-width: 80%; }
 
 /* three phones */
 .hs .hs-phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 32px; }

@@ -4,7 +4,7 @@
 // function's heading and sentences are there for a search engine to read.
 const c = useCopy()
 const t = computed(() => c('home.v2.tabs'))
-const more = computed(() => c('home.v2.more'))
+const inc = computed(() => c('home.v2.included'))
 const localePath = useLocalePath()
 const { locale } = useLocale()
 
@@ -68,23 +68,32 @@ function onKey(e: KeyboardEvent, i: number) {
         :hidden="current !== tab.id"
       >
         <div class="hs-panel__text">
-          <h3>{{ tab.h3 }}</h3>
+          <h3 class="hs-eyebrow">{{ tab.h3 }}</h3>
+          <p class="hs-big">{{ tab.big }}</p>
           <p class="hs-p">{{ tab.text }}</p>
-          <ul class="hs-points">
+          <ul class="hs-mini">
             <li v-for="p in tab.points" :key="p">{{ p }}</li>
           </ul>
+          <div v-if="tab.pay" class="hs-pay">
+            <p class="hs-pay__label">{{ tab.pay.label }}</p>
+            <ul>
+              <li v-for="w in tab.pay.items" :key="w">{{ w }}</li>
+            </ul>
+          </div>
           <p><a class="link" :href="href(tab.to)">{{ tab.link }}</a></p>
         </div>
         <div class="hs-stage">
           <img :class="`hs-${tab.shot.kind}`" :src="tab.shot.src" :alt="tab.alt" :width="tab.shot.w" :height="tab.shot.h" loading="lazy" decoding="async">
         </div>
       </div>
-      <h3 class="hs-more">{{ more.h3 }}</h3>
-      <div class="hs-cards">
-        <div v-for="it in more.items" :key="it[0]" class="hs-card">
-          <h4>{{ it[0] }}</h4>
-          <p>{{ it[1] }}</p>
+      <div class="hs-inc">
+        <div class="hs-inc__head">
+          <h3>{{ inc.h3 }}</h3>
+          <a class="link" :href="localePath('funcionalidades')">{{ inc.link }}</a>
         </div>
+        <ul>
+          <li v-for="it in inc.items" :key="it">{{ it }}</li>
+        </ul>
       </div>
     </div>
   </section>
