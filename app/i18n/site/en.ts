@@ -1,6 +1,9 @@
 // English copy for the redesigned pages. Same keys as site/es.ts.
 // vue-i18n reserves @ { } | in messages: none of these strings may use them.
+import { specialtyEn } from './specialty/en'
+
 export const siteEn = {
+  specialty: specialtyEn,
   site: {
     skip: 'Skip to content',
     menu: 'Menu',

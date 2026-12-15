@@ -4,6 +4,8 @@ import { BOOKING_URL, SIGNUP_URL } from '~/utils/links'
 // The home's closing band in the brand colour, with the line drawing of a
 // calendar and a confirmed message. On the home the footer leaves out its
 // own closing row (see KitFooter), so the offer is made once.
+// A specialty page passes its own heading and line.
+defineProps<{ title?: string; line?: string }>()
 const c = useCopy()
 const site = computed(() => c('site'))
 const alt = computed(() => c('home.v2.cta.illAlt'))
@@ -13,8 +15,8 @@ const alt = computed(() => c('home.v2.cta.illAlt'))
   <section id="probar" class="hs-cta" aria-labelledby="probar-h">
     <div class="wrap hs-split">
       <div class="hs-panel__text">
-        <h2 id="probar-h" class="hs-h2">{{ site.close.title }}</h2>
-        <p class="hs-p">{{ site.close.line }}</p>
+        <h2 id="probar-h" class="hs-h2">{{ title ?? site.close.title }}</h2>
+        <p class="hs-p">{{ line ?? site.close.line }}</p>
         <div class="btn-row">
           <a class="btn hs-cta__btn" :href="SIGNUP_URL">{{ site.cta }}</a>
           <a class="hs-cta__link" :href="BOOKING_URL">{{ site.demo }}</a>

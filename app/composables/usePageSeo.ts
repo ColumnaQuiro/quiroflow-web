@@ -222,6 +222,14 @@ export function useFaqItems(key: string) {
   )
 }
 
+/** BreadcrumbList schema, from the same trail the page shows. */
+export function breadcrumbJsonLd(trail: { name: string; url: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: t.url })),
+  }
+}
+
 export function faqJsonLd(items: { q: string; a: string }[]) {
   return {
     '@type': 'FAQPage',
