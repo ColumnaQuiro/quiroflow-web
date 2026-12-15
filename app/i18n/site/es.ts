@@ -5,10 +5,12 @@
 // change there reaches both designs.
 //
 // vue-i18n reserves @ { } | in messages: none of these strings may use them.
+import { featureEs } from './feature/es'
 import { specialtyEs } from './specialty/es'
 
 export const siteEs = {
   specialty: specialtyEs,
+  feature: featureEs,
   site: {
     skip: 'Saltar al contenido',
     menu: 'Menú',
@@ -39,8 +41,9 @@ export const siteEs = {
       reception: 'Recepción',
       clinic: 'Consulta y caja',
       receptionist: ['Recepcionista con IA', 'Contesta y reserva por WhatsApp'],
-      agenda: ['Agenda', 'Sala o camilla asignada sola'],
-      waitlist: ['Lista de espera', 'Reofrece el hueco cancelado'],
+      agenda: ['Agenda online', 'Sala asignada y lista de espera'],
+      reminders: ['Recordatorios por WhatsApp', 'El paciente confirma o cambia'],
+      records: ['Historia clínica', 'Notas, formularios y firma'],
       automations: ['Automatizaciones', 'Recordatorios y flujos'],
       billing: ['Bonos y membresías', 'Cobro recurrente con Stripe'],
       verifactu: ['Facturas VeriFactu', 'QR y envío a la AEAT'],
@@ -81,7 +84,8 @@ export const siteEs = {
       privacy: 'Privacidad',
       terms: 'Aviso legal',
       declaration: 'Declaración VERI*FACTU',
-      cookies: 'Cookies',
+      cookiePolicy: 'Política de cookies',
+      cookies: 'Preferencias de cookies',
       language: 'Idioma',
     },
   },
@@ -224,8 +228,6 @@ export const siteEs = {
         illAlt: 'Una agenda con citas confirmadas y un mensaje en el móvil',
       },
     },
-    seoTitle: 'QuiroFlow — Software de gestión para clínicas',
-    seoDescription: 'Agenda, recepcionista con IA en WhatsApp, bonos, facturación VeriFactu y app para pacientes. Para quiropráctica, fisioterapia, osteopatía y podología.',
     hero: {
       h1: 'Software de gestión para clínicas',
       lead: 'La agenda, el WhatsApp, los bonos y las facturas VeriFactu de tu clínica en un solo programa. Desde 45 € al mes por profesional.',
@@ -257,50 +259,6 @@ export const siteEs = {
       },
       review: ['Reseña pedida', 'Tras la visita'],
     },
-    agenda: {
-      h2: 'Quién ha llegado, quién está en sesión y quién en caja',
-      lead: 'La agenda asigna la sala o la camilla y marca el estado de cada paciente. Abres una cita y ves su plan, su bono y lo que debe.',
-      link: 'Ver todas las funciones',
-      aria: 'La agenda del día en QuiroFlow, con el estado de cada paciente, junto a la ficha abierta de una paciente con su plan de cuidado y su bono',
-      window: {
-        crumb: 'Agenda',
-        view: 'Hoy',
-        search: 'Buscar',
-        side: [['Hoy', '18'], ['Sala 1', '9'], ['Sala 2', '9'], ['Espera', '3']],
-        views: 'Vistas',
-        sideViews: ['Día', 'Semana'],
-        cols: ['Paciente', 'Cita', 'Estado', 'Hora'],
-        states: ['Ha llegado', 'En sesión', 'En caja'],
-        rows: [
-          ['AM', 'Ana Martín', 'Sesión · Sala 1', 'done', 'En caja', '09:00'],
-          ['ER', 'Elena Ruiz', 'Primera visita · Sala 2', '', 'Ha llegado', '09:15'],
-          ['DS', 'Diego Sanz', 'Revisión · Sala 1', '', 'Ha llegado', '09:30'],
-          ['LG', 'Laura Gil', 'Sesión · Sala 2', '', 'Ha llegado', '09:45'],
-          ['CR', 'Carlos Rey', 'Sesión · Sala 1', 'you', 'Sin confirmar', '10:00'],
-          ['MG', 'María Gómez', 'Lista de espera · Sala 2', '', 'Ha llegado', '10:00'],
-          ['SP', 'Sofía Prieto', 'Sesión · Sala 1', 'you', 'Confirmada', '10:30'],
-          ['JL', 'Jorge León', 'Revaloración · Sala 2', 'you', 'Confirmada', '10:45'],
-          ['NV', 'Nuria Vidal', 'Sesión · Sala 1', 'you', 'Confirmada', '11:00'],
-          ['PT', 'Pablo Torres', 'Sesión · Sala 2', 'you', 'Confirmada', '11:15'],
-        ],
-      },
-      record: {
-        name: 'Elena Ruiz',
-        sub: 'Primera visita · 09:15 · Sala 2',
-        status: 'Ha llegado',
-        plan: ['Plan de cuidado', '12 visitas', '1 cada semana', 'Semana 5: va una visita por detrás'],
-        bono: ['Bono 10 sesiones', '7 de 10', 'por usar', 'Lo comparte con dos familiares', 'Membresía activa · cobro el día 1'],
-        rows: [
-          ['Formulario de primera visita', 'Firmado en el móvil, ayer 20:14'],
-          ['Análisis postural', 'Hombros 4,2° dcha · Pelvis 1,8° izq'],
-          ['Factura F2027-0142', '45,00 € · Aceptada por la AEAT'],
-          ['Ejercicios en casa', '3 de 5 días esta semana'],
-          ['Recordatorio de revisión', 'WhatsApp en 6 semanas'],
-          ['Reseña de Google', 'Se pide tras la visita'],
-          ['Próxima cita', 'Jueves 10:00 · Sala 2'],
-        ],
-      },
-    },
     receptionist: {
       h2: 'Una recepcionista con IA que contesta tu WhatsApp',
       lead: 'Responde a tus pacientes y a quien te escribe por primera vez con los precios y horarios que tú le has dado. Mira tu agenda, ofrece los huecos que hay y reserva o cambia la cita.',
@@ -317,56 +275,6 @@ export const siteEs = {
         input: 'Escribe un mensaje',
       },
     },
-    statement: {
-      label: 'Una sola ficha',
-      before: 'Un paciente te escribe por un anuncio, reserva, viene, paga su bono y recibe su factura. Todo eso queda en ',
-      strong: 'la misma ficha',
-      after: ', sin copiar datos de un programa a otro.',
-    },
-    features: {
-      h2: 'Lo que hace con los huecos y los planes',
-      waitlist: {
-        title: 'Reofrece el hueco cancelado',
-        body: 'Alguien cancela y el primero de la lista de espera recibe un enlace para quedarse con esa hora.',
-        slot: [['Jue 10:00 · Sala 2'], ['Sofía P.', 'Cancelada'], ['Ofrecida a María G.', 'Reservada']],
-        list: [['Lista de espera'], ['María G.', '1.ª'], ['Jorge L.', '2.º']],
-      },
-      plans: {
-        title: 'Avisa cuando un paciente deja de venir',
-        body: 'Le tocaba venir cada semana y lleva doce días sin cita: te sale en una lista.',
-        rows: [['Planes de cuidado'], ['Carlos R. · semanal', '12 días'], ['Laura G. · quincenal', 'Al día'], ['Nuria V. · semanal', 'Al día']],
-      },
-      billing: {
-        title: 'Cobra bonos y membresías',
-        body: 'Un bono lo puede usar toda la familia. Las membresías se cobran solas cada mes con Stripe.',
-        rows: [['Bono 10 sesiones', '380,00 €'], ['Usadas', '3 de 10'], ['Membresía mensual', 'Cobrada'], ['Próximo cobro', '1 de diciembre']],
-      },
-      verifactu: {
-        title: 'Envía facturas VeriFactu',
-        body: 'Cada factura sale con su QR y se envía a la AEAT al minuto de emitirla.',
-        rows: [['F2027-0142', '45,00 €'], ['Encadenada a la F2027-0141'], ['Envío a la AEAT', 'Aceptada'], ['Serie de la sede', 'Valencia']],
-      },
-      app: {
-        title: 'Lleva la clínica en el móvil',
-        body: 'Hay app para iPhone, iPad y Android. La usa tu equipo y la usan tus pacientes.',
-        rows: [['Tus pacientes'], ['Confirmar o cambiar la cita'], ['Pagar una factura con tarjeta'], ['Ejercicios para casa, con vídeo']],
-      },
-    },
-    money: {
-      h2: 'Cobros y facturas',
-    },
-    patientApp: {
-      h2: 'La app de tus pacientes',
-      lead: 'Confirman o cambian la cita, marcan los ejercicios que hacen en casa, ven cómo mejora su postura y pagan sus facturas. Es la misma app para iPhone y Android.',
-      alts: ['La pantalla de inicio de la app del paciente con su próxima cita confirmada y sus sesiones restantes', 'Las citas del paciente, con la próxima por confirmar y las anteriores', 'Los ejercicios para casa, con el vídeo de cómo hacer el puente de glúteo y los días hechos esta semana', 'El progreso de su postura, con la evolución y su figura antes y ahora', 'La facturación del paciente con su bono, lo pendiente y sus cargos'],
-      labels: ['Inicio', 'Citas', 'Facturación'],
-    },
-    teamApp: {
-      h2: 'La clínica en el móvil de tu equipo',
-      lead: 'La agenda del día, la ficha de cada paciente y la bandeja de WhatsApp, también desde el móvil. Entras con Face ID y te avisa de cada reserva nueva.',
-      rows: ['Quién está en consulta y quién llega ahora', 'La ficha con su plan, sus notas y sus cobros', 'Llamar, escribir o reservar sin ir al ordenador'],
-      alts: ['Mi día en la app del equipo, con los ingresos y las visitas de la semana', 'La agenda del día en el móvil, con cada paciente y su estado', 'La ficha de una paciente en el móvil, con su plan de cuidados'],
-    },
     claude: {
       h2: 'Pregúntale a Claude por tu agenda',
       lead: 'QuiroFlow está en el directorio de conectores de Claude. Lo conectas con tu usuario de QuiroFlow y le preguntas como a alguien de recepción: quién viene mañana, qué huecos quedan el jueves o cuándo vuelve un paciente.',
@@ -382,21 +290,6 @@ export const siteEs = {
         reply: '¿Qué huecos quedan el jueves para un ajuste?',
         input: 'Escribe a Claude',
       },
-    },
-    automations: {
-      h2: 'Automatizaciones que montas tú',
-      lead: 'Eliges qué la pone en marcha, como una cita a la que el paciente no vino, y qué pasa después: mensajes, esperas y un camino distinto según responda.',
-      example: 'En este ejemplo, si un paciente no viene, le escribe por WhatsApp para reprogramar y, si en dos días no ha respondido, avisa a su profesional.',
-      link: 'Ver las automatizaciones',
-      alt: 'El editor de automatizaciones con el flujo No asistió: etiqueta, mensaje de WhatsApp, espera a que responda y aviso al profesional',
-    },
-    specialties: {
-      h2: 'Para quiropráctica, fisioterapia, osteopatía y podología',
-      lead: 'Los tipos de cita, las salas y los formularios los defines tú, así que da igual que lo llames ajuste, sesión o tratamiento.',
-      chiro: { title: 'Quiropráctica', body: 'Muchas visitas al día y planes de cuidado de meses.', rows: [['Ajuste · Sala 1'], ['Plan', '36 visitas'], ['Cadencia', '2 por semana']] },
-      physio: { title: 'Fisioterapia', body: 'Box o camilla en cada cita y bonos que se van descontando.', rows: [['Sesión · Box 2'], ['Bono', '4 de 10'], ['Alta', 'En 3 sesiones']] },
-      osteo: { title: 'Osteopatía', body: 'El paciente rellena la anamnesis en el móvil antes de venir.', rows: [['Tratamiento · Sala 1'], ['Anamnesis', 'Firmada'], ['Revisión', 'En 6 semanas']] },
-      podo: { title: 'Podología', body: 'Fotos de la evolución en la ficha y venta de productos con stock.', rows: [['Quiropodia · Gabinete 1'], ['Fotos', '4 en la ficha'], ['Plantillas', '12 en stock']] },
     },
     switch: {
       h2: 'Cambiar de programa en un fin de semana',
@@ -433,7 +326,7 @@ export const siteEs = {
         { q: '¿Cuesta algo VeriFactu?', a: 'No. Está incluido en todos los planes, también cuando envías de verdad a la AEAT.' },
         { q: '¿Puedo traer mis pacientes desde otro programa o un Excel?', a: 'Sí. La migración va incluida, y puedes repetir la importación sin que se duplique nada.' },
         { q: '¿Dónde se guardan los datos de mis pacientes?', a: 'En servidores dentro de la Unión Europea, con copia diaria. Tu clínica es la responsable y QuiroFlow firma el contrato de encargado del tratamiento.' },
-        { q: '¿Cuánto cuesta la recepcionista con IA?', a: '19 € al mes con 1.000 respuestas, o incluida en Growth, Practice y Clinic. Las de más, a 19 € cada 1.000, solo las que uses.' },
+        { q: '¿Cuánto cuesta la recepcionista con IA?', a: '19 € al mes (17 € en anual) con 1.000 respuestas, o incluida en Growth, Practice y Clinic. Las de más, a 19 € cada 1.000, solo las que uses, y puedes ponerle un límite.' },
         { q: '¿Funciona en móvil y tablet?', a: 'Sí. Hay app para el equipo y para los pacientes, en iPhone, iPad y Android.' },
       ],
     },
@@ -484,6 +377,8 @@ export const siteEs = {
         { q: '¿Cuánto cuesta la recepcionista con IA?', a: '19 € al mes (17 € en anual) con 1.000 respuestas, o incluida en Growth, Practice y Clinic. Las de más, a 19 € cada 1.000, solo las que uses, y puedes ponerle un límite.' },
         { q: '¿Cuesta algo VeriFactu?', a: 'No. Está incluido en todos los planes, también cuando envías de verdad a la AEAT.' },
         { q: '¿Los precios llevan IVA?', a: 'No. Se añade un 21 % de IVA en la factura.' },
+        { q: '¿La migración tiene algún coste?', a: 'No. Va incluida en todos los planes: traes tus pacientes, citas y bonos desde PracticeHub, desde otro programa que exporte o desde un Excel, y puedes repetir la importación sin que se duplique nada.' },
+        { q: '¿Hay permanencia?', a: 'No. El plan mensual se paga mes a mes y el anual, un año por adelantado. Si dejas de pagar, la cuenta queda en solo lectura y puedes seguir exportando tus datos.' },
       ],
     },
     capture: {

@@ -68,7 +68,7 @@ export default defineNuxtConfig({
     detectBrowserLanguage: false,
     vueI18n: fileURLToPath(new URL('./app/i18n/i18n.config.ts', import.meta.url)),
   },
-  // Keeps the two noindex'd legal pages (see their own robots meta) out of
+  // Keeps the three noindex'd legal pages (see their own robots meta) out of
   // the generated sitemap too, in both locales -- a URL that's both listed
   // and noindexed is a common inconsistency flagged by SEO audits.
   // /sitemap.xml is a redirect to sitemap_index.xml, and prerendering turns
@@ -138,6 +138,9 @@ export default defineNuxtConfig({
     exclude: [
       '/aviso-legal',
       '/politica-de-privacidad',
+      '/politica-de-cookies',
+      '/en/cookie-policy',
+      '/fr/politique-de-cookies',
       '/en/legal-notice',
       '/en/privacy-policy',
       '/fr/mentions-legales',

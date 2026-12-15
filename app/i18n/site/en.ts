@@ -1,9 +1,11 @@
 // English copy for the redesigned pages. Same keys as site/es.ts.
 // vue-i18n reserves @ { } | in messages: none of these strings may use them.
+import { featureEn } from './feature/en'
 import { specialtyEn } from './specialty/en'
 
 export const siteEn = {
   specialty: specialtyEn,
+  feature: featureEn,
   site: {
     skip: 'Skip to content',
     menu: 'Menu',
@@ -34,8 +36,9 @@ export const siteEn = {
       reception: 'Front desk',
       clinic: 'Treatment and billing',
       receptionist: ['AI receptionist', 'Answers and books on WhatsApp'],
-      agenda: ['Calendar', 'Room or table assigned for you'],
-      waitlist: ['Waitlist', 'Re-offers the cancelled slot'],
+      agenda: ['Online scheduling', 'Rooms assigned, waiting list'],
+      reminders: ['WhatsApp reminders', 'The patient confirms or changes'],
+      records: ['Clinical records', 'Notes, forms and signatures'],
       automations: ['Automations', 'Reminders and workflows'],
       billing: ['Packages and memberships', 'Recurring billing with Stripe'],
       verifactu: ['VeriFactu invoices', 'QR code and filing with the AEAT'],
@@ -76,7 +79,8 @@ export const siteEn = {
       privacy: 'Privacy',
       terms: 'Legal notice',
       declaration: 'VERI*FACTU declaration',
-      cookies: 'Cookies',
+      cookiePolicy: 'Cookie policy',
+      cookies: 'Cookie preferences',
       language: 'Language',
     },
   },
@@ -219,8 +223,6 @@ export const siteEn = {
         illAlt: 'A calendar with confirmed appointments and a message on a phone',
       },
     },
-    seoTitle: 'QuiroFlow — Practice management software for clinics',
-    seoDescription: 'Calendar, AI receptionist on WhatsApp, packages, VeriFactu invoicing and a patient app. For chiropractic, physiotherapy, osteopathy and podiatry clinics.',
     hero: {
       h1: 'Practice management software for clinics',
       lead: 'Your clinic’s calendar, WhatsApp, packages and VeriFactu invoices in one program. From €45 a month per practitioner.',
@@ -252,50 +254,6 @@ export const siteEn = {
       },
       review: ['Review requested', 'After the visit'],
     },
-    agenda: {
-      h2: 'Who has arrived, who is in session and who is at the desk',
-      lead: 'The calendar assigns the room or table and tracks where each patient is. Open an appointment and you see their plan, their package and what they owe.',
-      link: 'See every feature',
-      aria: 'Today’s calendar in QuiroFlow with each patient’s status, beside one patient’s open record with her care plan and package',
-      window: {
-        crumb: 'Calendar',
-        view: 'Today',
-        search: 'Search',
-        side: [['Today', '18'], ['Room 1', '9'], ['Room 2', '9'], ['Waiting', '3']],
-        views: 'Views',
-        sideViews: ['Day', 'Week'],
-        cols: ['Patient', 'Appointment', 'Status', 'Time'],
-        states: ['Arrived', 'In session', 'At the desk'],
-        rows: [
-          ['AM', 'Ana Martín', 'Session · Room 1', 'done', 'At the desk', '09:00'],
-          ['ER', 'Elena Ruiz', 'First visit · Room 2', '', 'Arrived', '09:15'],
-          ['DS', 'Diego Sanz', 'Check-up · Room 1', '', 'Arrived', '09:30'],
-          ['LG', 'Laura Gil', 'Session · Room 2', '', 'Arrived', '09:45'],
-          ['CR', 'Carlos Rey', 'Session · Room 1', 'you', 'Not confirmed', '10:00'],
-          ['MG', 'María Gómez', 'From waitlist · Room 2', '', 'Arrived', '10:00'],
-          ['SP', 'Sofía Prieto', 'Session · Room 1', 'you', 'Confirmed', '10:30'],
-          ['JL', 'Jorge León', 'Re-assessment · Room 2', 'you', 'Confirmed', '10:45'],
-          ['NV', 'Nuria Vidal', 'Session · Room 1', 'you', 'Confirmed', '11:00'],
-          ['PT', 'Pablo Torres', 'Session · Room 2', 'you', 'Confirmed', '11:15'],
-        ],
-      },
-      record: {
-        name: 'Elena Ruiz',
-        sub: 'First visit · 09:15 · Room 2',
-        status: 'Arrived',
-        plan: ['Care plan', '12 visits', 'once a week', 'Week 5: one visit behind'],
-        bono: ['10-session package', '7 of 10', 'left', 'Shared with two family members', 'Membership active · billed on the 1st'],
-        rows: [
-          ['First-visit form', 'Signed on her phone, yesterday 20:14'],
-          ['Posture analysis', 'Shoulders 4.2° right · Pelvis 1.8° left'],
-          ['Invoice F2027-0142', '€45.00 · Accepted by the AEAT'],
-          ['Home exercises', '3 of 5 days this week'],
-          ['Check-up reminder', 'WhatsApp in 6 weeks'],
-          ['Google review', 'Requested after the visit'],
-          ['Next appointment', 'Thursday 10:00 · Room 2'],
-        ],
-      },
-    },
     receptionist: {
       h2: 'An AI receptionist that answers your WhatsApp',
       lead: 'It replies to your patients and to people writing for the first time, using the prices and hours you gave it. It checks your calendar, offers the free slots and books or moves the appointment.',
@@ -312,56 +270,6 @@ export const siteEn = {
         input: 'Write a message',
       },
     },
-    statement: {
-      label: 'One record',
-      before: 'A patient writes to you from an ad, books, comes in, pays for a package and gets an invoice. All of it ends up in ',
-      strong: 'the same record',
-      after: ', with nothing copied from one program to another.',
-    },
-    features: {
-      h2: 'What it does with free slots and care plans',
-      waitlist: {
-        title: 'Re-offers the cancelled slot',
-        body: 'Someone cancels and the first person on the waitlist gets a link to take that time.',
-        slot: [['Thu 10:00 · Room 2'], ['Sofía P.', 'Cancelled'], ['Offered to María G.', 'Booked']],
-        list: [['Waitlist'], ['María G.', '1st'], ['Jorge L.', '2nd']],
-      },
-      plans: {
-        title: 'Flags patients who stop coming',
-        body: 'They were due every week and have gone twelve days without an appointment: they show up on a list.',
-        rows: [['Care plans'], ['Carlos R. · weekly', '12 days'], ['Laura G. · fortnightly', 'On track'], ['Nuria V. · weekly', 'On track']],
-      },
-      billing: {
-        title: 'Bills packages and memberships',
-        body: 'A whole family can share one package. Memberships are charged every month through Stripe.',
-        rows: [['10-session package', '€380.00'], ['Used', '3 of 10'], ['Monthly membership', 'Paid'], ['Next charge', '1 December']],
-      },
-      verifactu: {
-        title: 'Issues VeriFactu invoices',
-        body: 'Every invoice carries its QR code and goes to the AEAT a minute after you issue it.',
-        rows: [['F2027-0142', '€45.00'], ['Chained to F2027-0141'], ['Sent to the AEAT', 'Accepted'], ['Clinic series', 'Valencia']],
-      },
-      app: {
-        title: 'Runs the clinic from your phone',
-        body: 'There is an app for iPhone, iPad and Android, used by your team and by your patients.',
-        rows: [['Your patients'], ['Confirm or change an appointment'], ['Pay an invoice by card'], ['Home exercises, with video']],
-      },
-    },
-    money: {
-      h2: 'Payments and invoices',
-    },
-    patientApp: {
-      h2: 'Your patients’ app',
-      lead: 'Patients confirm or move their appointment, tick off their home exercises, see their posture improve and pay their invoices. The same app on iPhone and Android.',
-      alts: ['The patient app home screen with the next appointment confirmed and the sessions left', 'The patient’s appointments, the next one to confirm and the past ones', 'Home exercises, with the video showing how to do a glute bridge and the days done this week', 'Posture progress, with the trend and the figure before and now', 'The patient’s billing with the package, what is due and the charges'],
-      labels: ['Home', 'Appointments', 'Billing'],
-    },
-    teamApp: {
-      h2: 'The clinic on your team’s phone',
-      lead: 'Today’s calendar, every patient’s record and the WhatsApp inbox, from the phone too. Sign in with Face ID and get a notice for every new booking.',
-      rows: ['Who is in session and who is arriving', 'The record with the plan, notes and payments', 'Call, message or book without going to the desk'],
-      alts: ['My day in the team app, with takings and this week’s visits', 'Today’s calendar on the phone, each patient with their status', 'A patient record on the phone, with her care plan'],
-    },
     claude: {
       h2: 'Ask Claude about your calendar',
       lead: 'QuiroFlow is in Claude’s connector directory. Connect it with your QuiroFlow login and ask the way you would ask the front desk: who is coming tomorrow, what is free on Thursday or when a patient is next in.',
@@ -377,21 +285,6 @@ export const siteEn = {
         reply: 'What is free on Thursday for an adjustment?',
         input: 'Write to Claude',
       },
-    },
-    automations: {
-      h2: 'Automations you build yourself',
-      lead: 'You choose what starts it, such as an appointment the patient missed, and what happens next: messages, waits and a different path depending on the reply.',
-      example: 'In this example, when a patient misses a visit it writes to them on WhatsApp to rebook and, if they have not replied in two days, tells their practitioner.',
-      link: 'See the automations',
-      alt: 'The automation editor with the no-show flow: a tag, a WhatsApp message, a wait for the reply and a notice to the practitioner',
-    },
-    specialties: {
-      h2: 'For chiropractic, physiotherapy, osteopathy and podiatry',
-      lead: 'You set the appointment types, rooms and forms yourself, so it fits whether you call it an adjustment, a session or a treatment.',
-      chiro: { title: 'Chiropractic', body: 'Many visits a day and care plans that run for months.', rows: [['Adjustment · Room 1'], ['Plan', '36 visits'], ['Frequency', '2 a week']] },
-      physio: { title: 'Physiotherapy', body: 'A room or table for every appointment, and packages that count down.', rows: [['Session · Room 2'], ['Package', '4 of 10'], ['Discharge', 'In 3 sessions']] },
-      osteo: { title: 'Osteopathy', body: 'Patients fill in the intake form on their phone before they come.', rows: [['Treatment · Room 1'], ['Intake form', 'Signed'], ['Check-up', 'In 6 weeks']] },
-      podo: { title: 'Podiatry', body: 'Progress photos in the record and product sales with stock.', rows: [['Chiropody · Room 1'], ['Photos', '4 in the record'], ['Insoles', '12 in stock']] },
     },
     switch: {
       h2: 'Switch software over a weekend',
@@ -428,7 +321,7 @@ export const siteEn = {
         { q: 'Does VeriFactu cost extra?', a: 'No. It is included in every plan, also once you send to the AEAT for real.' },
         { q: 'Can I bring my patients from another program or a spreadsheet?', a: 'Yes. Migration is included, and you can run the import again without duplicating anything.' },
         { q: 'Where is my patients’ data stored?', a: 'On servers inside the European Union, backed up daily. Your clinic is the data controller and QuiroFlow signs the data processing agreement.' },
-        { q: 'What does the AI receptionist cost?', a: '€19 a month with 1,000 replies, or included in Growth, Practice and Clinic. Past them, €19 per 1,000, only the ones used.' },
+        { q: 'What does the AI receptionist cost?', a: '€19 a month (€17 billed yearly) with 1,000 replies, or included in Growth, Practice and Clinic. Past them, €19 per 1,000, only the ones used, and you can set a monthly cap.' },
         { q: 'Does it work on phones and tablets?', a: 'Yes. There is an app for the team and for patients, on iPhone, iPad and Android.' },
       ],
     },
@@ -479,6 +372,8 @@ export const siteEn = {
         { q: 'What does the AI receptionist cost?', a: '€19 a month (€17 billed yearly) with 1,000 replies, or included in Growth, Practice and Clinic. Past them, €19 per 1,000, only the ones used, and you can set a monthly cap.' },
         { q: 'Does VeriFactu cost extra?', a: 'No. It is included in every plan, also once you send to the AEAT for real.' },
         { q: 'Do prices include VAT?', a: 'No. 21% Spanish VAT is added on the invoice.' },
+        { q: 'Does migration cost anything?', a: 'No. It is included in every plan: you bring your patients, appointments and packages from PracticeHub, from another program that exports, or from a spreadsheet, and you can repeat the import without duplicating anything.' },
+        { q: 'Is there a minimum term?', a: 'No. The monthly plan is paid month by month and the annual one a year in advance. If you stop paying, the account becomes read-only and you can still export your data.' },
       ],
     },
     capture: {

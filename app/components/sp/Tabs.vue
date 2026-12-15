@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { FEATURES, featureRoute } from '~/utils/features'
 import { SHOTS, type Specialty } from '~/utils/specialties'
 
 // The specialty's functions, one tab each, with a real screen beside the
@@ -8,9 +9,12 @@ const props = defineProps<{ h2: string; label: string; items: any[]; meta: Speci
 const localePath = useLocalePath()
 const { locale } = useLocale()
 
-// The VeriFactu guide exists in Spanish only.
-const href = (to: string) => to === 'verifactu' ? localePath(locale.value === 'es' ? 'verifactu-clinicas' : 'funcionalidades') : localePath(to)
-const tabs = computed(() => props.items.map((item, i) => ({ ...item, id: props.meta[i].id, to: props.meta[i].to, shot: SHOTS[props.meta[i].shot] })))
+const c = useCopy()
+const see = computed(() => c('feature.common.see') as Record<string, string>)
+// A tab that has its own page links to it, with that page's name on the link.
+const href = (to: string) => localePath(featureRoute(to, locale.value))
+const linkText = (to: string, fallback: string) => to in FEATURES ? see.value[to] : fallback
+const tabs = computed(() => props.items.map((item, i) => ({ ...item, id: props.meta[i].id, to: props.meta[i].to, link: linkText(props.meta[i].to, item.link), shot: SHOTS[props.meta[i].shot] })))
 const current = ref(props.meta[0].id)
 
 function onKey(e: KeyboardEvent, i: number) {

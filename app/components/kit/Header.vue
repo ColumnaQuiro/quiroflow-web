@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { featureRoute } from '~/utils/features'
 import { SIGNUP_URL } from '~/utils/links'
 
 // nav-mega (taste-skill): one fixed bar, two words open a full-width panel.
@@ -8,6 +9,10 @@ const c = useCopy()
 const site = computed(() => c('site'))
 const localePath = useLocalePath()
 const features = (hash = '') => `${localePath('funcionalidades')}${hash ? `#${hash}` : ''}`
+// Each function has its own page; invoicing is the VeriFactu guide, in
+// Spanish only (elsewhere it opens the features page).
+const { locale } = useLocale()
+const feature = (k: string) => k === 'verifactu' && locale.value !== 'es' ? features('cobros') : localePath(featureRoute(k, locale.value))
 const home = (hash: string) => `${localePath('index')}#${hash}`
 </script>
 
@@ -23,19 +28,20 @@ const home = (hash: string) => `${localePath('index')}#${hash}`
             <div class="wrap grid">
               <div class="menu-col span-3">
                 <p class="t-label">{{ site.productMenu.reception }}</p>
-                <a :href="features('recepcionista')">{{ site.productMenu.receptionist[0] }}<span>{{ site.productMenu.receptionist[1] }}</span></a>
-                <a :href="features('consulta')">{{ site.productMenu.agenda[0] }}<span>{{ site.productMenu.agenda[1] }}</span></a>
-                <a :href="features('consulta')">{{ site.productMenu.waitlist[0] }}<span>{{ site.productMenu.waitlist[1] }}</span></a>
+                <a :href="feature('recepcionista')">{{ site.productMenu.receptionist[0] }}<span>{{ site.productMenu.receptionist[1] }}</span></a>
+                <a :href="feature('agenda')">{{ site.productMenu.agenda[0] }}<span>{{ site.productMenu.agenda[1] }}</span></a>
+                <a :href="feature('recordatorios')">{{ site.productMenu.reminders[0] }}<span>{{ site.productMenu.reminders[1] }}</span></a>
                 <a :href="localePath('automatizaciones')">{{ site.productMenu.automations[0] }}<span>{{ site.productMenu.automations[1] }}</span></a>
               </div>
               <div class="menu-col span-3">
                 <p class="t-label">{{ site.productMenu.clinic }}</p>
-                <a :href="features('cobros')">{{ site.productMenu.billing[0] }}<span>{{ site.productMenu.billing[1] }}</span></a>
-                <a :href="features('cobros')">{{ site.productMenu.verifactu[0] }}<span>{{ site.productMenu.verifactu[1] }}</span></a>
-                <a :href="features('reservas')">{{ site.productMenu.app[0] }}<span>{{ site.productMenu.app[1] }}</span></a>
+                <a :href="feature('historia')">{{ site.productMenu.records[0] }}<span>{{ site.productMenu.records[1] }}</span></a>
+                <a :href="feature('bonos')">{{ site.productMenu.billing[0] }}<span>{{ site.productMenu.billing[1] }}</span></a>
+                <a :href="feature('verifactu')">{{ site.productMenu.verifactu[0] }}<span>{{ site.productMenu.verifactu[1] }}</span></a>
+                <a :href="feature('app')">{{ site.productMenu.app[0] }}<span>{{ site.productMenu.app[1] }}</span></a>
                 <a :href="features()">{{ site.productMenu.all[0] }}<span>{{ site.productMenu.all[1] }}</span></a>
               </div>
-              <a class="menu-card span-3 start-10" :href="features('recepcionista')">
+              <a class="menu-card span-3 start-10" :href="feature('recepcionista')">
                 <div class="panel">
                   <div class="mini mini--sm">
                     <div>{{ site.productMenu.cardMock[0] }}</div>

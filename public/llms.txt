@@ -1,6 +1,6 @@
 # QuiroFlow
 
-> QuiroFlow es un software de gestión en la nube para clínicas de quiropráctica, fisioterapia, osteopatía y podología en España. Reúne en una sola app la captación de pacientes, la recepcionista con IA por WhatsApp, la agenda con asignación automática de sala, los planes de cuidado, los bonos con cobro recurrente, la facturación VeriFactu y la app del paciente. Lo desarrolla COLUMNAQUIRO S.L. (Valencia, España).
+> QuiroFlow es un software de gestión en la nube para clínicas de quiropráctica, fisioterapia, osteopatía y podología en España. Reúne en una sola app la captación de pacientes, la recepcionista con IA por WhatsApp, la agenda online con salas, los planes de cuidado, los bonos con cobro recurrente, la facturación VeriFactu y la app del paciente. Lo desarrolla COLUMNAQUIRO S.L. (Valencia, España).
 
 Datos clave:
 
@@ -17,12 +17,13 @@ Datos clave:
 - Solo: 45 €/mes (40 €/mes en anual). 1 profesional, 1 sede.
 - Practice: 99 €/mes (89 €/mes en anual). Hasta 4 profesionales, 1 sede. Incluye Growth (leads de Facebook e Instagram, recepcionista con IA y reseñas de Google). Profesional adicional: 19 €/mes.
 - Clinic: 149 €/mes (134 €/mes en anual). 6 profesionales y 2 sedes incluidos; profesional adicional: 19 €/mes; sede adicional: 29 €/mes. API y webhooks, migración asistida y soporte prioritario. Incluye Growth.
-- Add-on Growth en el plan Solo: +39 €/mes. Solo la recepcionista con IA: +19 €/mes (1.000 respuestas al mes incluidas).
+- Add-on Growth en el plan Solo: +39 €/mes. Solo la recepcionista con IA: +19 €/mes (17 €/mes en anual), con 1.000 respuestas al mes incluidas; las de más, a 19 € cada 1.000, solo las que se usen, con límite mensual opcional. La recepcionista va incluida en Growth, Practice y Clinic.
+- Recepción, administración y dirección no pagan. Sin permanencia: el plan mensual se paga mes a mes.
 
 ## Qué lo diferencia
 
-- Agenda que asigna la sala automáticamente al reservar.
-- Lista de espera que reofrece el hueco de una cancelación al primer paciente de la lista.
+- Agenda que asigna la sala automáticamente en las reservas online y desde la app.
+- Lista de espera que ofrece el hueco de una cancelación a los pacientes apuntados, por WhatsApp o email.
 - Aviso de paciente retrasado respecto a su plan de cuidado.
 - Bonos y membresías con cobro recurrente.
 - Recepcionista con IA que contesta WhatsApp con los huecos reales de la agenda y reserva o mueve citas; WhatsApp e Instagram llegan a la misma bandeja.
@@ -34,9 +35,21 @@ Datos clave:
 - [Software para fisioterapia](https://quiroflow.com/software-fisioterapia): bonos, ejercicios en casa y agenda por salas
 - [Software para osteópatas](https://quiroflow.com/software-osteopatia): anamnesis y diagrama corporal desde el móvil, análisis postural y revisiones
 - [Software para podólogos](https://quiroflow.com/software-podologia): agenda por gabinete, fotos en la ficha y venta de productos con stock
-- [VERI*FACTU para clínicas](https://quiroflow.com/verifactu-clinicas): qué es, fechas en vigor y aplazamiento anunciado, y cómo factura QuiroFlow con QR y envío a la AEAT
-- [Recepcionista con IA y automatizaciones](https://quiroflow.com/automatizaciones): WhatsApp, recordatorios y campañas
-- [Precios](https://quiroflow.com/#precios)
+- [Funcionalidades](https://quiroflow.com/funcionalidades): todo lo que incluye, por áreas
+- [Automatizaciones](https://quiroflow.com/automatizaciones): WhatsApp, recordatorios y campañas
+- [Precios](https://quiroflow.com/precios): planes, extras y preguntas sobre el precio
+- [Cambiar de programa](https://quiroflow.com/cambiar-de-programa): migración incluida y qué datos se traen
+- [Comparativa](https://quiroflow.com/comparativa): QuiroFlow frente a otros programas, función por función
+
+## Funciones
+
+- [Agenda online para clínicas](https://quiroflow.com/agenda-online-clinicas): reserva online, salas y lista de espera
+- [Recordatorios de citas por WhatsApp](https://quiroflow.com/recordatorios-whatsapp-clinicas): desde el número de la clínica, con confirmación del paciente
+- [Recepcionista con IA](https://quiroflow.com/recepcionista-ia-clinicas): contesta WhatsApp, Instagram y el chat de la web, y reserva, mueve o cancela citas
+- [Historia clínica digital](https://quiroflow.com/historia-clinica-digital): notas con plantillas, formularios y firma
+- [Bonos y membresías](https://quiroflow.com/bonos-y-membresias): sesiones descontadas al cobrar, cuotas periódicas y domiciliación SEPA
+- [App para pacientes](https://quiroflow.com/app-pacientes): citas, ejercicios, documentos y pagos en iPhone y Android
+- [VERI*FACTU para clínicas](https://quiroflow.com/verifactu-clinicas): qué es, fecha en vigor (antes del 6 de octubre de 2028) y cómo factura QuiroFlow con QR y envío a la AEAT
 
 ## Comparativas
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { FEATURES } from '~/utils/features'
 import { BOOKING_URL, SIGNUP_URL } from '~/utils/links'
 import type { Locale } from '~/composables/useLocale'
 
@@ -11,11 +12,12 @@ const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
 const { reopen } = useConsent()
 
-// The home closes with its own band (HsCta), so the footer there is the
-// links alone and as tall as they are.
+// The home, the specialty, feature, automations, alternative and guide pages close with their own
+// band (HsCta), so the footer there is the links alone and as tall as they are.
 const route = useRoute()
 const routeBaseName = useRouteBaseName()
-const bare = computed(() => { const n = String(routeBaseName(route) ?? ''); return n === 'index' || n.startsWith('software-') })
+const OWN_CLOSE = new Set(['index', 'verifactu-clinicas', 'automatizaciones', ...Object.values(FEATURES).map(f => f.route)])
+const bare = computed(() => { const n = String(routeBaseName(route) ?? ''); return OWN_CLOSE.has(n) || /^(software-|alternativa-a-|recursos)/.test(n) })
 
 // Same constants and reasons as TheFooter.vue: the declaración responsable
 // has to be reachable before a clinic buys (Orden HAC/1177/2024, art. 15.3),
@@ -88,6 +90,7 @@ const localeHref = (l: Locale) => switchLocalePath(l) || localePath('index', l)
             <a :href="localePath('politica-de-privacidad')">{{ site.footer.privacy }}</a>
             <a :href="localePath('aviso-legal')">{{ site.footer.terms }}</a>
             <a :href="DECLARATION_URL">{{ site.footer.declaration }}</a>
+            <a :href="localePath('politica-de-cookies')">{{ site.footer.cookiePolicy }}</a>
             <button type="button" class="footer__cookies" @click="reopen">{{ site.footer.cookies }}</button>
           </nav>
           <nav class="footer__langs" :aria-label="site.footer.language">

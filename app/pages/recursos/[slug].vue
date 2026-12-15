@@ -2,11 +2,16 @@
 import { findPost } from '~/content/posts'
 import type { Locale } from '~/composables/useLocale'
 
+// One guide, on the new layout: a single reading column, the email form and
+// the closing band. The text comes from content/posts.ts, unchanged.
 definePageMeta({
+  layout: 'kit',
   i18n: { paths: { en: '/resources/[slug]', fr: '/ressources/[slug]' } },
 })
 
-const t = useT()
+const c = useCopy()
+const r = computed(() => c('resources'))
+const sp = computed(() => c('specialty.common'))
 const { locale } = useLocale()
 const localePath = useLocalePath()
 const route = useRoute()
@@ -49,52 +54,65 @@ usePageSeo({
   jsonLdKey: 'ld-json-post',
   jsonLd: ({ url, locale: l }) => ({
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: post.value!.title[l],
-    description: post.value!.description[l],
-    datePublished: post.value!.date,
-    mainEntityOfPage: url,
-    publisher: { '@id': 'https://quiroflow.com/#organization' },
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: post.value!.title[l],
+        description: post.value!.description[l],
+        datePublished: post.value!.date,
+        mainEntityOfPage: url,
+        publisher: { '@id': 'https://quiroflow.com/#organization' },
+      },
+      breadcrumbJsonLd([
+        { name: sp.value.home, url: `https://quiroflow.com${localePath('index')}` },
+        { name: r.value.badge, url: `https://quiroflow.com${localePath('recursos')}` },
+        { name: post.value!.title[l], url },
+      ]),
+    ],
   }),
 })
 </script>
 
 <template>
-  <div>
-    <article class="py-20">
-      <div class="mx-auto flex max-w-[720px] flex-col gap-6 px-8">
-        <NuxtLink :to="localePath('recursos')" class="text-[13.5px] font-semibold text-brand-text hover:underline">
-          ← {{ t('resources.backToList') }}
-        </NuxtLink>
-
-        <header class="flex flex-col gap-3">
-          <p class="text-[12.5px] font-semibold uppercase tracking-wide text-ink-faint">
-            {{ t('resources.publishedOn') }}
-            <time :datetime="entry.date">{{ dateFormatter.format(new Date(entry.date)) }}</time>
-            · {{ entry.readingMinutes }} {{ t('resources.readingTime') }}
-          </p>
-          <h1 class="text-[34px] leading-[1.18] tracking-tightTitle text-ink-900">{{ entry.title }}</h1>
-          <p class="text-[16.5px] leading-[1.6] text-ink-muted">{{ entry.description }}</p>
-        </header>
-
-        <div class="flex flex-col gap-5 border-t border-line pt-6">
-          <template v-for="(block, i) in entry.body" :key="i">
-            <h2 v-if="block.type === 'h2'" class="mt-3 text-[24px] tracking-tightTitle text-ink-900">{{ block.text }}</h2>
-            <p v-else-if="block.type === 'p'" class="text-[15.5px] leading-[1.75] text-ink-muted">{{ block.text }}</p>
-            <ul v-else class="flex flex-col gap-2.5">
-              <li v-for="item in block.items" :key="item" class="flex items-start gap-2.5 text-[15px] leading-[1.7] text-ink-muted">
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" class="mt-1 shrink-0" aria-hidden="true">
-                  <circle cx="9" cy="9" r="9" fill="#EEF0FE" />
-                  <path d="M5.5 9.3l2.2 2.2 4.8-5" stroke="#4F46E5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-                </svg>
-                <span>{{ item }}</span>
-              </li>
-            </ul>
-          </template>
+  <main id="top">
+    <div class="hs hs--sp">
+      <article class="hs-hero hs-hero--plain" aria-labelledby="hero-h">
+        <div class="wrap">
+          <div class="hs-article">
+            <nav class="hs-crumbs" :aria-label="sp.crumbs">
+              <ol>
+                <li><a :href="localePath('index')">{{ sp.home }}</a></li>
+                <li><a :href="localePath('recursos')">{{ r.badge }}</a></li>
+              </ol>
+            </nav>
+            <p class="hs-meta">
+              {{ r.publishedOn }}
+              <time :datetime="entry.date">{{ dateFormatter.format(new Date(entry.date)) }}</time>
+              · {{ entry.readingMinutes }} {{ r.readingTime }}
+            </p>
+            <h1 id="hero-h">{{ entry.title }}</h1>
+            <p class="hs-lead">{{ entry.description }}</p>
+            <div class="hs-article__body">
+              <template v-for="(block, i) in entry.body" :key="i">
+                <h2 v-if="block.type === 'h2'">{{ block.text }}</h2>
+                <p v-else-if="block.type === 'p'">{{ block.text }}</p>
+                <ul v-else class="hs-ticks">
+                  <li v-for="item in block.items" :key="item">{{ item }}</li>
+                </ul>
+              </template>
+            </div>
+            <p><a class="link" :href="localePath('recursos')">{{ r.backToList }}</a></p>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
 
-    <EmailCapture form-name="recursos-articulo-info" />
-  </div>
+      <section class="section hs-tint" aria-label="Email">
+        <div class="wrap hs-capture">
+          <KitEmailCapture form-name="recursos-articulo-info" />
+        </div>
+      </section>
+
+      <HsCta />
+    </div>
+  </main>
 </template>

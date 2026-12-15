@@ -1,4 +1,5 @@
 import type { LocalisedText } from '~/composables/usePageSeo'
+import type { FeatureKey } from '~/utils/features'
 
 // The four specialty pages share one template (components/sp/Page.vue). Here
 // is what differs and is not copy: the route, the head tags and which real
@@ -6,14 +7,16 @@ import type { LocalisedText } from '~/composables/usePageSeo'
 // i18n/site/specialty.
 
 export type SpecialtyKey = 'fisio' | 'quiro' | 'osteo' | 'podo'
-export type ShotKind = 'tablet' | 'phone' | 'plain-phone'
+export type ShotKind = 'tablet' | 'phone' | 'plain-phone' | 'plain'
 export interface Shot { src: string; w: number; h: number; kind: ShotKind; alt: string }
 
 const tablet = (name: string, alt: string): Shot => ({ src: `/screens/tablet-${name}.webp`, w: 1398, h: 1053, kind: 'tablet', alt })
 const phone = (name: string, alt: string): Shot => ({ src: `/screens/movil-${name}.webp`, w: 518, h: 1110, kind: 'phone', alt })
 const app = (name: string, alt: string): Shot => ({ src: `/screens/paciente-${name}.webp`, w: 416, h: 870, kind: 'plain-phone', alt })
+const plain = (name: string, w: number, h: number, alt: string): Shot => ({ src: `/screens/${name}.webp`, w, h, kind: 'plain', alt })
 
-// alt is a key of specialty.common.alts.
+// alt is a key of specialty.common.alts, or of feature.common.alts for the
+// screens only the feature pages show.
 export const SHOTS = {
   dia: tablet('dia', 'dia'),
   semana: tablet('semana', 'semana'),
@@ -26,10 +29,15 @@ export const SHOTS = {
   facturas: app('facturas', 'facturas'),
   ejercicios: app('ejercicios', 'ejercicios'),
   progreso: app('progreso', 'progreso'),
+  inicio: app('inicio', 'inicio'),
+  citas: app('citas', 'citas'),
+  midia: phone('midia', 'midia'),
+  recepcionista: plain('recepcionista', 592, 706, 'recepcionista'),
+  automatizacion: plain('automatizacion', 1280, 800, 'automatizacion'),
 } as const
 export type ShotName = keyof typeof SHOTS
 
-type Tab = { id: string; shot: ShotName; to: 'funcionalidades' | 'automatizaciones' | 'verifactu' }
+type Tab = { id: string; shot: ShotName; to: 'funcionalidades' | 'automatizaciones' | 'verifactu' | FeatureKey }
 
 export interface Specialty {
   route: string
@@ -68,12 +76,12 @@ export const SPECIALTIES: Record<SpecialtyKey, Specialty> = {
     },
     heroPhone: 'paciente',
     tabs: [
-      { id: 'agenda', shot: 'semana', to: 'funcionalidades' },
-      { id: 'historia', shot: 'nota', to: 'funcionalidades' },
-      { id: 'bonos', shot: 'cobro', to: 'funcionalidades' },
+      { id: 'agenda', shot: 'semana', to: 'agenda' },
+      { id: 'historia', shot: 'nota', to: 'historia' },
+      { id: 'bonos', shot: 'cobro', to: 'bonos' },
       { id: 'facturacion', shot: 'facturas', to: 'verifactu' },
-      { id: 'ejercicios', shot: 'ejercicios', to: 'funcionalidades' },
-      { id: 'whatsapp', shot: 'bandeja', to: 'automatizaciones' },
+      { id: 'ejercicios', shot: 'ejercicios', to: 'app' },
+      { id: 'whatsapp', shot: 'bandeja', to: 'recordatorios' },
     ],
     own: 'ficha',
   },
@@ -97,12 +105,12 @@ export const SPECIALTIES: Record<SpecialtyKey, Specialty> = {
     },
     heroPhone: 'plan',
     tabs: [
-      { id: 'agenda', shot: 'semana', to: 'funcionalidades' },
-      { id: 'historia', shot: 'nota', to: 'funcionalidades' },
+      { id: 'agenda', shot: 'semana', to: 'agenda' },
+      { id: 'historia', shot: 'nota', to: 'historia' },
       { id: 'planes', shot: 'ficha', to: 'funcionalidades' },
-      { id: 'bonos', shot: 'cobro', to: 'verifactu' },
-      { id: 'whatsapp', shot: 'bandeja', to: 'automatizaciones' },
-      { id: 'app', shot: 'paciente', to: 'funcionalidades' },
+      { id: 'bonos', shot: 'cobro', to: 'bonos' },
+      { id: 'whatsapp', shot: 'bandeja', to: 'recordatorios' },
+      { id: 'app', shot: 'paciente', to: 'app' },
     ],
     own: 'progreso',
   },
@@ -126,12 +134,12 @@ export const SPECIALTIES: Record<SpecialtyKey, Specialty> = {
     },
     heroPhone: 'paciente',
     tabs: [
-      { id: 'agenda', shot: 'semana', to: 'funcionalidades' },
-      { id: 'historia', shot: 'nota', to: 'funcionalidades' },
-      { id: 'bonos', shot: 'cobro', to: 'funcionalidades' },
+      { id: 'agenda', shot: 'semana', to: 'agenda' },
+      { id: 'historia', shot: 'nota', to: 'historia' },
+      { id: 'bonos', shot: 'cobro', to: 'bonos' },
       { id: 'facturacion', shot: 'facturas', to: 'verifactu' },
-      { id: 'whatsapp', shot: 'bandeja', to: 'automatizaciones' },
-      { id: 'app', shot: 'plan', to: 'funcionalidades' },
+      { id: 'whatsapp', shot: 'bandeja', to: 'recordatorios' },
+      { id: 'app', shot: 'plan', to: 'app' },
     ],
     own: 'progreso',
   },
@@ -155,12 +163,12 @@ export const SPECIALTIES: Record<SpecialtyKey, Specialty> = {
     },
     heroPhone: 'paciente',
     tabs: [
-      { id: 'agenda', shot: 'semana', to: 'funcionalidades' },
-      { id: 'historia', shot: 'nota', to: 'funcionalidades' },
-      { id: 'cobros', shot: 'cobro', to: 'funcionalidades' },
+      { id: 'agenda', shot: 'semana', to: 'agenda' },
+      { id: 'historia', shot: 'nota', to: 'historia' },
+      { id: 'cobros', shot: 'cobro', to: 'bonos' },
       { id: 'facturacion', shot: 'facturas', to: 'verifactu' },
-      { id: 'whatsapp', shot: 'bandeja', to: 'automatizaciones' },
-      { id: 'app', shot: 'plan', to: 'funcionalidades' },
+      { id: 'whatsapp', shot: 'bandeja', to: 'recordatorios' },
+      { id: 'app', shot: 'plan', to: 'app' },
     ],
     own: null,
   },
