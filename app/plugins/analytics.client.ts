@@ -160,8 +160,8 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   nuxtApp.hook('app:mounted', () => rememberAttribution())
 
-  // A demo booking finishes on calendar.app.google and a trial sign-up
-  // finishes on app.quiroflow.com -- both off this domain, so the click-out
+  // A demo booking finishes on quiroflow.app.quiroflow.com and a trial
+  // sign-up on app.quiroflow.com -- both off this domain, so the click-out
   // is the only thing we can observe. Delegated on document rather than wired
   // into each of the components that render one of these links, so a new
   // button anywhere is tracked without remembering to add it.
@@ -174,6 +174,9 @@ export default defineNuxtPlugin((nuxtApp) => {
       if (link.href.startsWith(BOOKING_URL)) {
         trackConversion('demo')
         trackMetaConversion('demo')
+        // The booking page reads gclid/utm_* from its own query and stores
+        // them on the visit, so a demo booked from an ad is tied to it there.
+        link.href = signupHref(link.href)
       }
       else if (link.href.startsWith(SIGNUP_URL)) {
         trackConversion('signup')
