@@ -16,26 +16,9 @@ export const fr: Messages = {
     startTrialShort: 'Essayer',
   },
 
-  hero: {
-    badge: 'Logiciel de gestion pour cabinets',
-    titleLine1: 'Tout votre cabinet dans une seule app.',
-    titleLine2: 'Du premier message au bilan de suivi.',
-    description: "Les prospects de vos publicités, la réceptionniste IA qui répond et réserve, l'agenda, l'analyse posturale, les plans de soins, les forfaits, les factures VeriFactu et l'app de vos patients. Tout partage le même dossier patient : rien à synchroniser, rien ne se perd en route. Pour les cabinets de chiropraxie, kinésithérapie, ostéopathie et podologie.",
-    ctaPrimary: "Démarrer l'essai de 15 jours",
-    ctaSecondary: 'Réserver une démo',
-    seeFeatures: 'Voir les fonctionnalités',
-    proof: ['15 jours d\'essai', 'Sans carte bancaire', 'Migration incluse'],
-    // The five steps of a patient's journey, which name the One app section below.
-    verbs: ['Attirer', 'Répondre', 'Soigner', 'Encaisser', 'Fidéliser'],
-  },
 
 
 
-  video: {
-    eyebrow: 'Voir le produit',
-    title: 'QuiroFlow en fonctionnement, en 90 secondes',
-    description: "Un tour de l'agenda, des forfaits et des rappels avec de vraies données de cabinet — sans diapositives.",
-  },
 
 
 
@@ -439,33 +422,4 @@ export const fr: Messages = {
     analyticsBody: "Mesure agrégée de l'utilisation du site, pour savoir quelles pages fonctionnent.",
   },
 
-  mockups: {
-    calendar: {
-      weekLabel: 'Semaine de travail',
-      dateRange: '1 – 5 sept.',
-      days: ['LUN', 'MAR', 'MER'],
-      types: {
-        ajuste: 'Séance',
-        primeraVisita: '1re visite',
-        revision: 'Contrôle',
-        cancelada: 'Annulé',
-      },
-    },
-    whatsapp: {
-      reminderHeader: 'RAPPEL AUTOMATIQUE',
-      reminderMessage: 'Bonjour Ana 👋 Petit rappel de votre rendez-vous demain à 10h00 avec Marta.',
-      confirmBtn: '✅ Confirmer ma présence',
-      rescheduleBtn: '🔁 Reporter',
-      confirmedReply: 'Confirmé ✅',
-      inboundHeader: 'MESSAGE REÇU → BOÎTE QUIROFLOW',
-      inboundMessage: 'Puis-je amener mon fils au même rendez-vous ?',
-    },
-    booking: {
-      label: 'RÉSERVATION EN LIGNE · votrecabinet.quiroflow.com',
-      practitioners: [
-        { initials: 'AT', name: 'Ana Torres', avail: 'Disponible du lundi au vendredi' },
-        { initials: 'MR', name: 'Marco Ruiz', avail: 'Disponible mardi et jeudi' },
-      ],
-    },
-  },
 }

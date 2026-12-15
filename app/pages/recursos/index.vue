@@ -2,11 +2,16 @@
 import { posts } from '~/content/posts'
 import type { LocalisedText } from '~/composables/usePageSeo'
 
+// The guides, on the new layout: a plain heading, each guide as a card under
+// a hairline, the email form and the closing band. Same words as before.
 definePageMeta({
+  layout: 'kit',
   i18n: { paths: { en: '/resources', fr: '/ressources' } },
 })
 
-const t = useT()
+const c = useCopy()
+const r = computed(() => c('resources'))
+const sp = computed(() => c('specialty.common'))
 const { locale } = useLocale()
 const localePath = useLocalePath()
 
@@ -49,45 +54,53 @@ usePageSeo({
 </script>
 
 <template>
-  <div>
-    <section class="border-b border-line bg-surface-page py-20">
-      <div class="mx-auto flex max-w-[760px] flex-col items-center gap-5 px-8 text-center">
-        <span class="w-fit rounded-full border border-brand-tintBorder bg-brand-tint px-3 py-[5px] text-[13px] font-semibold text-brand-text">
-          {{ t('resources.badge') }}
-        </span>
-        <h1 class="text-[36px] leading-[1.15] tracking-tightTitle text-ink-900 md:text-[42px]">
-          {{ t('resources.title') }}
-        </h1>
-        <p class="text-[16.5px] leading-[1.6] text-ink-muted">{{ t('resources.description') }}</p>
-      </div>
-    </section>
-
-    <section class="py-20">
-      <div class="mx-auto max-w-[760px] px-8">
-        <div v-if="hasPosts" class="flex flex-col gap-5">
-          <NuxtLink
-            v-for="entry in entries"
-            :key="entry.slug"
-            :to="localePath({ name: 'recursos-slug', params: { slug: entry.slug } })"
-            class="group flex flex-col gap-2 rounded-card border border-line bg-white p-7 transition-colors hover:border-brand"
-          >
-            <p class="text-[12.5px] font-semibold uppercase tracking-wide text-ink-faint">
-              <time :datetime="entry.date">{{ dateFormatter.format(new Date(entry.date)) }}</time>
-              · {{ entry.readingMinutes }} {{ t('resources.readingTime') }}
-            </p>
-            <h2 class="text-[19px] font-semibold tracking-tightTitle text-ink-900">{{ entry.title }}</h2>
-            <p class="text-[14.5px] leading-[1.65] text-ink-muted">{{ entry.description }}</p>
-            <span class="mt-1 text-[14px] font-semibold text-brand-text group-hover:underline">{{ t('resources.readMore') }} →</span>
-          </NuxtLink>
+  <main id="top">
+    <div class="hs hs--sp">
+      <section class="hs-hero hs-hero--plain" aria-labelledby="hero-h">
+        <div class="wrap hs-hero__text">
+          <nav class="hs-crumbs" :aria-label="sp.crumbs">
+            <ol>
+              <li><a :href="localePath('index')">{{ sp.home }}</a></li>
+              <li aria-current="page">{{ r.badge }}</li>
+            </ol>
+          </nav>
+          <h1 id="hero-h">{{ r.title }}</h1>
+          <p class="hs-lead">{{ r.description }}</p>
         </div>
+      </section>
 
-        <div v-else class="rounded-card border border-line bg-white p-8 text-center">
-          <h2 class="text-[20px] font-semibold tracking-tightTitle text-ink-900">{{ t('resources.empty.title') }}</h2>
-          <p class="mx-auto mt-2 max-w-[480px] text-[14.5px] leading-[1.65] text-ink-muted">{{ t('resources.empty.body') }}</p>
+      <section id="guias" class="section hs-posts" :aria-label="r.badge">
+        <div class="wrap">
+          <div v-if="hasPosts" class="hs-cards hs-cards--posts">
+            <a
+              v-for="entry in entries"
+              :key="entry.slug"
+              class="hs-card"
+              :href="localePath({ name: 'recursos-slug', params: { slug: entry.slug } })"
+            >
+              <p class="hs-meta">
+                <time :datetime="entry.date">{{ dateFormatter.format(new Date(entry.date)) }}</time>
+                · {{ entry.readingMinutes }} {{ r.readingTime }}
+              </p>
+              <h2>{{ entry.title }}</h2>
+              <p>{{ entry.description }}</p>
+              <span class="link">{{ r.readMore }}</span>
+            </a>
+          </div>
+          <div v-else class="hs-stack hs-stack--tight">
+            <h2 class="hs-h2">{{ r.empty.title }}</h2>
+            <p class="hs-p">{{ r.empty.body }}</p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <EmailCapture form-name="recursos-info" />
-  </div>
+      <section class="section hs-tint" aria-label="Email">
+        <div class="wrap hs-capture">
+          <KitEmailCapture form-name="recursos-info" />
+        </div>
+      </section>
+
+      <HsCta />
+    </div>
+  </main>
 </template>

@@ -20,34 +20,9 @@ export const es = {
     startTrialShort: 'Probar',
   },
 
-  hero: {
-    // Neutral on purpose. The old badge ("Software para quiroprácticos") and
-    // closing line ("Más tiempo ajustando") told every fisio, osteópata and
-    // podólogo arriving from an ad or a referral that the page was not for
-    // them. The vertical-specific framing now lives on /software-quiropractica
-    // and /software-fisioterapia, where it earns its keyword instead of
-    // excluding three quarters of the market on the root URL.
-    badge: 'Software de gestión para clínicas',
-    titleLine1: 'Toda tu clínica en una sola app.',
-    titleLine2: 'Del primer mensaje a la revisión.',
-    description: 'Los leads de tus anuncios, la recepcionista con IA que contesta y reserva, la agenda, el análisis postural, los planes de cuidado, los bonos, las facturas VeriFactu y la app de tus pacientes. Todo comparte la misma ficha, así que nada se sincroniza y nada se pierde por el camino. Para clínicas de quiropráctica, fisioterapia, osteopatía y podología.',
-    ctaPrimary: 'Empezar prueba de 15 días',
-    ctaSecondary: 'Reservar una demo',
-    seeFeatures: 'Ver funcionalidades',
-    // The risk-reversal used to be buried in the small print under Pricing,
-    // which is the one place a visitor who has not scrolled will never see it.
-    proof: ['15 días de prueba', 'Sin tarjeta', 'Migración incluida'],
-    // The five steps of a patient's journey, which name the One app section below.
-    verbs: ['Captar', 'Atender', 'Tratar', 'Cobrar', 'Fidelizar'],
-  },
 
 
 
-  video: {
-    eyebrow: 'Ver el producto',
-    title: 'QuiroFlow funcionando, en 90 segundos',
-    description: 'Una vuelta por la agenda, los bonos y los recordatorios con datos reales de clínica — sin diapositivas.',
-  },
 
 
 
@@ -464,37 +439,6 @@ export const es = {
     analyticsBody: 'Medición agregada del uso de la web para saber qué páginas funcionan y cuáles no.',
   },
 
-  mockups: {
-    calendar: {
-      weekLabel: 'Semana laboral',
-      dateRange: '1 – 5 sept',
-      days: ['LUN', 'MAR', 'MIÉ'],
-      types: {
-        // Neutral by default; the per-vertical pages pass their own label for
-        // the primary appointment type (see quiropractica/fisioterapia.mockups).
-        ajuste: 'Sesión',
-        primeraVisita: '1ª visita',
-        revision: 'Revisión',
-        cancelada: 'Cancelada',
-      },
-    },
-    whatsapp: {
-      reminderHeader: 'RECORDATORIO AUTOMÁTICO',
-      reminderMessage: 'Hola Ana 👋 Te recordamos tu cita mañana a las 10:00 con Marta.',
-      confirmBtn: '✅ Confirmar asistencia',
-      rescheduleBtn: '🔁 Cambiar cita',
-      confirmedReply: 'Confirmado ✅',
-      inboundHeader: 'MENSAJE ENTRANTE → BANDEJA QUIROFLOW',
-      inboundMessage: '¿Puedo llevar a mi hijo a la misma cita?',
-    },
-    booking: {
-      label: 'RESERVA ONLINE · tuclinica.quiroflow.com',
-      practitioners: [
-        { initials: 'AT', name: 'Ana Torres', avail: 'Disponible lunes a viernes' },
-        { initials: 'MR', name: 'Marco Ruiz', avail: 'Disponible martes y jueves' },
-      ],
-    },
-  },
 }
 
 export type Messages = typeof es

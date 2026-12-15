@@ -1,17 +1,51 @@
 <script setup lang="ts">
 import { BOOKING_URL, SIGNUP_URL } from '~/utils/links'
+import { FEATURES, FEATURE_ORDER, featureRoute } from '~/utils/features'
+import { SHOTS, type ShotName } from '~/utils/specialties'
 import type { LocalisedText } from '~/composables/usePageSeo'
 
 // Built as the destination for the "Fisio - automatizaciones IA" ad group:
-// the ads promise an AI receptionist and WhatsApp automation, and until now
-// they landed on a homepage where that section sits below the fold between
-// everything else. Localised slugs for the same reason as the vertical pages.
+// the ads promise an AI receptionist and WhatsApp automation, and the
+// homepage has that between everything else. Localised slugs for the same
+// reason as the specialty pages.
+//
+// On the new layout, built from the home's pieces (components/hs) like the
+// feature pages. The words are the ones it already had (automatizaciones.*,
+// and one block each from receptionist, whatsapp, waitlist, booking and
+// data); the drawn mockups gave way to real captures of the demo clinic.
 definePageMeta({
+  layout: 'kit',
   i18n: { paths: { en: '/automation', fr: '/automatisations' } },
 })
 
-const t = useT()
-const { tm, rt } = useI18n()
+const c = useCopy()
+const a = computed(() => c('automatizaciones'))
+const sp = computed(() => c('specialty.common'))
+const common = computed(() => c('feature.common'))
+const facts = computed(() => c('home.v2.facts') as string[])
+const demo = computed(() => c('site.demo') as string)
+const data = computed(() => c('data'))
+const localePath = useLocalePath()
+const { locale } = useLocale()
+
+const alts = computed<Record<string, string>>(() => ({ ...sp.value.alts, ...common.value.alts }))
+const hero = SHOTS.automatizacion
+
+// The four things it takes off the desk, each beside the screen that does it.
+const BLOCKS: { key: string; shot: ShotName }[] = [
+  { key: 'receptionist', shot: 'recepcionista' },
+  { key: 'whatsapp', shot: 'bandeja' },
+  { key: 'waitlist', shot: 'dia' },
+  { key: 'booking', shot: 'citas' },
+]
+const blocks = computed(() => BLOCKS.map(b => ({ ...c(b.key), id: b.key, shot: SHOTS[b.shot] })))
+
+const edge = computed(() => (a.value.edge.items as { title: string; body: string }[]).map(i => [i.title, i.body]))
+const dataItems = computed(() => (data.value.items as { title: string; body: string }[]).map(i => [i.title, i.body]))
+const others = computed(() => [
+  ...FEATURE_ORDER.map(k => ({ href: localePath(FEATURES[k].route), label: common.value.names[k] })),
+  { href: localePath(featureRoute('verifactu', locale.value)), label: common.value.names.verifactu },
+])
 
 const titles: LocalisedText = {
   es: 'Recepcionista con IA y recordatorios por WhatsApp | QuiroFlow',
@@ -29,29 +63,25 @@ const imageAlts: LocalisedText = {
   fr: 'QuiroFlow — réceptionniste IA et automatisations pour cabinets',
 }
 
+// The FAQ schema lists exactly the questions shown on the page, and the
+// breadcrumb schema the trail above the h1.
 const faqItems = useFaqItems('automatizaciones.faq.items')
-
-// tm() alone returns compiled messages for nested objects, which render as
-// [object Object] -- same rt() treatment as the vertical pages.
-const edgeItems = computed(() =>
-  (tm('automatizaciones.edge.items') as { title: string; body: string }[]).map(item => ({
-    title: rt(item.title),
-    body: rt(item.body),
-  })),
-)
 
 usePageSeo({
   titles,
   descriptions,
-  // No dedicated OG image yet: the site-wide one is neutral and correct,
-  // which beats referencing a file that does not exist.
   image: '/og-image.png',
   imageAlts,
   jsonLdKey: 'ld-json-automatizaciones',
-  jsonLd: ({ url, locale, description }) => ({
+  jsonLd: ({ url, locale: l, description }) => ({
     '@context': 'https://schema.org',
     '@graph': [
-      webPageJsonLd({ url, name: titles[locale], description, locale }),
+      webPageJsonLd({ url, name: titles[l], description, locale: l }),
+      breadcrumbJsonLd([
+        { name: sp.value.home, url: `https://quiroflow.com${localePath('index')}` },
+        { name: common.value.functions, url: `https://quiroflow.com${localePath('funcionalidades')}` },
+        { name: a.value.badge, url },
+      ]),
       faqJsonLd(faqItems.value),
     ],
   }),
@@ -59,119 +89,70 @@ usePageSeo({
 </script>
 
 <template>
-  <div>
-    <VerticalHero
-      :badge="t('automatizaciones.badge')"
-      :title="t('automatizaciones.title')"
-      :description="t('automatizaciones.description')"
-      :cta-primary="t('automatizaciones.ctaPrimary')"
-      :cta-secondary="t('automatizaciones.ctaSecondary')"
-      :see-features="t('automatizaciones.seeFeatures')"
-    />
-
-    <!-- Renders nothing in production until PRODUCT_VIDEO_URL is set. -->
-    <VideoSection />
-
-    <section id="funcionalidades" class="pt-20">
-      <div class="mx-auto max-w-[1120px] px-8 text-center">
-        <h2 class="text-[32px] tracking-tightTitle text-ink-900">
-          {{ t('automatizaciones.sectionTitle') }}
-        </h2>
-      </div>
-    </section>
-
-    <!-- The four product sections reuse the homepage dictionary keys rather
-         than restating the features: one source of truth per capability. -->
-    <FeatureSection
-      :eyebrow="t('receptionist.eyebrow')"
-      :title="t('receptionist.title')"
-      :description="t('receptionist.description')"
-    >
-      <template #visual>
-        <MockupsReceptionistMockup />
-      </template>
-    </FeatureSection>
-
-    <FeatureSection
-      reverse
-      :eyebrow="t('whatsapp.eyebrow')"
-      :title="t('whatsapp.title')"
-      :description="t('whatsapp.description')"
-    >
-      <template #visual>
-        <MockupsWhatsappMockup />
-      </template>
-    </FeatureSection>
-
-    <FeatureSection
-      :eyebrow="t('waitlist.eyebrow')"
-      :title="t('waitlist.title')"
-      :description="t('waitlist.description')"
-    >
-      <template #visual>
-        <MockupsCalendarMockup />
-      </template>
-    </FeatureSection>
-
-    <FeatureSection
-      reverse
-      :eyebrow="t('booking.eyebrow')"
-      :title="t('booking.title')"
-      :description="t('booking.description')"
-    >
-      <template #visual>
-        <MockupsBookingWidgetMockup />
-      </template>
-    </FeatureSection>
-
-    <section class="border-y border-line bg-surface-page py-20">
-      <div class="mx-auto flex max-w-[1120px] flex-col gap-10 px-8">
-        <div class="mx-auto flex max-w-[640px] flex-col gap-3 text-center">
-          <h2 class="text-[30px] tracking-tightTitle text-ink-900">{{ t('automatizaciones.edge.title') }}</h2>
-          <p class="text-[15.5px] leading-[1.6] text-ink-muted">{{ t('automatizaciones.edge.description') }}</p>
-        </div>
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <div
-            v-for="item in edgeItems"
-            :key="item.title"
-            class="flex flex-col gap-2.5 rounded-card border border-line bg-white p-7"
-          >
-            <h3 class="text-[17px] font-semibold tracking-tightTitle text-ink-900">{{ item.title }}</h3>
-            <p class="text-[14.5px] leading-[1.7] text-ink-muted">{{ item.body }}</p>
+  <main id="top">
+    <div class="hs hs--sp">
+      <section class="hs-hero" aria-labelledby="hero-h">
+        <div class="wrap hs-split">
+          <div class="hs-hero__text">
+            <nav class="hs-crumbs" :aria-label="sp.crumbs">
+              <ol>
+                <li><a :href="localePath('index')">{{ sp.home }}</a></li>
+                <li><a :href="localePath('funcionalidades')">{{ common.functions }}</a></li>
+                <li aria-current="page">{{ a.badge }}</li>
+              </ol>
+            </nav>
+            <h1 id="hero-h">{{ a.title }}</h1>
+            <p class="hs-lead">{{ a.description }}</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" :href="SIGNUP_URL">{{ sp.cta }}</a>
+              <a class="btn btn--secondary" :href="BOOKING_URL">{{ demo }}</a>
+            </div>
+            <p class="hs-note">{{ sp.note }}</p>
+          </div>
+          <div class="hs-stage">
+            <img :class="`hs-${hero.kind}`" :src="hero.src" :alt="alts[hero.alt]" :width="hero.w" :height="hero.h" fetchpriority="high">
           </div>
         </div>
+      </section>
+
+      <div class="hs-facts">
+        <ul class="wrap">
+          <li v-for="f in facts" :key="f">{{ f }}</li>
+        </ul>
       </div>
-    </section>
 
-    <DataSection />
-
-    <FaqSection :title="t('automatizaciones.faq.title')" :items="faqItems" />
-
-    <EmailCapture form-name="automatizaciones-info" />
-
-    <section class="border-t border-line py-24">
-      <div class="mx-auto flex max-w-[640px] flex-col items-center gap-4 px-8 text-center">
-        <h2 class="text-[30px] tracking-tightTitle text-ink-900">{{ t('automatizaciones.cta.title') }}</h2>
-        <p class="text-[15.5px] leading-[1.6] text-ink-muted">{{ t('automatizaciones.cta.description') }}</p>
-        <div class="mt-2 flex flex-wrap items-center justify-center gap-3">
-          <a
-            :href="SIGNUP_URL"
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center justify-center rounded-ctl bg-brand px-[22px] py-3 text-[14.5px] font-semibold text-white hover:bg-brand-hover"
-          >
-            {{ t('automatizaciones.cta.button') }}
-          </a>
-          <a
-            :href="BOOKING_URL"
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center justify-center rounded-ctl border border-line-control bg-white px-[22px] py-3 text-[14.5px] font-semibold text-ink-700 hover:border-ink-faint"
-          >
-            {{ t('automatizaciones.cta.buttonSecondary') }}
-          </a>
+      <section id="funcionalidades" class="section" aria-labelledby="funcionalidades-h">
+        <div class="wrap hs-stack">
+          <h2 id="funcionalidades-h" class="hs-h2">{{ a.sectionTitle }}</h2>
+          <div v-for="b in blocks" :key="b.id" class="hs-split hs-block">
+            <div class="hs-panel__text">
+              <p class="hs-eyebrow">{{ b.eyebrow }}</p>
+              <h3>{{ b.title }}</h3>
+              <p class="hs-p">{{ b.description }}</p>
+            </div>
+            <div class="hs-stage" :class="{ 'hs-stage--single': b.shot.kind !== 'tablet' }">
+              <img :class="`hs-${b.shot.kind}`" :src="b.shot.src" :alt="alts[b.shot.alt]" :width="b.shot.w" :height="b.shot.h" loading="lazy" decoding="async">
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-  </div>
+      </section>
+
+      <HsCards id="semana" :h2="a.edge.title" :items="edge" tint />
+      <HsCards id="datos" :h2="data.title" :items="dataItems" />
+
+      <KitFaq id="preguntas" :h2="a.faq.title" :lead="sp.faqLead" :items="a.faq.items" :hm="2">
+        <KitEmailCapture form-name="automatizaciones-info" />
+      </KitFaq>
+
+      <section class="hs-others" :aria-label="common.others">
+        <ul class="wrap">
+          <li>{{ common.others }}</li>
+          <li v-for="o in others" :key="o.href"><a class="link" :href="o.href">{{ o.label }}</a></li>
+          <li><a class="link" :href="localePath('index')">{{ sp.homeLink }}</a></li>
+        </ul>
+      </section>
+
+      <HsCta :title="a.cta.title" :line="a.cta.description" />
+    </div>
+  </main>
 </template>

@@ -12,12 +12,12 @@ const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
 const { reopen } = useConsent()
 
-// The home, the specialty pages and the feature pages close with their own
+// The home, the specialty, feature, automations, alternative and guide pages close with their own
 // band (HsCta), so the footer there is the links alone and as tall as they are.
 const route = useRoute()
 const routeBaseName = useRouteBaseName()
-const OWN_CLOSE = new Set(['index', 'verifactu-clinicas', ...Object.values(FEATURES).map(f => f.route)])
-const bare = computed(() => { const n = String(routeBaseName(route) ?? ''); return OWN_CLOSE.has(n) || n.startsWith('software-') })
+const OWN_CLOSE = new Set(['index', 'verifactu-clinicas', 'automatizaciones', ...Object.values(FEATURES).map(f => f.route)])
+const bare = computed(() => { const n = String(routeBaseName(route) ?? ''); return OWN_CLOSE.has(n) || /^(software-|alternativa-a-|recursos)/.test(n) })
 
 // Same constants and reasons as TheFooter.vue: the declaración responsable
 // has to be reachable before a clinic buys (Orden HAC/1177/2024, art. 15.3),

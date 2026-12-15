@@ -16,26 +16,9 @@ export const en: Messages = {
     startTrialShort: 'Try it',
   },
 
-  hero: {
-    badge: 'Practice management software for clinics',
-    titleLine1: 'Your whole clinic in one app.',
-    titleLine2: 'From the first message to the re-exam.',
-    description: "The leads from your ads, the AI receptionist that answers and books, the calendar, posture analysis, care plans, packages, VeriFactu invoices and your patients' app. It all shares one patient record, so nothing needs syncing and nothing gets lost on the way. For chiropractic, physiotherapy, osteopathy and podiatry clinics.",
-    ctaPrimary: 'Start 15-day trial',
-    ctaSecondary: 'Book a demo',
-    seeFeatures: 'See features',
-    proof: ['15-day trial', 'No card required', 'Migration included'],
-    // The five steps of a patient's journey, which name the One app section below.
-    verbs: ['Attract', 'Respond', 'Treat', 'Get paid', 'Retain'],
-  },
 
 
 
-  video: {
-    eyebrow: 'See the product',
-    title: 'QuiroFlow running, in 90 seconds',
-    description: 'A walk through the calendar, the packages and the reminders with real clinic data — no slides.',
-  },
 
 
 
@@ -439,33 +422,4 @@ export const en: Messages = {
     analyticsBody: 'Aggregate measurement of site usage, so we know which pages work and which do not.',
   },
 
-  mockups: {
-    calendar: {
-      weekLabel: 'Working week',
-      dateRange: 'Sep 1 – 5',
-      days: ['MON', 'TUE', 'WED'],
-      types: {
-        ajuste: 'Session',
-        primeraVisita: '1st visit',
-        revision: 'Check-up',
-        cancelada: 'Cancelled',
-      },
-    },
-    whatsapp: {
-      reminderHeader: 'AUTOMATIC REMINDER',
-      reminderMessage: 'Hi Ana 👋 Just a reminder of your appointment tomorrow at 10:00 with Marta.',
-      confirmBtn: '✅ Confirm attendance',
-      rescheduleBtn: '🔁 Reschedule',
-      confirmedReply: 'Confirmed ✅',
-      inboundHeader: 'INCOMING MESSAGE → QUIROFLOW INBOX',
-      inboundMessage: 'Can I bring my son to the same appointment?',
-    },
-    booking: {
-      label: 'ONLINE BOOKING · yourclinic.quiroflow.com',
-      practitioners: [
-        { initials: 'AT', name: 'Ana Torres', avail: 'Available Monday to Friday' },
-        { initials: 'MR', name: 'Marco Ruiz', avail: 'Available Tuesday and Thursday' },
-      ],
-    },
-  },
 }
