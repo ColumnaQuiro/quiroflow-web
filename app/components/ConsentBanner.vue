@@ -34,8 +34,8 @@ function saveSelection() {
         <p class="text-[14px] font-semibold text-ink-900 md:text-[15px]">{{ t('consent.title') }}</p>
         <p class="max-w-[70ch] text-[12.5px] leading-[1.5] text-ink-muted md:text-[13.5px] md:leading-[1.6]">
           {{ t('consent.body') }}
-          <NuxtLink :to="localePath('politica-de-privacidad')" class="text-brand underline">
-            {{ t('footer.privacy') }}
+          <NuxtLink :to="localePath('politica-de-cookies')" class="text-brand underline">
+            {{ t('footer.cookiePolicy') }}
           </NuxtLink>
         </p>
       </div>

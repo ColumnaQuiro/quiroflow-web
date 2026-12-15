@@ -72,6 +72,7 @@ const DECLARATION_URL = 'https://app.quiroflow.com/legal/declaracion-responsable
           <a :href="DECLARATION_URL" class="text-[12.5px] text-ink-faint hover:text-ink-600">{{ t('footer.verifactu') }}</a>
           <!-- Consent has to be as easy to withdraw as it was to give, so the
                banner stays reachable after the first choice. -->
+          <NuxtLink :to="localePath('politica-de-cookies')" class="text-[12.5px] text-ink-faint hover:text-ink-600">{{ t('footer.cookiePolicy') }}</NuxtLink>
           <button type="button" class="text-[12.5px] text-ink-faint hover:text-ink-600" @click="reopen">
             {{ t('footer.cookies') }}
           </button>
