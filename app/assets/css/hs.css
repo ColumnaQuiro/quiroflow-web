@@ -142,3 +142,21 @@ footer.closing.closing--bare > .wrap { display: block; height: auto; }
 .hs .hs-others li:first-child { color: var(--muted); }
 /* their headings carry long words (fisioterapia, kinésithérapie): wrap, never hyphenate */
 .hs--sp .hs-h2, .hs--sp h1 { hyphens: manual; }
+
+/* feature pages (components/ft) */
+.hs .hs-stage--single .hs-plain { width: min(100%, 460px); }
+.hs .hs-stage--row { display: flex; align-items: flex-end; justify-content: center; gap: clamp(10px, 2vw, 24px); }
+.hs .hs-stage--row img { flex: 1 1 0; min-width: 0; width: auto; max-width: 240px; }
+.hs .hs-how { list-style: none; padding: 0; margin: 0; display: grid; }
+.hs .hs-how li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; border-top: 1px solid var(--line); padding: 20px 0 22px; }
+.hs .hs-how__n { font-size: 13px; letter-spacing: .04em; color: var(--muted); padding-top: 3px; }
+.hs .hs-how h3 { font: 600 18px/1.35 var(--font-text); letter-spacing: 0; margin-bottom: 6px; }
+.hs .hs-how p { font-size: 15px; line-height: 1.5; color: var(--muted); max-width: 48ch; }
+.hs .hs-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.hs .hs-table { overflow-x: auto; border-top: 1px solid var(--ink); }
+.hs .hs-table table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.hs .hs-table :is(th, td) { text-align: left; vertical-align: top; padding: 14px 24px 14px 0; border-bottom: 1px solid var(--line); }
+.hs .hs-table thead th { font-weight: 400; font-size: 13px; color: var(--muted); }
+.hs .hs-table tbody th { font-weight: 600; }
+.hs .hs-table td:last-child { color: var(--muted); min-width: 240px; }
+.hs .hs-table tbody th { min-width: 130px; }

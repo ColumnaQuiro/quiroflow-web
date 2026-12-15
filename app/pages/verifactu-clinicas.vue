@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { BOOKING_URL, SIGNUP_URL } from '~/utils/links'
+import { FEATURES, FEATURE_ORDER } from '~/utils/features'
+import { SHOTS, SPECIALTIES, SPECIALTY_ORDER } from '~/utils/specialties'
 import type { LocalisedText } from '~/composables/usePageSeo'
 
 // Spanish only: VERI*FACTU is a Spanish tax obligation, so an /en or /fr copy
@@ -7,11 +9,20 @@ import type { LocalisedText } from '~/composables/usePageSeo'
 // same signals. Its copy lives here rather than in the dictionaries for the
 // same reason -- es.ts is the type every other locale has to match, and this
 // page has nothing for en.ts or fr.ts to say.
+//
+// It is also the invoicing page of the Funciones menu, on the same layout and
+// pieces as the other feature pages (components/ft, components/hs).
 definePageMeta({
+  layout: 'kit',
   i18n: { locales: ['es'] },
 })
 
-const t = useT()
+const c = useCopy()
+const sp = computed(() => c('specialty.common'))
+const common = computed(() => c('feature.common'))
+const facts = computed(() => c('home.v2.facts') as string[])
+const demo = computed(() => c('site.demo') as string)
+const localePath = useLocalePath()
 
 // usePageSeo takes a string per locale; this page only ever renders in one.
 const onlyEs = (text: string): LocalisedText => ({ es: text, en: text, fr: text })
@@ -103,9 +114,18 @@ const faqItems = [
   },
 ]
 
-const title = 'VERI*FACTU para clínicas: fechas, obligaciones y software | QuiroFlow'
+const title = 'VeriFactu para clínicas y autónomos sanitarios: qué cambia'
 const description =
   'VERI*FACTU para clínicas de fisioterapia, quiropráctica, osteopatía y podología: fechas en vigor, aplazamiento anunciado a 2028 y cómo facturar con QR.'
+const CRUMB = 'Facturación VeriFactu'
+
+const stepCards = STEPS.map(s => [s.title, s.body])
+const faqShown = faqItems.map(f => ({ q: f.q, a: f.a }))
+const others = computed(() => [
+  ...FEATURE_ORDER.map(k => ({ href: localePath(FEATURES[k].route), label: common.value.names[k] })),
+  ...SPECIALTY_ORDER.map(k => ({ href: localePath(SPECIALTIES[k].route), label: sp.value.names[k] })),
+  { href: localePath('cambiar-de-programa'), label: 'Cambiar de programa' },
+])
 
 usePageSeo({
   titles: onlyEs(title),
@@ -118,6 +138,11 @@ usePageSeo({
     '@graph': [
       // dateModified is the ISO form of UPDATED above -- change both together.
       webPageJsonLd({ url, name: title, description, locale: 'es', dateModified: '2026-10-30' }),
+      breadcrumbJsonLd([
+        { name: sp.value.home, url: 'https://quiroflow.com/' },
+        { name: common.value.functions, url: `https://quiroflow.com${localePath('funcionalidades')}` },
+        { name: CRUMB, url },
+      ]),
       faqJsonLd(faqItems),
     ],
   }),
@@ -125,108 +150,107 @@ usePageSeo({
 </script>
 
 <template>
-  <div>
-    <VerticalHero
-      badge="VERI*FACTU"
-      title="VERI*FACTU para clínicas: qué cambia y cuándo"
-      description="Una clínica de fisioterapia, quiropráctica, osteopatía o podología emite factura por sus sesiones, lleven IVA o estén exentas, y el programa con el que la emite tendrá que cumplir VERI*FACTU. Aquí tienes las fechas como están hoy, qué tienes que hacer y cómo lo resuelve QuiroFlow."
-      :cta-primary="t('hero.ctaPrimary')"
-      :cta-secondary="t('hero.ctaSecondary')"
-      see-features="Cómo funciona"
-    />
-
-    <section class="py-20">
-      <div class="mx-auto flex max-w-[860px] flex-col gap-8 px-8">
-        <div class="flex flex-col gap-3">
-          <h2 class="text-[30px] tracking-tightTitle text-ink-900">Fechas de VERI*FACTU</h2>
-          <p class="text-[15.5px] leading-[1.6] text-ink-muted">
-            Actualizado el {{ UPDATED }}. Las fechas han cambiado dos veces; las mantenemos al día en esta página.
-          </p>
-        </div>
-        <div class="overflow-hidden rounded-card border border-line">
-          <table class="w-full text-left text-[14.5px]">
-            <thead class="bg-surface-page text-[13px] font-semibold text-ink-600">
-              <tr>
-                <th scope="col" class="px-5 py-3">Quién</th>
-                <th scope="col" class="px-5 py-3">Desde</th>
-                <th scope="col" class="hidden px-5 py-3 md:table-cell">Estado</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="row in DATES" :key="row.who" class="border-t border-line align-top">
-                <td class="px-5 py-4 font-semibold text-ink-900">
-                  {{ row.who }}
-                  <p class="mt-1.5 text-[13.5px] font-normal leading-[1.6] text-ink-muted md:hidden">{{ row.note }}</p>
-                </td>
-                <td class="whitespace-nowrap px-5 py-4 text-ink-900">{{ row.date }}</td>
-                <td class="hidden px-5 py-4 leading-[1.6] text-ink-muted md:table-cell">{{ row.note }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="funcionalidades" class="border-y border-line bg-surface-page py-20">
-      <div class="mx-auto flex max-w-[1120px] flex-col gap-10 px-8">
-        <div class="mx-auto flex max-w-[640px] flex-col gap-3 text-center">
-          <h2 class="text-[30px] tracking-tightTitle text-ink-900">Cómo factura QuiroFlow con VERI*FACTU</h2>
-          <p class="text-[15.5px] leading-[1.6] text-ink-muted">
-            La agenda, los bonos y los cobros ya viven en QuiroFlow, así que la factura sale de la misma ficha del paciente y el registro va con ella. No hay un segundo programa que sincronizar.
-          </p>
-        </div>
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <div
-            v-for="step in STEPS"
-            :key="step.title"
-            class="flex flex-col gap-2.5 rounded-card border border-line bg-white p-7"
-          >
-            <h3 class="text-[17px] font-semibold tracking-tightTitle text-ink-900">{{ step.title }}</h3>
-            <p class="text-[14.5px] leading-[1.7] text-ink-muted">{{ step.body }}</p>
+  <main id="top">
+    <div class="hs hs--sp">
+      <section class="hs-hero" aria-labelledby="hero-h">
+        <div class="wrap hs-split">
+          <div class="hs-hero__text">
+            <nav class="hs-crumbs" :aria-label="sp.crumbs">
+              <ol>
+                <li><a :href="localePath('index')">{{ sp.home }}</a></li>
+                <li><a :href="localePath('funcionalidades')">{{ common.functions }}</a></li>
+                <li aria-current="page">{{ CRUMB }}</li>
+              </ol>
+            </nav>
+            <h1 id="hero-h">VeriFactu para clínicas y sanitarios autónomos: qué cambia y cómo cumplir</h1>
+            <p class="hs-lead">Una clínica de fisioterapia, quiropráctica, osteopatía o podología emite factura por sus sesiones, lleven IVA o estén exentas, y el programa con el que la emite tendrá que cumplir VERI*FACTU. Aquí tienes las fechas como están hoy, qué tienes que hacer y cómo lo resuelve QuiroFlow.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" :href="SIGNUP_URL">{{ sp.cta }}</a>
+              <a class="btn btn--secondary" :href="BOOKING_URL">{{ demo }}</a>
+            </div>
+            <p class="hs-note">{{ sp.note }}</p>
+          </div>
+          <div class="hs-stage hs-stage--row">
+            <img :class="`hs-${SHOTS.cobro.kind}`" :src="SHOTS.cobro.src" :alt="sp.alts.cobro" :width="SHOTS.cobro.w" :height="SHOTS.cobro.h" fetchpriority="high">
+            <img :class="`hs-${SHOTS.facturas.kind}`" :src="SHOTS.facturas.src" :alt="sp.alts.facturas" :width="SHOTS.facturas.w" :height="SHOTS.facturas.h">
           </div>
         </div>
+      </section>
+
+      <div class="hs-facts">
+        <ul class="wrap">
+          <li v-for="f in facts" :key="f">{{ f }}</li>
+        </ul>
       </div>
-    </section>
 
-    <FeatureSection
-      eyebrow="Para el paciente"
-      title="Una factura que se puede comprobar"
-      description="El paciente recibe la factura con su QR y puede verificarla en la sede de la AEAT. Tú ves en los ajustes de VERI*FACTU cuántos registros se han enviado, cuántos esperan y la última respuesta de la AEAT, sin tener que entrar en su sede a mirarlo."
-    >
-      <template #visual>
-        <MockupsVerifactuMockup />
-      </template>
-    </FeatureSection>
-
-    <MigrationSection />
-
-    <FaqSection title="Preguntas frecuentes sobre VERI*FACTU" :items="faqItems" />
-
-    <section class="border-t border-line py-24">
-      <div class="mx-auto flex max-w-[640px] flex-col items-center gap-4 px-8 text-center">
-        <h2 class="text-[30px] tracking-tightTitle text-ink-900">Llega a 2027 sin cambiar de programa a última hora</h2>
-        <p class="text-[15.5px] leading-[1.6] text-ink-muted">
-          Prueba QuiroFlow 15 días sin tarjeta, con VERI*FACTU en modo de pruebas desde el primer día, o cuéntanos cómo facturáis hoy y te enseñamos el paso.
-        </p>
-        <div class="mt-2 flex flex-wrap items-center justify-center gap-3">
-          <a
-            :href="SIGNUP_URL"
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center justify-center rounded-ctl bg-brand px-[22px] py-3 text-[14.5px] font-semibold text-white hover:bg-brand-hover"
-          >
-            {{ t('hero.ctaPrimary') }}
-          </a>
-          <a
-            :href="BOOKING_URL"
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center justify-center rounded-ctl border border-line-control bg-white px-[22px] py-3 text-[14.5px] font-semibold text-ink-700 hover:border-ink-faint"
-          >
-            {{ t('hero.ctaSecondary') }}
-          </a>
+      <section id="fechas" class="section" aria-labelledby="fechas-h">
+        <div class="wrap hs-stack">
+          <h2 id="fechas-h" class="hs-h2">Fechas de VERI*FACTU</h2>
+          <p class="hs-p">Actualizado el {{ UPDATED }}. Las fechas han cambiado dos veces; las mantenemos al día en esta página.</p>
+          <div class="hs-table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Quién</th>
+                  <th scope="col">Desde</th>
+                  <th scope="col">Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in DATES" :key="row.who">
+                  <th scope="row">{{ row.who }}</th>
+                  <td>{{ row.date }}</td>
+                  <td>{{ row.note }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div>
-    </section>
-  </div>
+      </section>
+
+      <section id="como-funciona" class="section hs-tint" aria-labelledby="como-funciona-h">
+        <div class="wrap hs-stack">
+          <h2 id="como-funciona-h" class="hs-h2">Cómo factura QuiroFlow con VERI*FACTU</h2>
+          <p class="hs-p">La agenda, los bonos y los cobros ya viven en QuiroFlow, así que la factura sale de la misma ficha del paciente y el registro va con ella. No hay un segundo programa que sincronizar.</p>
+          <div class="hs-cards">
+            <div v-for="it in stepCards" :key="it[0]" class="hs-card">
+              <h3>{{ it[0] }}</h3>
+              <p>{{ it[1] }}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="paciente" class="section" aria-labelledby="paciente-h">
+        <div class="wrap hs-split">
+          <div class="hs-stage">
+            <img :class="`hs-${SHOTS.facturas.kind}`" :src="SHOTS.facturas.src" :alt="sp.alts.facturas" :width="SHOTS.facturas.w" :height="SHOTS.facturas.h" loading="lazy" decoding="async">
+          </div>
+          <div class="hs-stack">
+            <h2 id="paciente-h" class="hs-h2">Una factura que se puede comprobar</h2>
+            <p class="hs-p">El paciente recibe la factura con su QR y puede verificarla en la sede de la AEAT. Tú ves en los ajustes de VERI*FACTU cuántos registros se han enviado, cuántos esperan y la última respuesta de la AEAT, sin tener que entrar en su sede a mirarlo.</p>
+            <p><a class="link" :href="localePath(FEATURES.bonos.route)">{{ common.see.bonos }}</a></p>
+          </div>
+        </div>
+      </section>
+
+      <KitFaq
+        id="preguntas"
+        h2="Preguntas frecuentes sobre VERI*FACTU"
+        :lead="sp.faqLead"
+        :items="faqShown"
+        :link="{ href: BOOKING_URL, label: demo }"
+      />
+
+      <section class="hs-others" :aria-label="common.others">
+        <ul class="wrap">
+          <li>{{ common.others }}</li>
+          <li v-for="o in others" :key="o.href"><a class="link" :href="o.href">{{ o.label }}</a></li>
+          <li><a class="link" :href="localePath('index')">{{ sp.homeLink }}</a></li>
+        </ul>
+      </section>
+
+      <HsCta title="Llega a 2027 sin cambiar de programa a última hora" line="Prueba QuiroFlow 15 días sin tarjeta, con VERI*FACTU en modo de pruebas desde el primer día, o cuéntanos cómo facturáis hoy y te enseñamos el paso." />
+    </div>
+  </main>
 </template>

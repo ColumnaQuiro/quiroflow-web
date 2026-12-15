@@ -5,10 +5,12 @@
 // change there reaches both designs.
 //
 // vue-i18n reserves @ { } | in messages: none of these strings may use them.
+import { featureEs } from './feature/es'
 import { specialtyEs } from './specialty/es'
 
 export const siteEs = {
   specialty: specialtyEs,
+  feature: featureEs,
   site: {
     skip: 'Saltar al contenido',
     menu: 'Menú',
@@ -39,8 +41,9 @@ export const siteEs = {
       reception: 'Recepción',
       clinic: 'Consulta y caja',
       receptionist: ['Recepcionista con IA', 'Contesta y reserva por WhatsApp'],
-      agenda: ['Agenda', 'Sala o camilla asignada sola'],
-      waitlist: ['Lista de espera', 'Reofrece el hueco cancelado'],
+      agenda: ['Agenda online', 'Sala asignada y lista de espera'],
+      reminders: ['Recordatorios por WhatsApp', 'El paciente confirma o cambia'],
+      records: ['Historia clínica', 'Notas, formularios y firma'],
       automations: ['Automatizaciones', 'Recordatorios y flujos'],
       billing: ['Bonos y membresías', 'Cobro recurrente con Stripe'],
       verifactu: ['Facturas VeriFactu', 'QR y envío a la AEAT'],

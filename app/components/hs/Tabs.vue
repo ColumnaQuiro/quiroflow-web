@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { featureRoute } from '~/utils/features'
+
 // The functions, one tab each, with a real screen beside the text. Every
 // panel is in the page's HTML (hidden until its tab is chosen), so each
 // function's heading and sentences are there for a search engine to read.
@@ -12,18 +14,19 @@ type Shot = { src: string; w: number; h: number; kind: 'tablet' | 'phone' | 'pla
 const tablet = (name: string): Shot => ({ src: `/screens/${name}.webp`, w: 1398, h: 1053, kind: 'tablet' })
 const phone = (name: string): Shot => ({ src: `/screens/${name}.webp`, w: 518, h: 1110, kind: 'phone' })
 // In the order of home.v2.tabs.items.
-const META: { id: string; shot: Shot | null; to: string }[] = [
-  { id: 'agenda', shot: tablet('tablet-semana'), to: 'funcionalidades' },
-  { id: 'whatsapp', shot: tablet('tablet-bandeja'), to: 'automatizaciones' },
-  { id: 'historia', shot: tablet('tablet-nota'), to: 'funcionalidades' },
-  { id: 'bonos', shot: phone('movil-cobro'), to: 'funcionalidades' },
+// to: the page the tab's link opens; also: a second page the tab covers.
+const META: { id: string; shot: Shot | null; to: string; also?: string }[] = [
+  { id: 'agenda', shot: tablet('tablet-semana'), to: 'agenda' },
+  { id: 'whatsapp', shot: tablet('tablet-bandeja'), to: 'recepcionista', also: 'recordatorios' },
+  { id: 'historia', shot: tablet('tablet-nota'), to: 'historia' },
+  { id: 'bonos', shot: phone('movil-cobro'), to: 'bonos' },
   { id: 'facturacion', shot: { src: '/screens/paciente-facturas.webp', w: 416, h: 870, kind: 'plain-phone' }, to: 'verifactu' },
   { id: 'automatizaciones', shot: { src: '/screens/automatizacion.webp', w: 1280, h: 800, kind: 'plain' }, to: 'automatizaciones' },
   { id: 'videoconsulta', shot: null, to: 'funcionalidades' },
-  { id: 'app', shot: phone('movil-plan'), to: 'funcionalidades' },
+  { id: 'app', shot: phone('movil-plan'), to: 'app' },
 ]
-// The VeriFactu guide exists in Spanish only.
-const href = (to: string) => to === 'verifactu' ? localePath(locale.value === 'es' ? 'verifactu-clinicas' : 'funcionalidades') : localePath(to)
+const see = computed(() => c('feature.common.see') as Record<string, string>)
+const href = (to: string) => localePath(featureRoute(to, locale.value))
 
 // A tab without a real screen yet is left out rather than shown with a placeholder.
 const tabs = computed(() => (t.value.items as any[]).map((item, i) => ({ ...item, ...META[i] })).filter(x => x.shot))
@@ -80,7 +83,7 @@ function onKey(e: KeyboardEvent, i: number) {
               <li v-for="w in tab.pay.items" :key="w">{{ w }}</li>
             </ul>
           </div>
-          <p><a class="link" :href="href(tab.to)">{{ tab.link }}</a></p>
+          <p class="hs-links"><a class="link" :href="href(tab.to)">{{ tab.link }}</a><a v-if="tab.also" class="link" :href="href(tab.also)">{{ see[tab.also] }}</a></p>
         </div>
         <div class="hs-stage">
           <img :class="`hs-${tab.shot.kind}`" :src="tab.shot.src" :alt="tab.alt" :width="tab.shot.w" :height="tab.shot.h" loading="lazy" decoding="async">

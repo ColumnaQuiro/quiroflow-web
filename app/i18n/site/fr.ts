@@ -1,9 +1,11 @@
 // French copy for the redesigned pages. Same keys as site/es.ts.
 // vue-i18n reserves @ { } | in messages: none of these strings may use them.
+import { featureFr } from './feature/fr'
 import { specialtyFr } from './specialty/fr'
 
 export const siteFr = {
   specialty: specialtyFr,
+  feature: featureFr,
   site: {
     skip: 'Aller au contenu',
     menu: 'Menu',
@@ -34,8 +36,9 @@ export const siteFr = {
       reception: 'Accueil',
       clinic: 'Soins et caisse',
       receptionist: ['Réceptionniste IA', 'Répond et réserve sur WhatsApp'],
-      agenda: ['Agenda', 'Salle ou table attribuée seule'],
-      waitlist: ['Liste d’attente', 'Repropose le créneau annulé'],
+      agenda: ['Agenda en ligne', 'Salle attribuée, liste d’attente'],
+      reminders: ['Rappels WhatsApp', 'Le patient confirme ou modifie'],
+      records: ['Dossier patient', 'Notes, formulaires et signature'],
       automations: ['Automatisations', 'Rappels et parcours'],
       billing: ['Forfaits et abonnements', 'Prélèvement récurrent avec Stripe'],
       verifactu: ['Factures VeriFactu', 'QR et envoi à l’AEAT'],

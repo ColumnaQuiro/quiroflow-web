@@ -1,9 +1,11 @@
 // English copy for the redesigned pages. Same keys as site/es.ts.
 // vue-i18n reserves @ { } | in messages: none of these strings may use them.
+import { featureEn } from './feature/en'
 import { specialtyEn } from './specialty/en'
 
 export const siteEn = {
   specialty: specialtyEn,
+  feature: featureEn,
   site: {
     skip: 'Skip to content',
     menu: 'Menu',
@@ -34,8 +36,9 @@ export const siteEn = {
       reception: 'Front desk',
       clinic: 'Treatment and billing',
       receptionist: ['AI receptionist', 'Answers and books on WhatsApp'],
-      agenda: ['Calendar', 'Room or table assigned for you'],
-      waitlist: ['Waitlist', 'Re-offers the cancelled slot'],
+      agenda: ['Online scheduling', 'Rooms assigned, waiting list'],
+      reminders: ['WhatsApp reminders', 'The patient confirms or changes'],
+      records: ['Clinical records', 'Notes, forms and signatures'],
       automations: ['Automations', 'Reminders and workflows'],
       billing: ['Packages and memberships', 'Recurring billing with Stripe'],
       verifactu: ['VeriFactu invoices', 'QR code and filing with the AEAT'],
