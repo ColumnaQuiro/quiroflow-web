@@ -33,6 +33,8 @@ export default defineNuxtConfig({
     '@fontsource/ibm-plex-mono/400.css',
     '~/assets/css/legacy-preflight.css',
     '~/assets/css/main.css',
+    // The home and the specialty pages (components/hs and components/sp).
+    '~/assets/css/hs.css',
   ],
   // Canonical production origin -- backs the sitemap's <loc> entries and
   // every page's canonical/og:url tag (each page builds its own absolute

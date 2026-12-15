@@ -5,7 +5,10 @@
 // change there reaches both designs.
 //
 // vue-i18n reserves @ { } | in messages: none of these strings may use them.
+import { specialtyEs } from './specialty/es'
+
 export const siteEs = {
+  specialty: specialtyEs,
   site: {
     skip: 'Saltar al contenido',
     menu: 'Menú',

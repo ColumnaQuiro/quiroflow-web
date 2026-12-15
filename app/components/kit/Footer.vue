@@ -15,7 +15,7 @@ const { reopen } = useConsent()
 // links alone and as tall as they are.
 const route = useRoute()
 const routeBaseName = useRouteBaseName()
-const bare = computed(() => routeBaseName(route) === 'index')
+const bare = computed(() => { const n = String(routeBaseName(route) ?? ''); return n === 'index' || n.startsWith('software-') })
 
 // Same constants and reasons as TheFooter.vue: the declaración responsable
 // has to be reachable before a clinic buys (Orden HAC/1177/2024, art. 15.3),
