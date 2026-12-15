@@ -63,7 +63,7 @@ Each has localised slugs for `/en/*` and `/fr/*` via `definePageMeta`.
 
 Two CTA destinations, never mixed: anything that promises a trial goes to
 `SIGNUP_URL` (app.quiroflow.com/signup), anything that promises a
-conversation goes to `BOOKING_URL` (the demo calendar). Both are in
+conversation goes to `BOOKING_URL` (the demo's booking page in QuiroFlow). Both are in
 `app/utils/links.ts`.
 
 ## Content still needed before launch

@@ -1,6 +1,10 @@
-// Google Calendar appointment schedule for hola@quiroflow.com ("30 min with
-// Raúl"). Update here if the schedule is ever recreated with a new link.
-export const BOOKING_URL = 'https://calendar.app.google/mGCPXToAJcfgv6LR6'
+// QuiroFlow's own booking page: the "Quiroflow" clinic in the product,
+// service "Demo de QuiroFlow" (a 30-minute video call with Raúl). It replaced
+// the Google Calendar schedule so demos land in our own diary, with the
+// confirmation, reminders and video link the product sends any patient.
+// `type` opens the page on that service. Update here if the service is ever
+// recreated with a new id.
+export const BOOKING_URL = 'https://quiroflow.app.quiroflow.com/?type=28b8e6ca-2554-4c72-b0ab-e3549665acab'
 
 // Self-service sign-up in the product itself. Every button that promises a
 // 15-day trial points here; every button that promises a conversation points
