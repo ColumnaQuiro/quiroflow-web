@@ -27,26 +27,24 @@ const localePath = useLocalePath()
 // usePageSeo takes a string per locale; this page only ever renders in one.
 const onlyEs = (text: string): LocalisedText => ({ es: text, en: text, fr: text })
 
-// Last checked against the BOE and the Hacienda note of 5 Oct 2026. The dates
-// below are the part of this page that goes stale -- when the October 2028
-// delay is published (or is not), update DATES, the FAQ and UPDATED together.
-const UPDATED = '30 de octubre de 2026'
+// Last checked on 15 Dec 2026 against the BOE (Real Decreto-ley 43/2026, BOE
+// of 25 Nov 2026, which rewrote the disposición final cuarta of the Real
+// Decreto 1007/2023) and the AEAT's note "Ampliación del plazo de adaptación
+// de los sistemas informáticos de facturación" (page updated 10 Dec 2026),
+// which gives the date. The dates below are the part of this page that goes
+// stale: update DATES, the FAQ, UPDATED and dateModified together.
+const UPDATED = '15 de diciembre de 2026'
 
 const DATES = [
   {
-    who: 'Sociedades (Impuesto sobre Sociedades)',
-    date: '1 de enero de 2027',
-    note: 'Fecha en vigor hoy, fijada por el Real Decreto-ley 15/2025.',
+    who: 'Sociedades, autónomos y profesionales',
+    date: '6 de octubre de 2028',
+    note: 'Fecha en vigor hoy. El Real Decreto-ley 43/2026 (BOE del 25 de noviembre de 2026) une el plazo al de la factura electrónica obligatoria, y la AEAT lo concreta: los sistemas de facturación deben estar adaptados antes de ese día.',
   },
   {
-    who: 'Autónomos y profesionales (IRPF)',
-    date: '1 de julio de 2027',
-    note: 'Fecha en vigor hoy, fijada por el Real Decreto-ley 15/2025.',
-  },
-  {
-    who: 'Todos (aplazamiento anunciado)',
-    date: 'Octubre de 2028',
-    note: 'Anunciado por Hacienda el 5 de octubre de 2026 para hacerlo coincidir con la factura electrónica obligatoria. Todavía no está publicado en el BOE: hasta entonces mandan las dos fechas de arriba.',
+    who: 'Fechas anteriores, ya sin efecto',
+    date: '1 de enero y 1 de julio de 2027',
+    note: 'Las fijaba el Real Decreto-ley 15/2025: enero para las sociedades y julio para autónomos y profesionales. Ya no hay una fecha distinta para cada uno.',
   },
 ]
 
@@ -84,7 +82,7 @@ const faqItems = [
   },
   {
     q: '¿Cuándo es obligatorio VERI*FACTU para una clínica?',
-    a: `A ${UPDATED}, la ley en vigor (Real Decreto-ley 15/2025) fija el 1 de enero de 2027 para las sociedades y el 1 de julio de 2027 para autónomos y profesionales. El 5 de octubre de 2026 Hacienda anunció que retrasará ambas fechas a octubre de 2028, pero ese aplazamiento todavía no está publicado en el BOE, así que hasta que lo esté conviene prepararse para 2027.`,
+    a: `A ${UPDATED}, los sistemas de facturación tienen que estar adaptados antes del 6 de octubre de 2028, tanto en sociedades como en autónomos y profesionales. El Real Decreto-ley 43/2026, publicado en el BOE el 25 de noviembre de 2026, sustituyó las fechas anteriores (1 de enero y 1 de julio de 2027) y unió el plazo al de la factura electrónica obligatoria; la fecha concreta la da la AEAT en su nota informativa.`,
   },
   {
     // Not "fisioterapia o quiropráctica": chiropractic is not a regulated
@@ -110,13 +108,13 @@ const faqItems = [
   },
   {
     q: '¿Puedo cambiar a QuiroFlow ahora y facturar con VERI*FACTU desde el primer día?',
-    a: 'Sí. Migramos tus pacientes, citas y bonos (la migración está incluida) y puedes empezar en modo de pruebas desde hoy. El día que elijas pasar a producción, todas las facturas siguientes salen ya con VERI*FACTU, sin cambiar de programa en 2027.',
+    a: 'Sí. Migramos tus pacientes, citas y bonos (la migración está incluida) y puedes empezar en modo de pruebas desde hoy. El día que elijas pasar a producción, todas las facturas siguientes salen ya con VERI*FACTU, sin cambiar de programa cuando llegue la fecha.',
   },
 ]
 
 const title = 'VeriFactu para clínicas y autónomos sanitarios: qué cambia'
 const description =
-  'VERI*FACTU para clínicas de fisioterapia, quiropráctica, osteopatía y podología: fechas en vigor, aplazamiento anunciado a 2028 y cómo facturar con QR.'
+  'VERI*FACTU para clínicas de fisioterapia, quiropráctica, osteopatía y podología: la fecha en vigor tras el aplazamiento a 2028 y cómo facturar con QR.'
 const CRUMB = 'Facturación VeriFactu'
 
 const stepCards = STEPS.map(s => [s.title, s.body])
@@ -137,7 +135,7 @@ usePageSeo({
     '@context': 'https://schema.org',
     '@graph': [
       // dateModified is the ISO form of UPDATED above -- change both together.
-      webPageJsonLd({ url, name: title, description, locale: 'es', dateModified: '2026-10-30' }),
+      webPageJsonLd({ url, name: title, description, locale: 'es', dateModified: '2026-12-15' }),
       breadcrumbJsonLd([
         { name: sp.value.home, url: 'https://quiroflow.com/' },
         { name: common.value.functions, url: `https://quiroflow.com${localePath('funcionalidades')}` },
@@ -163,7 +161,7 @@ usePageSeo({
               </ol>
             </nav>
             <h1 id="hero-h">VeriFactu para clínicas y sanitarios autónomos: qué cambia y cómo cumplir</h1>
-            <p class="hs-lead">Una clínica de fisioterapia, quiropráctica, osteopatía o podología emite factura por sus sesiones, lleven IVA o estén exentas, y el programa con el que la emite tendrá que cumplir VERI*FACTU. Aquí tienes las fechas como están hoy, qué tienes que hacer y cómo lo resuelve QuiroFlow.</p>
+            <p class="hs-lead">Una clínica de fisioterapia, quiropráctica, osteopatía o podología emite factura por sus sesiones, lleven IVA o estén exentas, y el programa con el que la emite tendrá que cumplir VERI*FACTU. Aquí tienes la fecha como está hoy, qué tienes que hacer y cómo lo resuelve QuiroFlow.</p>
             <div class="btn-row">
               <a class="btn btn--primary" :href="SIGNUP_URL">{{ sp.cta }}</a>
               <a class="btn btn--secondary" :href="BOOKING_URL">{{ demo }}</a>
@@ -186,7 +184,7 @@ usePageSeo({
       <section id="fechas" class="section" aria-labelledby="fechas-h">
         <div class="wrap hs-stack">
           <h2 id="fechas-h" class="hs-h2">Fechas de VERI*FACTU</h2>
-          <p class="hs-p">Actualizado el {{ UPDATED }}. Las fechas han cambiado dos veces; las mantenemos al día en esta página.</p>
+          <p class="hs-p">Actualizado el {{ UPDATED }}. Las fechas han cambiado varias veces; las mantenemos al día en esta página.</p>
           <div class="hs-table">
             <table>
               <thead>
@@ -250,7 +248,7 @@ usePageSeo({
         </ul>
       </section>
 
-      <HsCta title="Llega a 2027 sin cambiar de programa a última hora" line="Prueba QuiroFlow 15 días sin tarjeta, con VERI*FACTU en modo de pruebas desde el primer día, o cuéntanos cómo facturáis hoy y te enseñamos el paso." />
+      <HsCta title="Llega a 2028 sin cambiar de programa a última hora" line="Prueba QuiroFlow 15 días sin tarjeta, con VERI*FACTU en modo de pruebas desde el primer día, o cuéntanos cómo facturáis hoy y te enseñamos el paso." />
     </div>
   </main>
 </template>
