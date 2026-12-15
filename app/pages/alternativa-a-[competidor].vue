@@ -31,6 +31,7 @@ const demo = computed(() => c('site.demo') as string)
 const compare = computed(() => c('site.footer.compare') as string)
 const localePath = useLocalePath()
 
+const alts = computed<Record<string, string>>(() => ({ ...sp.value.alts, ...c('feature.common.alts') }))
 const hero = [SHOTS.dia, SHOTS.citas]
 const crumb = `Alternativa a ${alternative.name}`
 
@@ -96,8 +97,8 @@ usePageSeo({
             <p class="hs-note">{{ sp.note }}</p>
           </div>
           <div class="hs-stage hs-stage--hero">
-            <img class="hs-tablet" :src="hero[0].src" :alt="sp.alts[hero[0].alt]" :width="hero[0].w" :height="hero[0].h" fetchpriority="high">
-            <img class="hs-phone hs-stage__phone" :src="hero[1].src" :alt="sp.alts[hero[1].alt]" :width="hero[1].w" :height="hero[1].h">
+            <img class="hs-tablet" :src="hero[0].src" :alt="alts[hero[0].alt]" :width="hero[0].w" :height="hero[0].h" fetchpriority="high">
+            <img class="hs-phone hs-stage__phone" :src="hero[1].src" :alt="alts[hero[1].alt]" :width="hero[1].w" :height="hero[1].h">
           </div>
         </div>
       </section>
