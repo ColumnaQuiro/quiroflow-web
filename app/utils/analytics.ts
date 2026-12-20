@@ -1,4 +1,4 @@
-// Google Ads conversion reporting.
+// Google Ads conversion reporting and Google Analytics 4.
 
 /**
  * Hardcoded rather than environment variables on purpose. These values ship
@@ -40,6 +40,25 @@ export const GOOGLE_ADS = {
 }
 
 /**
+ * Google Analytics 4, for organic traffic (and what DinoRank's audit reads).
+ * Property "QuiroFlow web" (571130006), web stream quiroflow.com, under the
+ * Google account hola@quiroflow.com -- not the Firebase default property
+ * "quiroflow-b3a5b" in the same account, which belongs to the app project.
+ * Same reasoning as GOOGLE_ADS above: public configuration, kept in code.
+ *
+ * Rides on the same gtag.js load as the Ads tag, but only on the
+ * "Analytics" grant: the plugin configures it once analytics_storage is
+ * granted and sets window['ga-disable-<id>'] otherwise, so a visitor who
+ * accepts only advertising sends GA nothing at all -- not even the cookieless
+ * pings Consent Mode would otherwise send with analytics_storage denied.
+ *
+ * An empty id disables it, like the others.
+ */
+export const GOOGLE_ANALYTICS = {
+  id: 'G-PY1EF18KND',
+}
+
+/**
  * Meta pixel, for the Facebook and Instagram campaigns. Same reasoning as
  * GOOGLE_ADS above: it ships to every visitor in client-side JavaScript, so
  * it is configuration and not a secret, and keeping it here rather than in
@@ -64,10 +83,15 @@ export const META_PIXEL = {
 // as an alias rather than only redirecting.
 const TRACKING_HOSTS = ['quiroflow.com', 'www.quiroflow.com']
 
-/** True only on the real production site, with an id actually configured. */
+/** The Google tag ids configured, Ads first: the first one names the gtag.js load. */
+export function googleTagIds() {
+  return [GOOGLE_ADS.id, GOOGLE_ANALYTICS.id].filter(Boolean)
+}
+
+/** True only on the real production site, with a Google id actually configured. */
 export function trackingEnabled() {
   if (import.meta.server) return false
-  if (!GOOGLE_ADS.id) return false
+  if (!googleTagIds().length) return false
   return TRACKING_HOSTS.includes(window.location.hostname)
 }
 
@@ -85,7 +109,7 @@ interface GtagWindow extends Window {
 }
 
 export function trackConversion(name: ConversionName) {
-  if (!trackingEnabled()) return
+  if (!trackingEnabled() || !GOOGLE_ADS.id) return
 
   const w = window as GtagWindow
   // Undefined until the analytics plugin loads gtag, which it only does after

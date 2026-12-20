@@ -408,7 +408,7 @@ export const fr: Messages = {
 
   consent: {
     title: 'Cookies',
-    body: "Nous utilisons des cookies nécessaires au fonctionnement du site et, uniquement avec votre accord, des cookies Google pour mesurer si nos annonces débouchent sur une démo. Refuser ne limite rien sur le site.",
+    body: "Nous utilisons des cookies nécessaires au fonctionnement du site et, uniquement avec votre accord, des cookies Google pour compter les visites de façon agrégée et mesurer si nos annonces débouchent sur une démo. Refuser ne limite rien sur le site.",
     accept: 'Accepter',
     reject: 'Refuser',
     settings: 'Personnaliser',
@@ -419,7 +419,7 @@ export const fr: Messages = {
     adsTitle: 'Publicité',
     adsBody: "Google Ads. Nous permet de savoir quelles annonces aboutissent à une démo ou à une demande de tarifs.",
     analyticsTitle: "Mesure d'audience",
-    analyticsBody: "Mesure agrégée de l'utilisation du site, pour savoir quelles pages fonctionnent.",
+    analyticsBody: "Google Analytics. Mesure agrégée de l'utilisation du site, pour savoir quelles pages fonctionnent.",
   },
 
 }

@@ -3,7 +3,8 @@
 // the three languages inline, translated slugs, noindex and out of the sitemap.
 //
 // DRAFT until the gestoría has read it. Everything in the tables was measured
-// on quiroflow.com on 15 Dec 2026 with a clean browser in five states (no
+// on quiroflow.com on 15 Dec 2026 (the Google Analytics rows on 20 Dec 2026,
+// against the build that added it) with a clean browser in five states (no
 // choice, reject, accept, and each category alone), reading the cookie jar,
 // localStorage, sessionStorage and the hosts requested. It is the part of
 // this page that goes stale: anything added to plugins/analytics.client.ts or
@@ -24,7 +25,7 @@ interface Section { heading: string; parts: Part[] }
 const content: Record<Lang, { title: string; updated: string; head: string[]; button: string; privacy: string; sections: Section[]; seoDescription: string }> = {
   es: {
     title: 'Política de Cookies',
-    updated: 'Última revisión: 15 de diciembre de 2026.',
+    updated: 'Última revisión: 20 de diciembre de 2026.',
     head: ['Nombre', 'Quién la pone', 'Para qué sirve', 'Duración', 'Tipo'],
     button: 'Cambiar mis preferencias de cookies',
     privacy: 'política de privacidad',
@@ -77,7 +78,15 @@ const content: Record<Lang, { title: string; updated: string; head: string[]; bu
             ],
           },
           { type: 'p', text: 'Con esa categoría aceptada, tu navegador hace peticiones a googletagmanager.com, doubleclick.net, googlesyndication.com, google.com y google.es. Google puede tratar esos datos fuera del Espacio Económico Europeo; su política está en policies.google.com/privacy.' },
-          { type: 'p', text: 'Si aceptas solo la categoría «Analítica», se carga la etiqueta de Google sin permiso de publicidad y no guarda ninguna cookie. Hoy este sitio no usa ninguna herramienta de analítica aparte.' },
+          { type: 'p', text: 'Si aceptas la categoría «Analítica», se carga Google Analytics 4 (Google Ireland Limited) para contar de forma agregada las visitas: cuántas hay, de dónde llegan (por ejemplo, desde Google) y qué páginas se leen. No lo usamos para publicidad ni para identificarte. Entonces se guarda:' },
+          {
+            type: 'table',
+            rows: [
+              ['_ga (cookie)', 'Google Analytics, en quiroflow.com', 'Distingue un navegador de otro con un identificador aleatorio, para contar visitantes y no solo páginas vistas.', '2 años', 'Analítica, de terceros'],
+              ['_ga_PY1EF18KND (cookie)', 'Google Analytics, en quiroflow.com', 'Guarda el estado de la visita en curso (inicio de sesión, número de visitas) para medirla.', '2 años', 'Analítica, de terceros'],
+            ],
+          },
+          { type: 'p', text: 'Con esa categoría aceptada, tu navegador hace peticiones a googletagmanager.com y google-analytics.com. Si aceptas solo «Publicidad», Google Analytics no envía nada; si aceptas solo «Analítica», la etiqueta de Google Ads se carga sin permiso de publicidad y no guarda ninguna cookie.' },
           { type: 'p', text: 'Este sitio no tiene chat, ni vídeos incrustados de otras plataformas, ni botones de redes sociales que pongan cookies.' },
         ],
       },
@@ -107,7 +116,7 @@ const content: Record<Lang, { title: string; updated: string; head: string[]; bu
   },
   en: {
     title: 'Cookie Policy',
-    updated: 'Last reviewed: 15 December 2026.',
+    updated: 'Last reviewed: 20 December 2026.',
     head: ['Name', 'Who sets it', 'What it is for', 'How long', 'Type'],
     button: 'Change my cookie preferences',
     privacy: 'privacy policy',
@@ -160,7 +169,15 @@ const content: Record<Lang, { title: string; updated: string; head: string[]; bu
             ],
           },
           { type: 'p', text: 'With that category accepted, your browser makes requests to googletagmanager.com, doubleclick.net, googlesyndication.com, google.com and google.es. Google may process that data outside the European Economic Area; its policy is at policies.google.com/privacy.' },
-          { type: 'p', text: 'If you accept only the “Analytics” category, the Google tag is loaded without advertising permission and keeps no cookie. Today this site uses no separate analytics tool.' },
+          { type: 'p', text: 'If you accept the “Analytics” category, Google Analytics 4 (Google Ireland Limited) is loaded to count visits in aggregate: how many there are, where they come from (for example, Google search) and which pages are read. We do not use it for advertising or to identify you. Then the following is kept:' },
+          {
+            type: 'table',
+            rows: [
+              ['_ga (cookie)', 'Google Analytics, on quiroflow.com', 'Tells one browser from another with a random identifier, to count visitors and not only page views.', '2 years', 'Analytics, third-party'],
+              ['_ga_PY1EF18KND (cookie)', 'Google Analytics, on quiroflow.com', 'Keeps the state of the current visit (when it started, how many visits) to measure it.', '2 years', 'Analytics, third-party'],
+            ],
+          },
+          { type: 'p', text: 'With that category accepted, your browser makes requests to googletagmanager.com and google-analytics.com. If you accept only “Advertising”, Google Analytics sends nothing; if you accept only “Analytics”, the Google Ads tag is loaded without advertising permission and keeps no cookie.' },
           { type: 'p', text: 'This site has no chat, no videos embedded from other platforms and no social buttons that set cookies.' },
         ],
       },
@@ -190,7 +207,7 @@ const content: Record<Lang, { title: string; updated: string; head: string[]; bu
   },
   fr: {
     title: 'Politique de Cookies',
-    updated: 'Dernière révision : 15 décembre 2026.',
+    updated: 'Dernière révision : 20 décembre 2026.',
     head: ['Nom', 'Qui le dépose', 'À quoi il sert', 'Durée', 'Type'],
     button: 'Modifier mes préférences de cookies',
     privacy: 'politique de confidentialité',
@@ -243,7 +260,15 @@ const content: Record<Lang, { title: string; updated: string; head: string[]; bu
             ],
           },
           { type: 'p', text: 'Avec cette catégorie acceptée, votre navigateur envoie des requêtes à googletagmanager.com, doubleclick.net, googlesyndication.com, google.com et google.es. Google peut traiter ces données hors de l’Espace économique européen ; sa politique se trouve sur policies.google.com/privacy.' },
-          { type: 'p', text: 'Si vous n’acceptez que la catégorie « Analyse », la balise Google est chargée sans autorisation publicitaire et ne conserve aucun cookie. Aujourd’hui, ce site n’utilise aucun outil d’analyse distinct.' },
+          { type: 'p', text: 'Si vous acceptez la catégorie « Analyse », Google Analytics 4 (Google Ireland Limited) est chargé pour compter les visites de façon agrégée : combien il y en a, d’où elles viennent (par exemple, de la recherche Google) et quelles pages sont lues. Nous ne l’utilisons ni pour la publicité ni pour vous identifier. Sont alors conservés :' },
+          {
+            type: 'table',
+            rows: [
+              ['_ga (cookie)', 'Google Analytics, sur quiroflow.com', 'Distingue un navigateur d’un autre grâce à un identifiant aléatoire, pour compter les visiteurs et pas seulement les pages vues.', '2 ans', 'Mesure d’audience, tiers'],
+              ['_ga_PY1EF18KND (cookie)', 'Google Analytics, sur quiroflow.com', 'Conserve l’état de la visite en cours (début de la session, nombre de visites) pour la mesurer.', '2 ans', 'Mesure d’audience, tiers'],
+            ],
+          },
+          { type: 'p', text: 'Avec cette catégorie acceptée, votre navigateur envoie des requêtes à googletagmanager.com et google-analytics.com. Si vous n’acceptez que « Publicité », Google Analytics n’envoie rien ; si vous n’acceptez que « Analyse », la balise Google Ads est chargée sans autorisation publicitaire et ne conserve aucun cookie.' },
           { type: 'p', text: 'Ce site n’a ni chat, ni vidéos intégrées depuis d’autres plateformes, ni boutons de réseaux sociaux déposant des cookies.' },
         ],
       },

@@ -11,7 +11,7 @@
 export interface ConsentState {
   /** Google Ads: ad_storage, ad_user_data, ad_personalization. */
   ads: boolean
-  /** analytics_storage. */
+  /** analytics_storage, and Google Analytics 4 itself. */
   analytics: boolean
   /** When the choice was made, ISO. Kept so consent can be re-asked if stale. */
   decidedAt: string
@@ -19,7 +19,9 @@ export interface ConsentState {
   version: number
 }
 
-export const CONSENT_VERSION = 1
+// 2 (20 Dec 2026): "Analytics" now loads Google Analytics 4, which sets the
+// _ga cookies; a grant given when it set none must not carry over to it.
+export const CONSENT_VERSION = 2
 const STORAGE_KEY = 'qf-consent'
 
 function read(): ConsentState | null {

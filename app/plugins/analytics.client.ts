@@ -51,13 +51,32 @@ export default defineNuxtPlugin((nuxtApp) => {
       analytics_storage: 'denied',
     })
 
+    // One gtag.js load for both tags; GA4 is configured separately, only
+    // once analytics is granted (see syncAnalytics).
     const s = document.createElement('script')
     s.async = true
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS.id}`
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${googleTagIds()[0]}`
     document.head.appendChild(s)
 
     w.gtag!('js', new Date())
-    w.gtag!('config', GOOGLE_ADS.id)
+    if (GOOGLE_ADS.id) w.gtag!('config', GOOGLE_ADS.id)
+  }
+
+  let analyticsConfigured = false
+
+  // GA4 follows the Analytics grant alone. ga-disable-<id> is Google's own
+  // switch: while it is true the GA4 tag sends nothing, so accepting only
+  // advertising (or withdrawing analytics later in the same visit) leaves GA
+  // silent instead of falling back to Consent Mode's cookieless pings. The
+  // config comes after the consent update in sync(), so the first page_view
+  // already carries analytics_storage: granted.
+  function syncAnalytics(allowed: boolean) {
+    const id = GOOGLE_ANALYTICS.id
+    if (!id) return
+    ;(w as unknown as Record<string, unknown>)[`ga-disable-${id}`] = !allowed
+    if (!allowed || analyticsConfigured || typeof w.gtag !== 'function') return
+    analyticsConfigured = true
+    w.gtag('config', id)
   }
 
   let metaLoaded = false
@@ -95,7 +114,12 @@ export default defineNuxtPlugin((nuxtApp) => {
     const g = granted.value
     // Nothing granted means nothing loads. This is the whole point of basic
     // consent mode: no third-party request happens before opt-in.
-    if (!g.ads && !g.analytics) return
+    if (!g.ads && !g.analytics) {
+      // Withdrawn mid-visit: gtag.js stays in memory until the next page
+      // load, so switch GA4 off explicitly rather than rely on that.
+      syncAnalytics(false)
+      return
+    }
 
     loadGtag()
     // Meta has no analytics/ads split: it is an advertising pixel, so it
@@ -107,6 +131,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       ad_personalization: g.ads ? 'granted' : 'denied',
       analytics_storage: g.analytics ? 'granted' : 'denied',
     })
+    syncAnalytics(g.analytics)
   }
 
   watch(consent, sync, { immediate: true })
