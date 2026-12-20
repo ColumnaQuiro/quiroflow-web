@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { posts } from '~/content/posts'
+import { guides } from '~/content/guides'
 import type { LocalisedText } from '~/composables/usePageSeo'
 
 // The guides, on the new layout: a plain heading, each guide as a card under
@@ -28,16 +29,21 @@ const descriptions: LocalisedText = {
 
 const hasPosts = computed(() => posts.length > 0)
 
+// The translated posts, plus the Spanish-only guides on /recursos. Each guide
+// is its own page file, so its link is a plain path rather than recursos-slug.
 const entries = computed(() =>
-  [...posts]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .map(post => ({
-      slug: post.slug[locale.value],
+  [
+    ...posts.map(post => ({
+      href: localePath({ name: 'recursos-slug', params: { slug: post.slug[locale.value] } }),
       date: post.date,
       title: post.title[locale.value],
       description: post.description[locale.value],
       readingMinutes: post.readingMinutes,
     })),
+    ...(locale.value === 'es'
+      ? guides.map(g => ({ href: `/recursos/${g.slug}`, date: g.date, title: g.title, description: g.description, readingMinutes: g.readingMinutes }))
+      : []),
+  ].sort((a, b) => b.date.localeCompare(a.date)),
 )
 
 const dateFormatter = computed(() => new Intl.DateTimeFormat(locale.value, { dateStyle: 'long' }))
@@ -74,9 +80,9 @@ usePageSeo({
           <div v-if="hasPosts" class="hs-cards hs-cards--posts">
             <a
               v-for="entry in entries"
-              :key="entry.slug"
+              :key="entry.href"
               class="hs-card"
-              :href="localePath({ name: 'recursos-slug', params: { slug: entry.slug } })"
+              :href="entry.href"
             >
               <p class="hs-meta">
                 <time :datetime="entry.date">{{ dateFormatter.format(new Date(entry.date)) }}</time>

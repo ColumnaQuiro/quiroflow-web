@@ -20,6 +20,21 @@ const localePath = useLocalePath()
 
 const own = sp.own ? SHOTS[sp.own] : null
 const heroPhone = SHOTS[sp.heroPhone]
+const { locale } = useLocale()
+// Spanish-only pages and guides that belong to one specialty. Linked from it
+// so Google reaches them from a page it already weighs, not only through the
+// sitemap.
+const MORE: Partial<Record<SpecialtyKey, { href: string; label: string }[]>> = {
+  fisio: [
+    { href: '/software-fisioterapia-pilates', label: 'Fisioterapia y pilates' },
+    { href: '/software-ejercicios-fisioterapia', label: 'Ejercicios para casa' },
+    { href: '/recursos/mejor-software-fisioterapia', label: 'Comparativa de programas de fisioterapia' },
+    { href: '/recursos/factura-fisioterapia-iva', label: 'Factura de fisioterapia e IVA' },
+    { href: '/recursos/historia-clinica-fisioterapia', label: 'Historia clínica en fisioterapia' },
+  ],
+  quiro: [{ href: '/recursos/programas-gestion-clinica-quiropractica', label: 'Comparativa de programas de quiropráctica' }],
+}
+const more = computed(() => (locale.value === 'es' ? MORE[props.k] ?? [] : []))
 const others = computed(() => SPECIALTY_ORDER.filter(k => k !== props.k).map(k => ({ href: localePath(SPECIALTIES[k].route), label: common.value.names[k] })))
 
 // The FAQ schema lists exactly the questions shown on the page, and the
@@ -121,6 +136,13 @@ usePageSeo({
         :items="t.faq.items"
         :link="{ href: BOOKING_URL, label: demo }"
       />
+
+      <section v-if="more.length" class="hs-others" aria-label="Guías">
+        <ul class="wrap">
+          <li>También te interesa</li>
+          <li v-for="o in more" :key="o.href"><a class="link" :href="o.href">{{ o.label }}</a></li>
+        </ul>
+      </section>
 
       <section class="hs-others" :aria-label="common.others">
         <ul class="wrap">
