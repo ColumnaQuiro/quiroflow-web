@@ -1,4 +1,4 @@
-import type { CompetitorKey } from '~/utils/comparison'
+import type { FlaggedCompetitor } from '~/utils/comparison'
 
 // Copy for the /alternativa-a-* pages, Spanish only like the page itself:
 // these are searches made by Spanish clinics weighing a switch.
@@ -14,7 +14,7 @@ import type { CompetitorKey } from '~/utils/comparison'
 // import plus the assisted migration.
 export interface Alternative {
   slug: string
-  competitor: CompetitorKey
+  competitor: FlaggedCompetitor
   name: string
   title: string
   description: string
@@ -118,6 +118,71 @@ export const alternatives: Alternative[] = [
       {
         q: '¿Cuánto cuesta QuiroFlow?',
         a: 'Solo, para un profesional, 45 €/mes; Practice, hasta cuatro profesionales, 99 €/mes; Clinic, con seis profesionales y dos sedes incluidos, 149 €/mes; cada profesional más son 19 €/mes y cada sede más, 29 €/mes. Precios sin IVA, pacientes ilimitados y 15 días de prueba sin tarjeta.',
+      },
+    ],
+  },
+  {
+    // Checked on pro.docfav.com (/tarifas, /software-para-fisioterapeutas,
+    // /recordatorios-citas-clinicas) on 20 Dec 2026. "docfav precio" and
+    // "docfav opiniones" are both searched (DinoRank, 12 Dec 2026).
+    slug: 'docfav',
+    competitor: 'docfav',
+    name: 'DocFav',
+    title: 'Alternativa a DocFav para fisioterapia y quiropráctica | QuiroFlow',
+    description: 'DocFav o QuiroFlow: precio por profesional, WhatsApp, bonos y VeriFactu en los dos; lista de espera, sala asignada, ejercicios en app y recepcionista con IA en QuiroFlow.',
+    heading: 'Una alternativa a DocFav para clínicas de terapia manual',
+    intro: 'DocFav es un software médico para muchas especialidades, con un plan único por profesional que incluye agenda, recordatorios por WhatsApp, bonos, historia clínica y facturación VeriFactu. Es una buena opción todo incluido. QuiroFlow está pensado solo para clínicas de fisioterapia, quiropráctica, osteopatía y podología con mucho volumen de visitas, y añade lo que en esas clínicas llena la agenda: la lista de espera que ofrece sola los huecos, la sala asignada al reservar, los ejercicios en la app del paciente y una recepcionista con IA en WhatsApp.',
+    strengths: 'DocFav incluye en un solo precio recordatorios automáticos por WhatsApp, SMS y email sin coste por envío, portal del paciente con reserva 24/7, bonos que se descuentan solos, consentimientos firmados en el móvil, facturación VeriFactu y TicketBAI, estadísticas y exportación de tus datos. Su precio publicado es de 39,90 € al mes más IVA por profesional, o 33,25 € pagando el año, con 30 días de prueba.',
+    stillFits: 'Si trabajas solo o con un compañero, en una consulta con varias especialidades, o facturas en el País Vasco con TicketBAI, DocFav puede encajarte mejor. Para más de un profesional, su precio se pide por formulario.',
+    migration: 'Tus pacientes se importan por CSV desde el export de DocFav, mapeando tus propias columnas, y te acompañamos en una migración asistida de citas y bonos, incluida en todos los planes.',
+    faq: [
+      {
+        q: '¿Cuánto cuesta DocFav y cuánto QuiroFlow?',
+        a: 'Según su web, a 20 de diciembre de 2026, DocFav cuesta 39,90 € al mes más IVA por profesional (33,25 € en anual), y el precio con más profesionales se da tras un formulario. QuiroFlow publica todos sus precios: Solo, para un profesional, 45 €/mes; Practice, hasta cuatro profesionales, 99 €/mes; Clinic, con seis profesionales y dos sedes incluidos, 149 €/mes; cada profesional más son 19 €/mes y cada sede más, 29 €/mes. Precios sin IVA, pacientes ilimitados y 15 días de prueba sin tarjeta.',
+      },
+      {
+        q: '¿Qué tiene QuiroFlow que no muestre DocFav?',
+        a: 'Según lo que cada uno publica en su web: lista de espera que ofrece sola los huecos cancelados, asignación automática de sala o camilla, aviso cuando un paciente se retrasa en su plan, recepcionista con IA que contesta el WhatsApp y reserva, ejercicios con vídeo en una app para el paciente, clases en grupo con plazas y análisis postural. La tabla de esta página lo detalla fila a fila.',
+      },
+      {
+        q: '¿Los dos tienen VeriFactu?',
+        a: 'Sí. En QuiroFlow cada factura lleva su QR y se envía a la AEAT desde el día en que pasas a producción, incluido en todos los planes. QuiroFlow no emite TicketBAI; DocFav sí.',
+      },
+      {
+        q: '¿Los recordatorios por WhatsApp tienen coste aparte en QuiroFlow?',
+        a: 'No. Los recordatorios por WhatsApp desde el número de tu clínica, con confirmación respondiendo al mensaje, están en todos los planes.',
+      },
+    ],
+  },
+  {
+    // Checked on clinni.com/es and its tutorial site videos.clinni.com on
+    // 20 Dec 2026. "clinni precio" is a Google.es suggestion.
+    slug: 'clinni',
+    competitor: 'clinni',
+    name: 'Clinni',
+    title: 'Alternativa a Clinni para clínicas de fisioterapia | QuiroFlow',
+    description: 'Clinni o QuiroFlow: los dos con WhatsApp, bonos y consentimientos; QuiroFlow añade reserva online, lista de espera, sala asignada, ejercicios en app y recepcionista con IA.',
+    heading: 'Una alternativa a Clinni cuando la clínica crece',
+    intro: 'Clinni es un programa en la nube para profesionales de la salud, con un precio muy ajustado por centro y todas sus funciones incluidas: agenda, recordatorios por WhatsApp Business, bonos, citas grupales, consentimientos y resúmenes con IA. Para una consulta pequeña es difícil de batir en precio. QuiroFlow cuesta más y está pensado para clínicas de terapia manual con varios profesionales, donde lo que cuenta es que la agenda se llene y se confirme sola.',
+    strengths: 'Clinni publica un precio de 17,95 € más impuestos con todas las funciones, por centro, y un mes de prueba. Tiene recordatorios automáticos por WhatsApp Business con los que el paciente gestiona su cita, también por email, SMS y Telegram; bonos; citas grupales; portal del paciente; consentimientos firmados; informes; resúmenes de conversaciones con IA y exportación de pacientes e historias. Su interfaz está en seis idiomas.',
+    stillFits: 'Si trabajas solo o en un centro pequeño y el precio es lo primero, Clinni cubre lo esencial. También si necesitas TicketBAI.',
+    migration: 'Clinni permite exportar pacientes con sus historias y facturas. Importamos los pacientes por CSV, mapeando tus columnas, y te acompañamos en una migración asistida, incluida en todos los planes.',
+    faq: [
+      {
+        q: '¿Cuánto cuesta Clinni y cuánto QuiroFlow?',
+        a: 'Según su web, a 20 de diciembre de 2026, Clinni cuesta 17,95 € más impuestos por centro, con todas las funciones. QuiroFlow cuesta más: Solo, para un profesional, 45 €/mes; Practice, hasta cuatro profesionales, 99 €/mes; Clinic, con seis profesionales y dos sedes incluidos, 149 €/mes; cada profesional más son 19 €/mes y cada sede más, 29 €/mes. Precios sin IVA, pacientes ilimitados y 15 días de prueba sin tarjeta.',
+      },
+      {
+        q: '¿Qué tiene QuiroFlow que no muestre Clinni?',
+        a: 'Según lo que cada uno publica en su web: reserva online 24/7 con la disponibilidad real de cada profesional, lista de espera que ofrece sola los huecos cancelados, asignación automática de sala, aviso cuando un paciente se retrasa en su plan, recepcionista con IA que contesta el WhatsApp y reserva, ejercicios con vídeo en una app para el paciente y análisis postural.',
+      },
+      {
+        q: '¿QuiroFlow tiene clases en grupo, como Clinni?',
+        a: 'Sí. Una clase es un tipo de cita con plazas, que se repite cada semana; los pacientes reservan su plaza online y, si está llena, se apuntan a la lista de espera.',
+      },
+      {
+        q: '¿Tiene VeriFactu?',
+        a: 'Sí, incluido en todos los planes: cada factura lleva su QR y se envía a la AEAT desde que pasas a producción. QuiroFlow no emite TicketBAI.',
       },
     ],
   },

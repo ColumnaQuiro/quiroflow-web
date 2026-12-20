@@ -49,6 +49,8 @@ Datos clave:
 - [Historia clínica digital](https://quiroflow.com/historia-clinica-digital): notas con plantillas, formularios y firma
 - [Bonos y membresías](https://quiroflow.com/bonos-y-membresias): sesiones descontadas al cobrar, cuotas periódicas y domiciliación SEPA
 - [App para pacientes](https://quiroflow.com/app-pacientes): citas, ejercicios, documentos y pagos en iPhone y Android
+- [Fisioterapia y pilates](https://quiroflow.com/software-fisioterapia-pilates): clases en grupo con plazas, reserva de plaza online, lista de espera y bonos
+- [Ejercicios para fisioterapia](https://quiroflow.com/software-ejercicios-fisioterapia): biblioteca de ejercicios con vídeo propio, en la app del paciente, con aviso si deja de hacerlos
 - [VERI*FACTU para clínicas](https://quiroflow.com/verifactu-clinicas): qué es, fecha en vigor (antes del 6 de octubre de 2028) y cómo factura QuiroFlow con QR y envío a la AEAT
 
 ## Comparativas
@@ -56,11 +58,17 @@ Datos clave:
 - [Alternativa a PracticeHub](https://quiroflow.com/alternativa-a-practicehub): VeriFactu, WhatsApp sin integraciones y migración por API
 - [Alternativa a Clinic Cloud](https://quiroflow.com/alternativa-a-clinic-cloud): para clínicas de terapia manual
 - [Alternativa a la agenda de Doctoralia](https://quiroflow.com/alternativa-a-doctoralia): directorio frente a programa de gestión
+- [Alternativa a DocFav](https://quiroflow.com/alternativa-a-docfav): precio por profesional, lista de espera, sala asignada y recepcionista con IA
+- [Alternativa a Clinni](https://quiroflow.com/alternativa-a-clinni): para clínicas con varios profesionales
 
 ## Guías
 
 - [Cómo elegir un programa de gestión para tu clínica: 10 preguntas](https://quiroflow.com/recursos/como-elegir-programa-gestion-clinica)
 - [Cómo reducir las ausencias de pacientes en tu clínica](https://quiroflow.com/recursos/reducir-ausencias-pacientes-clinica)
+- [Los mejores programas para fisioterapeutas en 2026](https://quiroflow.com/recursos/mejor-software-fisioterapia): comparativa con precios publicados
+- [Factura de fisioterapia: IVA e IRPF](https://quiroflow.com/recursos/factura-fisioterapia-iva): exención, retención, datos obligatorios y ejemplo
+- [Historia clínica en fisioterapia](https://quiroflow.com/recursos/historia-clinica-fisioterapia): qué incluir y cuánto tiempo guardarla
+- [Recordatorio de citas por WhatsApp](https://quiroflow.com/recursos/recordatorio-citas-whatsapp): gratis o automático, con plantillas
 
 ## Otros idiomas
 

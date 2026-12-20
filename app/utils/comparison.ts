@@ -11,6 +11,10 @@ export interface RowFlags {
   cliniccloud: Cell
   doctoralia: Cell
   quirocitas: Cell
+  // Only on their /alternativa-a-* pages, not columns of the comparison table:
+  // see the December 2026 note above ROW_FLAGS.
+  docfav: Cell
+  clinni: Cell
 }
 
 export const COMPETITORS = [
@@ -51,43 +55,57 @@ export const COMPETITORS = [
 //   advertises facturas and bonos and table management ("gestión de
 //   camillas", not automatic assignment), and shows no prices.
 // Nobody but QuiroFlow advertises posture analysis.
+//
+// December 2026 (checked 20 Dec on pro.docfav.com and clinni.com, plus
+// Clinni's tutorial site videos.clinni.com): DocFav and Clinni were added for
+// their /alternativa-a-* pages only -- they are not columns of the comparison
+// table. DocFav: export ("tus datos son tuyos"), automatic WhatsApp/SMS/email
+// reminders, 24/7 booking in its patient portal, consents signed on a phone,
+// bonos, statistics (appointments, revenue, performance), published price.
+// Clinni: export of patients and invoices, WhatsApp Business reminders the
+// patient can act on, consents, bonos, an Informes module, published price;
+// its portal lets a patient "solicitar" an appointment, which is not booking,
+// so no tick there. Neither shows a waitlist, room assignment, plan alerts,
+// review requests, an AI receptionist or a home exercise library.
 export const ROW_FLAGS: RowFlags[] = [
   // Full data export
-  { quiroflow: true, practicehub: true, quirohiro: true, cliniccloud: false, doctoralia: false, quirocitas: false },
+  { quiroflow: true, practicehub: true, quirohiro: true, cliniccloud: false, doctoralia: false, quirocitas: false, docfav: true, clinni: true },
   // Automatic room/table assignment
-  { quiroflow: true, practicehub: false, quirohiro: true, cliniccloud: false, doctoralia: false, quirocitas: false },
+  { quiroflow: true, practicehub: false, quirohiro: true, cliniccloud: false, doctoralia: false, quirocitas: false, docfav: false, clinni: false },
   // WhatsApp reminders and confirmation
-  { quiroflow: true, practicehub: false, quirohiro: true, cliniccloud: true, doctoralia: true, quirocitas: false },
+  { quiroflow: true, practicehub: false, quirohiro: true, cliniccloud: true, doctoralia: true, quirocitas: false, docfav: true, clinni: true },
   // Patient chooses how many reminders
-  { quiroflow: true, practicehub: false, quirohiro: false, cliniccloud: false, doctoralia: false, quirocitas: false },
+  { quiroflow: true, practicehub: false, quirohiro: false, cliniccloud: false, doctoralia: false, quirocitas: false, docfav: false, clinni: false },
   // 24/7 online booking
-  { quiroflow: true, practicehub: true, quirohiro: true, cliniccloud: true, doctoralia: true, quirocitas: false },
+  { quiroflow: true, practicehub: true, quirohiro: true, cliniccloud: true, doctoralia: true, quirocitas: false, docfav: true, clinni: false },
   // Digital intake and consent forms
-  { quiroflow: true, practicehub: true, quirohiro: true, cliniccloud: true, doctoralia: false, quirocitas: false },
+  { quiroflow: true, practicehub: true, quirohiro: true, cliniccloud: true, doctoralia: false, quirocitas: false, docfav: true, clinni: true },
   // Invoices for packages and memberships
-  { quiroflow: true, practicehub: true, quirohiro: false, cliniccloud: true, doctoralia: true, quirocitas: true },
+  { quiroflow: true, practicehub: true, quirohiro: false, cliniccloud: true, doctoralia: true, quirocitas: true, docfav: true, clinni: true },
   // Retention, conversion and value-per-visit stats
-  { quiroflow: true, practicehub: true, quirohiro: true, cliniccloud: false, doctoralia: true, quirocitas: false },
+  { quiroflow: true, practicehub: true, quirohiro: true, cliniccloud: false, doctoralia: true, quirocitas: false, docfav: true, clinni: true },
   // Waitlist re-offering cancelled slots
-  { quiroflow: true, practicehub: false, quirohiro: true, cliniccloud: false, doctoralia: true, quirocitas: false },
+  { quiroflow: true, practicehub: false, quirohiro: true, cliniccloud: false, doctoralia: true, quirocitas: false, docfav: false, clinni: false },
   // Treatment plan adherence alert
-  { quiroflow: true, practicehub: false, quirohiro: true, cliniccloud: false, doctoralia: false, quirocitas: false },
+  { quiroflow: true, practicehub: false, quirohiro: true, cliniccloud: false, doctoralia: false, quirocitas: false, docfav: false, clinni: false },
   // Referral thank-you campaign
-  { quiroflow: true, practicehub: false, quirohiro: true, cliniccloud: false, doctoralia: false, quirocitas: false },
+  { quiroflow: true, practicehub: false, quirohiro: true, cliniccloud: false, doctoralia: false, quirocitas: false, docfav: false, clinni: false },
   // Automatic Google review request
-  { quiroflow: true, practicehub: false, quirohiro: true, cliniccloud: false, doctoralia: true, quirocitas: false },
+  { quiroflow: true, practicehub: false, quirohiro: true, cliniccloud: false, doctoralia: true, quirocitas: false, docfav: false, clinni: false },
   // AI receptionist
-  { quiroflow: true, practicehub: false, quirohiro: true, cliniccloud: true, doctoralia: false, quirocitas: false },
+  { quiroflow: true, practicehub: false, quirohiro: true, cliniccloud: true, doctoralia: false, quirocitas: false, docfav: false, clinni: false },
   // Posture analysis
-  { quiroflow: true, practicehub: false, quirohiro: false, cliniccloud: false, doctoralia: false, quirocitas: false },
+  { quiroflow: true, practicehub: false, quirohiro: false, cliniccloud: false, doctoralia: false, quirocitas: false, docfav: false, clinni: false },
   // Home exercise library for patients
-  { quiroflow: true, practicehub: true, quirohiro: false, cliniccloud: false, doctoralia: false, quirocitas: false },
+  { quiroflow: true, practicehub: true, quirohiro: false, cliniccloud: false, doctoralia: false, quirocitas: false, docfav: false, clinni: false },
   // Published entry price, last row. Not a differentiator: practicehub.io,
   // quirohiro.io, clinic-cloud.com and pro.doctoralia.es all publish prices;
   // quirocitas.es does not. Kept because a buyer does want to know -- drop
   // this row and its label in the three dictionaries if the table should only
   // carry things QuiroFlow wins.
-  { quiroflow: true, practicehub: true, quirohiro: true, cliniccloud: true, doctoralia: true, quirocitas: false },
+  { quiroflow: true, practicehub: true, quirohiro: true, cliniccloud: true, doctoralia: true, quirocitas: false, docfav: true, clinni: true },
 ]
 
 export type CompetitorKey = (typeof COMPETITORS)[number]['key']
+/** Everyone with flags: the table's columns plus the alternatives-only ones. */
+export type FlaggedCompetitor = Exclude<keyof RowFlags, 'quiroflow'>
