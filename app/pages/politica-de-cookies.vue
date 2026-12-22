@@ -4,7 +4,9 @@
 //
 // DRAFT until the gestoría has read it. Everything in the tables was measured
 // on quiroflow.com on 15 Dec 2026 (the Google Analytics rows on 20 Dec 2026,
-// against the build that added it) with a clean browser in five states (no
+// against the build that added it; the no-choice and reject states
+// re-checked on 22 Dec 2026 for advanced consent mode, on a local build with
+// tracking forced on) with a clean browser in five states (no
 // choice, reject, accept, and each category alone), reading the cookie jar,
 // localStorage, sessionStorage and the hosts requested. It is the part of
 // this page that goes stale: anything added to plugins/analytics.client.ts or
@@ -25,7 +27,7 @@ interface Section { heading: string; parts: Part[] }
 const content: Record<Lang, { title: string; updated: string; head: string[]; button: string; privacy: string; sections: Section[]; seoDescription: string }> = {
   es: {
     title: 'Política de Cookies',
-    updated: 'Última revisión: 20 de diciembre de 2026.',
+    updated: 'Última revisión: 22 de diciembre de 2026.',
     head: ['Nombre', 'Quién la pone', 'Para qué sirve', 'Duración', 'Tipo'],
     button: 'Cambiar mis preferencias de cookies',
     privacy: 'política de privacidad',
@@ -55,7 +57,7 @@ const content: Record<Lang, { title: string; updated: string; head: string[]; bu
       {
         heading: '3. LO QUE ESTE SITIO GUARDA SIN PEDIRTE PERMISO',
         parts: [
-          { type: 'p', text: 'Mientras no aceptes nada, este sitio no pone ninguna cookie y no hace ninguna petición a terceros: las páginas, las tipografías y el vídeo se sirven desde quiroflow.com. Solo se usa lo siguiente, que se queda en tu navegador:' },
+          { type: 'p', text: 'Mientras no aceptes nada, este sitio no pone ninguna cookie: las páginas, las tipografías y el vídeo se sirven desde quiroflow.com. Solo se usa lo siguiente, que se queda en tu navegador:' },
           {
             type: 'table',
             rows: [
@@ -63,12 +65,13 @@ const content: Record<Lang, { title: string; updated: string; head: string[]; bu
               ['qf_attribution (almacenamiento de sesión)', 'quiroflow.com', 'Solo si llegas desde un anuncio o un enlace de campaña: guarda los parámetros de ese enlace (gclid, utm_source, utm_medium, utm_campaign, utm_term) y los añade al enlace de alta o de reserva de demo si lo pulsas, para saber de qué campaña viene.', 'Hasta que cierres la pestaña', 'Propia, de medición de campañas'],
             ],
           },
+          { type: 'p', text: 'Además, la etiqueta de Google (Google Ireland Limited) se carga en todas las páginas en modo «sin permiso» (el modo de consentimiento de Google): mientras no aceptes «Publicidad», no guarda ni lee ninguna cookie ni nada en tu navegador. Sí envía a Google avisos sin identificadores de que se ha visto una página o se ha pulsado el botón de prueba o de demo, con la dirección de la página y, si llegas desde un anuncio, el identificador de ese clic (gclid). Google los usa para estimar, de forma agregada, cuántas pruebas y demos salen de nuestros anuncios. Por eso tu navegador hace peticiones a googletagmanager.com y a dominios de Google Ads aunque no aceptes nada. Google Analytics, en cambio, no envía nada sin el permiso de «Analítica».' },
         ],
       },
       {
         heading: '4. LO QUE SE GUARDA SOLO SI ACEPTAS',
         parts: [
-          { type: 'p', text: 'Si aceptas la categoría «Publicidad», se carga la etiqueta de Google Ads (Google Ireland Limited) para saber qué anuncios terminan en una prueba o en una demo. Entonces se guarda:' },
+          { type: 'p', text: 'Si aceptas la categoría «Publicidad», la etiqueta de Google Ads (Google Ireland Limited) pasa a usar cookies para saber qué anuncios terminan en una prueba o en una demo. Entonces se guarda:' },
           {
             type: 'table',
             rows: [
@@ -95,7 +98,7 @@ const content: Record<Lang, { title: string; updated: string; head: string[]; bu
         parts: [
           { type: 'p', text: 'Puedes cambiar tu elección cuando quieras, y rechazar no limita nada de la web. Pulsa el botón de abajo, o «Preferencias de cookies» al pie de cualquier página, y elige de nuevo.' },
           { type: 'button' },
-          { type: 'p', text: 'Si retiras el consentimiento, las etiquetas de Google dejan de cargarse desde la siguiente página. Las cookies que ya se hubieran guardado no se borran solas: puedes eliminarlas desde los ajustes de tu navegador (Chrome, Safari, Firefox y Edge lo permiten en su apartado de privacidad), y allí puedes también bloquear las cookies de terceros.' },
+          { type: 'p', text: 'Si retiras el consentimiento, la etiqueta de Google vuelve al modo «sin permiso» descrito en el apartado 3 y Google Analytics deja de enviar datos. Las cookies que ya se hubieran guardado no se borran solas: puedes eliminarlas desde los ajustes de tu navegador (Chrome, Safari, Firefox y Edge lo permiten en su apartado de privacidad), y allí puedes también bloquear las cookies de terceros.' },
         ],
       },
       {
@@ -116,7 +119,7 @@ const content: Record<Lang, { title: string; updated: string; head: string[]; bu
   },
   en: {
     title: 'Cookie Policy',
-    updated: 'Last reviewed: 20 December 2026.',
+    updated: 'Last reviewed: 22 December 2026.',
     head: ['Name', 'Who sets it', 'What it is for', 'How long', 'Type'],
     button: 'Change my cookie preferences',
     privacy: 'privacy policy',
@@ -146,7 +149,7 @@ const content: Record<Lang, { title: string; updated: string; head: string[]; bu
       {
         heading: '3. WHAT THIS SITE KEEPS WITHOUT ASKING',
         parts: [
-          { type: 'p', text: 'Until you accept something, this site sets no cookies and makes no request to third parties: pages, fonts and the video are served from quiroflow.com. Only the following is used, and it stays in your browser:' },
+          { type: 'p', text: 'Until you accept something, this site sets no cookies: pages, fonts and the video are served from quiroflow.com. Only the following is used, and it stays in your browser:' },
           {
             type: 'table',
             rows: [
@@ -154,12 +157,13 @@ const content: Record<Lang, { title: string; updated: string; head: string[]; bu
               ['qf_attribution (session storage)', 'quiroflow.com', 'Only if you arrive from an ad or a campaign link: keeps that link’s parameters (gclid, utm_source, utm_medium, utm_campaign, utm_term) and adds them to the sign-up or demo-booking link if you press it, so we know which campaign it came from.', 'Until you close the tab', 'First-party, campaign measurement'],
             ],
           },
+          { type: 'p', text: 'In addition, the Google tag (Google Ireland Limited) loads on every page in “no permission” mode (Google’s consent mode): until you accept “Advertising” it stores and reads no cookie and nothing else in your browser. It does send Google signals without identifiers that a page was viewed or the trial or demo button was pressed, with the page address and, if you arrived from an ad, that click’s identifier (gclid). Google uses them to estimate, in aggregate, how many trials and demos come from our ads. That is why your browser makes requests to googletagmanager.com and Google Ads domains even if you accept nothing. Google Analytics, on the other hand, sends nothing without the “Analytics” permission.' },
         ],
       },
       {
         heading: '4. WHAT IS KEPT ONLY IF YOU ACCEPT',
         parts: [
-          { type: 'p', text: 'If you accept the “Advertising” category, the Google Ads tag (Google Ireland Limited) is loaded to learn which ads end in a trial or a demo. Then the following is kept:' },
+          { type: 'p', text: 'If you accept the “Advertising” category, the Google Ads tag (Google Ireland Limited) starts using cookies to learn which ads end in a trial or a demo. Then the following is kept:' },
           {
             type: 'table',
             rows: [
@@ -186,7 +190,7 @@ const content: Record<Lang, { title: string; updated: string; head: string[]; bu
         parts: [
           { type: 'p', text: 'You can change your choice whenever you like, and declining limits nothing on the site. Press the button below, or “Cookie preferences” at the foot of any page, and choose again.' },
           { type: 'button' },
-          { type: 'p', text: 'If you withdraw consent, the Google tags stop loading from the next page. Cookies already stored are not removed on their own: you can delete them in your browser settings (Chrome, Safari, Firefox and Edge allow it under privacy), where you can also block third-party cookies.' },
+          { type: 'p', text: 'If you withdraw consent, the Google tag returns to the “no permission” mode described in section 3 and Google Analytics stops sending data. Cookies already stored are not removed on their own: you can delete them in your browser settings (Chrome, Safari, Firefox and Edge allow it under privacy), where you can also block third-party cookies.' },
         ],
       },
       {
@@ -207,7 +211,7 @@ const content: Record<Lang, { title: string; updated: string; head: string[]; bu
   },
   fr: {
     title: 'Politique de Cookies',
-    updated: 'Dernière révision : 20 décembre 2026.',
+    updated: 'Dernière révision : 22 décembre 2026.',
     head: ['Nom', 'Qui le dépose', 'À quoi il sert', 'Durée', 'Type'],
     button: 'Modifier mes préférences de cookies',
     privacy: 'politique de confidentialité',
@@ -237,7 +241,7 @@ const content: Record<Lang, { title: string; updated: string; head: string[]; bu
       {
         heading: '3. CE QUE CE SITE CONSERVE SANS VOUS DEMANDER',
         parts: [
-          { type: 'p', text: 'Tant que vous n’acceptez rien, ce site ne dépose aucun cookie et n’envoie aucune requête à des tiers : les pages, les polices et la vidéo sont servies depuis quiroflow.com. Seul ce qui suit est utilisé, et reste dans votre navigateur :' },
+          { type: 'p', text: 'Tant que vous n’acceptez rien, ce site ne dépose aucun cookie : les pages, les polices et la vidéo sont servies depuis quiroflow.com. Seul ce qui suit est utilisé, et reste dans votre navigateur :' },
           {
             type: 'table',
             rows: [
@@ -245,12 +249,13 @@ const content: Record<Lang, { title: string; updated: string; head: string[]; bu
               ['qf_attribution (stockage de session)', 'quiroflow.com', 'Uniquement si vous arrivez depuis une annonce ou un lien de campagne : conserve les paramètres de ce lien (gclid, utm_source, utm_medium, utm_campaign, utm_term) et les ajoute au lien d’inscription ou de réservation de démo si vous cliquez, pour savoir de quelle campagne il vient.', 'Jusqu’à la fermeture de l’onglet', 'Interne, mesure de campagnes'],
             ],
           },
+          { type: 'p', text: 'En outre, la balise Google (Google Ireland Limited) est chargée sur toutes les pages en mode « sans autorisation » (le mode de consentement de Google) : tant que vous n’acceptez pas « Publicité », elle ne dépose ni ne lit aucun cookie ni rien d’autre dans votre navigateur. Elle envoie en revanche à Google des signaux sans identifiant indiquant qu’une page a été vue ou que le bouton d’essai ou de démo a été cliqué, avec l’adresse de la page et, si vous arrivez depuis une annonce, l’identifiant de ce clic (gclid). Google s’en sert pour estimer, de façon agrégée, combien d’essais et de démos viennent de nos annonces. C’est pourquoi votre navigateur envoie des requêtes à googletagmanager.com et à des domaines Google Ads même si vous n’acceptez rien. Google Analytics, en revanche, n’envoie rien sans l’autorisation « Analyse ».' },
         ],
       },
       {
         heading: '4. CE QUI N’EST CONSERVÉ QUE SI VOUS ACCEPTEZ',
         parts: [
-          { type: 'p', text: 'Si vous acceptez la catégorie « Publicité », la balise Google Ads (Google Ireland Limited) est chargée pour savoir quelles annonces aboutissent à un essai ou à une démo. Sont alors conservés :' },
+          { type: 'p', text: 'Si vous acceptez la catégorie « Publicité », la balise Google Ads (Google Ireland Limited) se met à utiliser des cookies pour savoir quelles annonces aboutissent à un essai ou à une démo. Sont alors conservés :' },
           {
             type: 'table',
             rows: [
@@ -277,7 +282,7 @@ const content: Record<Lang, { title: string; updated: string; head: string[]; bu
         parts: [
           { type: 'p', text: 'Vous pouvez modifier votre choix à tout moment, et refuser ne limite rien sur le site. Cliquez sur le bouton ci-dessous, ou sur « Préférences de cookies » en bas de chaque page, et choisissez à nouveau.' },
           { type: 'button' },
-          { type: 'p', text: 'Si vous retirez votre consentement, les balises Google cessent d’être chargées dès la page suivante. Les cookies déjà enregistrés ne s’effacent pas seuls : vous pouvez les supprimer dans les réglages de votre navigateur (Chrome, Safari, Firefox et Edge le permettent dans la rubrique confidentialité), où vous pouvez aussi bloquer les cookies tiers.' },
+          { type: 'p', text: 'Si vous retirez votre consentement, la balise Google revient au mode « sans autorisation » décrit à la section 3 et Google Analytics cesse d’envoyer des données. Les cookies déjà enregistrés ne s’effacent pas seuls : vous pouvez les supprimer dans les réglages de votre navigateur (Chrome, Safari, Firefox et Edge le permettent dans la rubrique confidentialité), où vous pouvez aussi bloquer les cookies tiers.' },
         ],
       },
       {

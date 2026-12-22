@@ -112,8 +112,10 @@ export function trackConversion(name: ConversionName) {
   if (!trackingEnabled() || !GOOGLE_ADS.id) return
 
   const w = window as GtagWindow
-  // Undefined until the analytics plugin loads gtag, which it only does after
-  // consent. No consent, no call -- not even a queued one.
+  // The analytics plugin defines gtag on every production page, consent or
+  // not (advanced consent mode). Without the Advertising grant this goes out
+  // as a cookieless ping that Google Ads models from; with it, as a normal
+  // conversion. Undefined only off the production hosts.
   if (typeof w.gtag !== 'function') return
 
   const labels: Record<ConversionName, string> = {

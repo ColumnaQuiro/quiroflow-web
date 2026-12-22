@@ -1,12 +1,22 @@
 // Cookie consent state, shared by the banner and the analytics plugin.
 //
-// Deliberately "basic" consent mode rather than Google's "advanced": no Google
-// script is loaded at all until the visitor opts in. Advanced mode loads gtag
-// up front with storage denied and buys you modelled conversions, but the
-// AEPD's guidance in Spain is that non-essential third-party trackers should
-// not load before consent, and that risk is not worth the modelling at our
-// volume. The trade-off is real and worth knowing: conversions are only ever
-// measured for visitors who accept, so Google Ads will under-count.
+// Google's "advanced" consent mode since 22 Dec 2026: gtag.js loads on every
+// page with every storage type denied, and the banner only upgrades it. In the
+// denied state Google keeps no cookie and reads none, but the Ads tag still
+// sends cookieless pings (a page view, a conversion) that Google Ads uses to
+// model the conversions of visitors who never answer the banner.
+//
+// It used to be "basic" mode -- nothing from Google until opt-in -- because
+// the AEPD's guidance in Spain is that non-essential third-party trackers
+// should not load before consent. The owner reversed that on 22 Dec 2026,
+// knowingly: with basic mode "QF | ES | Fisioterapia" spent real money for
+// two months while Google Ads reported zero conversions, so it could neither
+// be judged nor bid towards anything. That AEPD risk is the cost of this
+// choice; columnaquiro.com has run the same set-up since 13 Oct 2026.
+//
+// Still opt-in only: GA4 sends nothing at all without the Analytics grant
+// (ga-disable in plugins/analytics.client.ts), and the Meta pixel, which has
+// no denied state, loads only with the Advertising grant.
 
 export interface ConsentState {
   /** Google Ads: ad_storage, ad_user_data, ad_personalization. */
