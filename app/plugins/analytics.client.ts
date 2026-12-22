@@ -1,8 +1,8 @@
 import { BOOKING_URL, SIGNUP_URL } from '~/utils/links'
 
-// Loads Google's tag, but only once the visitor has opted in, and keeps
-// Consent Mode v2 signals in sync with the banner. See useConsent.ts for why
-// this is "basic" consent mode rather than "advanced".
+// Loads Google's tag on every page in Consent Mode v2's "denied" state, and
+// keeps the consent signals in sync with the banner. See useConsent.ts for why
+// this is "advanced" consent mode (since 22 Dec 2026) rather than "basic".
 
 interface GtagWindow extends Window {
   dataLayer?: unknown[]
@@ -44,12 +44,25 @@ export default defineNuxtPlugin((nuxtApp) => {
     ensureGtagShim()
     // Defaults must be queued before the library evaluates them, so that the
     // very first state the tag sees is "denied" and only then our update.
+    // wait_for_update: this runs before app:mounted reads the stored choice,
+    // so a returning visitor who already accepted would otherwise have the
+    // first page view sent as a denied ping; Google holds it up to 500 ms for
+    // the update that follows.
     w.gtag!('consent', 'default', {
       ad_storage: 'denied',
       ad_user_data: 'denied',
       ad_personalization: 'denied',
       analytics_storage: 'denied',
+      wait_for_update: 500,
     })
+    // The same pair columnaquiro.com runs. With no cookie to keep the ad
+    // click in, url_passthrough carries gclid on internal links instead, so a
+    // visitor who lands on one page and presses the trial button on another
+    // still sends a ping Google can tie to the click. ads_data_redaction
+    // strips ad identifiers from the denied pings; sync() lifts it once
+    // advertising is granted.
+    w.gtag!('set', 'ads_data_redaction', true)
+    w.gtag!('set', 'url_passthrough', true)
 
     // One gtag.js load for both tags; GA4 is configured separately, only
     // once analytics is granted (see syncAnalytics).
@@ -112,18 +125,14 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   function sync() {
     const g = granted.value
-    // Nothing granted means nothing loads. This is the whole point of basic
-    // consent mode: no third-party request happens before opt-in.
-    if (!g.ads && !g.analytics) {
-      // Withdrawn mid-visit: gtag.js stays in memory until the next page
-      // load, so switch GA4 off explicitly rather than rely on that.
-      syncAnalytics(false)
-      return
-    }
-
+    // Advanced consent mode: the Google tag loads whatever the choice, in the
+    // denied state, so a visitor who never answers the banner still sends
+    // Google Ads cookieless conversion pings it can model from. Nothing is
+    // stored without a grant -- that is what the denied state means -- and
+    // GA4 stays fully silent without the Analytics grant (syncAnalytics).
     loadGtag()
-    // Meta has no analytics/ads split: it is an advertising pixel, so it
-    // rides on the ads grant alone.
+    // Meta has no analytics/ads split and no denied state of its own: it is
+    // an advertising pixel, so it still loads only on the ads grant.
     if (g.ads) loadMeta()
     w.gtag?.('consent', 'update', {
       ad_storage: g.ads ? 'granted' : 'denied',
@@ -131,6 +140,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       ad_personalization: g.ads ? 'granted' : 'denied',
       analytics_storage: g.analytics ? 'granted' : 'denied',
     })
+    w.gtag?.('set', 'ads_data_redaction', !g.ads)
     syncAnalytics(g.analytics)
   }
 
