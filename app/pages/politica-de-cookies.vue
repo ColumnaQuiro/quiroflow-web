@@ -5,8 +5,9 @@
 // DRAFT until the gestoría has read it. Everything in the tables was measured
 // on quiroflow.com on 15 Dec 2026 (the Google Analytics rows on 20 Dec 2026,
 // against the build that added it; the no-choice and reject states
-// re-checked on 22 Dec 2026 for advanced consent mode, on a local build with
-// tracking forced on) with a clean browser in five states (no
+// re-checked on 26 Dec 2026 on quiroflow.com itself, for advanced consent
+// mode: no cookies, and one Google Ads page-view ping with gcs=G100) with a
+// clean browser in five states (no
 // choice, reject, accept, and each category alone), reading the cookie jar,
 // localStorage, sessionStorage and the hosts requested. It is the part of
 // this page that goes stale: anything added to plugins/analytics.client.ts or
