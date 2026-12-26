@@ -9,10 +9,11 @@
 // It used to be "basic" mode -- nothing from Google until opt-in -- because
 // the AEPD's guidance in Spain is that non-essential third-party trackers
 // should not load before consent. The owner reversed that on 22 Dec 2026,
-// knowingly: with basic mode "QF | ES | Fisioterapia" spent real money for
-// two months while Google Ads reported zero conversions, so it could neither
-// be judged nor bid towards anything. That AEPD risk is the cost of this
-// choice; columnaquiro.com has run the same set-up since 13 Oct 2026.
+// knowingly: with basic mode Google Ads heard nothing from visitors who never
+// accepted. "QF | ES | Fisioterapia" spent 62.57 EUR in the week of 14-20 Dec
+// 2026 with zero conversions reported, and there was no telling whether that
+// was the ads or the measurement. That AEPD risk is the cost of this choice;
+// columnaquiro.com has run the same set-up since 13 Oct 2026.
 //
 // Still opt-in only: GA4 sends nothing at all without the Analytics grant
 // (ga-disable in plugins/analytics.client.ts), and the Meta pixel, which has
