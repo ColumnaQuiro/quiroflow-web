@@ -79,6 +79,7 @@ export const siteEs = {
       data: 'Datos y salida',
       verifactuGuide: 'VeriFactu para clínicas',
       resources: 'Recursos',
+      help: 'Centro de ayuda',
       demo: 'Reservar una demo',
       write: 'Escríbenos',
       privacy: 'Privacidad',

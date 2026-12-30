@@ -74,6 +74,7 @@ export const siteFr = {
       data: 'Vos données',
       verifactuGuide: 'VeriFactu pour les cabinets',
       resources: 'Ressources',
+      help: 'Centre d’aide (en anglais)',
       demo: 'Réserver une démo',
       write: 'Nous écrire',
       privacy: 'Confidentialité',

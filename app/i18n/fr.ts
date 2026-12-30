@@ -396,6 +396,7 @@ export const fr: Messages = {
     osteo: 'Ostéopathie',
     podo: 'Podologie',
     resources: 'Ressources',
+    help: 'Centre d’aide (en anglais)',
     copyright: '© 2026 QuiroFlow. Tous droits réservés.',
     privacy: 'Politique de confidentialité',
     terms: 'Mentions légales',

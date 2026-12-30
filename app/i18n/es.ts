@@ -414,6 +414,7 @@ export const es = {
     osteo: 'Osteopatía',
     podo: 'Podología',
     resources: 'Recursos',
+    help: 'Centro de ayuda',
     copyright: '© 2026 QuiroFlow. Todos los derechos reservados.',
     privacy: 'Política de privacidad',
     terms: 'Aviso legal',

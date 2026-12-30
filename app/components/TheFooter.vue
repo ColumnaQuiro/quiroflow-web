@@ -60,6 +60,7 @@ const DECLARATION_URL = 'https://app.quiroflow.com/legal/declaracion-responsable
           <nav class="flex flex-col gap-2.5">
             <p class="text-[12.5px] font-semibold uppercase tracking-wide text-ink-faint">{{ t('footer.companyTitle') }}</p>
             <NuxtLink :to="localePath('recursos')" class="text-[13.5px] text-ink-muted hover:text-ink-900">{{ t('footer.resources') }}</NuxtLink>
+            <a :href="helpUrl(locale)" class="text-[13.5px] text-ink-muted hover:text-ink-900">{{ t('footer.help') }}</a>
           </nav>
         </div>
       </div>
