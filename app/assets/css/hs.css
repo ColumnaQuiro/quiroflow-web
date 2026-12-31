@@ -141,7 +141,7 @@ footer.closing.closing--bare > .wrap { display: block; height: auto; }
 .hs .hs-others ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 15px; }
 .hs .hs-others li:first-child { color: var(--muted); }
 /* their headings carry long words (fisioterapia, kinésithérapie): wrap, never hyphenate */
-.hs--sp .hs-h2, .hs--sp h1 { hyphens: manual; }
+.hs--sp h2, .hs--sp h1 { hyphens: manual; }
 
 /* feature pages (components/ft) */
 .hs .hs-stage--single .hs-plain { width: min(100%, 460px); }
@@ -167,6 +167,18 @@ footer.closing.closing--bare > .wrap { display: block; height: auto; }
 .hs .hs-block { border-top: 1px solid var(--line); padding-top: clamp(28px, 4vw, 48px); }
 .hs .hs-table--yn td, .hs .hs-table--yn td:last-child { min-width: 0; width: 140px; color: var(--ink); }
 .hs .hs-table--yn thead th:not(:first-child) { font-weight: 600; color: var(--ink); }
+.hs .hs-table--alt :is(td, td:last-child) { min-width: 180px; color: var(--ink); }
+/* on a phone each row is a block, or the last column (QuiroFlow) is off screen.
+   The roles in the markup keep it a table for a screen reader. */
+@media (max-width: 699px) {
+  .hs .hs-table--alt :is(table, tbody, tr, tbody th, tbody td) { display: block; }
+  .hs .hs-table--alt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hs .hs-table--alt tbody tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .hs .hs-table--alt tbody :is(th, td, td:last-child) { min-width: 0; padding: 0; border: 0; }
+  .hs .hs-table--alt tbody td { margin-top: 10px; }
+  .hs .hs-table--alt tbody td::before { content: attr(data-col); display: block; font-size: 13px; color: var(--muted); }
+}
+.hs .hs-source { padding-bottom: clamp(28px, 4vw, 48px); }
 .hs .hs-yes { color: #4F46E5; font-weight: 600; }
 .hs .hs-hero--plain { padding-bottom: clamp(32px, 4vw, 56px); }
 .hs .hs-hero--plain .hs-hero__text { max-width: 760px; }

@@ -2,16 +2,15 @@
 import { BOOKING_URL, SIGNUP_URL } from '~/utils/links'
 import type { LocalisedText } from '~/composables/usePageSeo'
 import { alternatives, findAlternative } from '~/content/alternatives'
-import { ROW_FLAGS } from '~/utils/comparison'
 import { SHOTS } from '~/utils/specialties'
 
 // Spanish only, like /verifactu-clinicas: "alternativa a PracticeHub" is a
 // search a Spanish clinic makes, and the copy leans on VeriFactu and on
 // Spanish competitors that mean nothing in /en or /fr.
 //
-// On the new layout, built from the home's pieces (components/hs). The words
-// are the ones in content/alternatives.ts and the table is still
-// utils/comparison.ts, so nothing said about another program changed.
+// Built from the home's pieces (components/hs). Everything but the frame comes
+// from content/alternatives.ts, sections and their order included, so that the
+// five pages are five pages and not one with the name swapped.
 definePageMeta({
   layout: 'kit',
   i18n: { locales: ['es'] },
@@ -24,34 +23,18 @@ if (!alternative) {
 }
 
 const c = useCopy()
-const cmp = computed(() => c('comparison'))
 const sp = computed(() => c('specialty.common'))
-const facts = computed(() => c('home.v2.facts') as string[])
 const demo = computed(() => c('site.demo') as string)
 const compare = computed(() => c('site.footer.compare') as string)
 const localePath = useLocalePath()
 
 const alts = computed<Record<string, string>>(() => ({ ...sp.value.alts, ...c('feature.common.alts') }))
-const hero = [SHOTS.dia, SHOTS.citas]
+const hero = alternative.shots.map(name => SHOTS[name])
 const crumb = `Alternativa a ${alternative.name}`
 
 // usePageSeo takes a string per locale; this page only ever renders in one.
 const onlyEs = (text: string): LocalisedText => ({ es: text, en: text, fr: text })
 
-// QuiroFlow against this one competitor, from the same flags as the
-// comparison page. The last row (published price) is left out: it is not a
-// feature.
-const rows = computed(() =>
-  (cmp.value.rows as string[]).slice(0, -1).map((feature, i) => ({
-    feature,
-    quiroflow: ROW_FLAGS[i].quiroflow,
-    competitor: ROW_FLAGS[i][alternative.competitor],
-  })),
-)
-const honest = [
-  [`Lo que ${alternative.name} hace bien`, alternative.strengths],
-  ['Cuándo puede seguir encajándote', alternative.stillFits],
-]
 const others = alternatives.filter(x => x.slug !== alternative.slug)
 
 usePageSeo({
@@ -103,62 +86,66 @@ usePageSeo({
         </div>
       </section>
 
-      <div class="hs-facts">
-        <ul class="wrap">
-          <li v-for="f in facts" :key="f">{{ f }}</li>
-        </ul>
-      </div>
+      <template v-for="b in alternative.blocks" :key="b.id">
+        <HsCards v-if="b.type === 'cards'" :id="b.id" :h2="b.h2" :items="b.items" />
 
-      <HsCards id="encaje" :h2="`${alternative.name}, con sus puntos fuertes`" :items="honest" />
+        <section v-else :id="b.id" class="section" :class="{ 'hs-tint': 'tint' in b && b.tint }" :aria-labelledby="`${b.id}-h`">
+          <div class="wrap hs-stack">
+            <div class="hs-stack hs-stack--tight">
+              <h2 :id="`${b.id}-h`" class="hs-h2">{{ b.h2 }}</h2>
+              <p v-if="'lead' in b && b.lead" class="hs-p">{{ b.lead }}</p>
+              <template v-if="b.type === 'text'">
+                <p v-for="p in b.paragraphs" :key="p" class="hs-p">{{ p }}</p>
+                <p v-if="b.link"><a class="link" :href="b.link.href">{{ b.link.label }}</a></p>
+              </template>
+            </div>
 
-      <section id="funcionalidades" class="section hs-tint" aria-labelledby="funcionalidades-h">
-        <div class="wrap hs-stack">
-          <div class="hs-stack hs-stack--tight">
-            <h2 id="funcionalidades-h" class="hs-h2">QuiroFlow frente a {{ alternative.name }}</h2>
-            <p class="hs-p">{{ cmp.subtitle }}</p>
-          </div>
-          <div class="hs-table hs-table--yn">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">{{ cmp.featureHeader }}</th>
-                  <th scope="col">QuiroFlow</th>
-                  <th scope="col">{{ alternative.name }}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="row in rows" :key="row.feature">
-                  <th scope="row">{{ row.feature }}</th>
-                  <td v-for="(on, i) in [row.quiroflow, row.competitor]" :key="i">
-                    <template v-if="on"><span class="hs-yes" aria-hidden="true">✓</span><span class="sr-only">{{ cmp.yes }}</span></template>
-                    <template v-else><span aria-hidden="true">—</span><span class="sr-only">{{ cmp.notShown }}</span></template>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="hs-note">{{ cmp.footnote }}</p>
-          <p><a class="link" :href="localePath('comparativa')">Ver la comparativa completa</a></p>
-        </div>
-      </section>
+            <template v-if="b.type === 'table'">
+              <div class="hs-table hs-table--alt" tabindex="0" role="region" :aria-labelledby="`${b.id}-h`">
+                <table role="table">
+                  <thead role="rowgroup">
+                    <tr role="row">
+                      <template v-for="(col, i) in b.cols" :key="i">
+                        <th v-if="col" scope="col" role="columnheader">{{ col }}</th>
+                        <td v-else role="cell" />
+                      </template>
+                    </tr>
+                  </thead>
+                  <tbody role="rowgroup">
+                    <tr v-for="row in b.rows" :key="row[0]" role="row">
+                      <th scope="row" role="rowheader">{{ row[0] }}</th>
+                      <td v-for="(cell, i) in row.slice(1)" :key="i" role="cell" :data-col="b.cols[i + 1]">{{ cell }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p v-if="b.note" class="hs-note">{{ b.note }}</p>
+            </template>
 
-      <section id="cambio" class="section" aria-labelledby="cambio-h">
-        <div class="wrap hs-price">
-          <div>
-            <h2 id="cambio-h" class="hs-h2">Cómo es el cambio desde {{ alternative.name }}</h2>
-            <p class="hs-p">{{ alternative.migration }}</p>
+            <ol v-else-if="b.type === 'steps'" class="hs-how">
+              <li v-for="(it, i) in b.items" :key="it[0]">
+                <span class="hs-how__n" aria-hidden="true">{{ i + 1 }}</span>
+                <div>
+                  <h3>{{ it[0] }}</h3>
+                  <p>{{ it[1] }}</p>
+                </div>
+              </li>
+            </ol>
           </div>
-          <a class="btn btn--primary" :href="localePath('cambiar-de-programa')">Ver cómo se cambia</a>
-        </div>
-      </section>
+        </section>
+      </template>
 
       <KitFaq
         id="preguntas"
-        :h2="`Preguntas frecuentes sobre ${alternative.name} y QuiroFlow`"
-        :lead="sp.faqLead"
+        :h2="`Preguntas sobre ${alternative.name} y QuiroFlow`"
+        :lead="alternative.faqLead"
         :items="alternative.faq"
         :link="{ href: BOOKING_URL, label: demo }"
       />
+
+      <div class="wrap">
+        <p class="hs-note hs-source">{{ alternative.source }} Si algo ha cambiado, escríbenos y lo corregimos.</p>
+      </div>
 
       <section class="hs-others" aria-label="Otras comparativas">
         <ul class="wrap">
@@ -169,10 +156,7 @@ usePageSeo({
         </ul>
       </section>
 
-      <HsCta
-        title="Pruébalo con los datos de tu clínica"
-        :line="`15 días de prueba sin tarjeta, con la migración incluida, o cuéntanos cómo trabajáis con ${alternative.name} y te enseñamos el cambio.`"
-      />
+      <HsCta :title="alternative.close.title" :line="alternative.close.line" />
     </div>
   </main>
 </template>
