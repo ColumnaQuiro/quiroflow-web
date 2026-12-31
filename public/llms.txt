@@ -55,11 +55,11 @@ Datos clave:
 
 ## Comparativas
 
-- [Alternativa a PracticeHub](https://quiroflow.com/alternativa-a-practicehub): VeriFactu, WhatsApp sin integraciones y migración por API
-- [Alternativa a Clinic Cloud](https://quiroflow.com/alternativa-a-clinic-cloud): para clínicas de terapia manual
-- [Alternativa a la agenda de Doctoralia](https://quiroflow.com/alternativa-a-doctoralia): directorio frente a programa de gestión
-- [Alternativa a DocFav](https://quiroflow.com/alternativa-a-docfav): precio por profesional, lista de espera, sala asignada y recepcionista con IA
-- [Alternativa a Clinni](https://quiroflow.com/alternativa-a-clinni): para clínicas con varios profesionales
+- [Alternativa a PracticeHub](https://quiroflow.com/alternativa-a-practicehub): qué cambia para un centro quiropráctico en España, precios por equipo y migración por API
+- [Alternativa a Clinic Cloud](https://quiroflow.com/alternativa-a-clinic-cloud): pagar por agenda o por profesional, y qué cubre cada uno en terapia manual
+- [Alternativa a la agenda de Doctoralia](https://quiroflow.com/alternativa-a-doctoralia): directorio frente a programa de gestión, qué incluye cada plan y cómo combinarlos
+- [Alternativa a DocFav](https://quiroflow.com/alternativa-a-docfav): precio según el equipo, en qué empatan y qué tiene cada uno
+- [Alternativa a Clinni](https://quiroflow.com/alternativa-a-clinni): cuándo compensa pagar más y cuándo no, con la cuenta hecha
 
 ## Guías
 
