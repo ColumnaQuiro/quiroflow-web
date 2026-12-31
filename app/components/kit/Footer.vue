@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { FEATURES } from '~/utils/features'
-import { BOOKING_URL, SIGNUP_URL } from '~/utils/links'
+import { BOOKING_URL, SIGNUP_URL, helpUrl } from '~/utils/links'
 import type { Locale } from '~/composables/useLocale'
 
 // footer.closing (taste-skill): row 1 the close (close-type, the main action
@@ -79,6 +79,7 @@ const localeHref = (l: Locale) => switchLocalePath(l) || localePath('index', l)
             <h3>{{ site.footer.company }}</h3>
             <ul>
               <li><a :href="localePath('recursos')">{{ site.footer.resources }}</a></li>
+              <li><a :href="helpUrl(locale)">{{ site.footer.help }}</a></li>
               <li><a :href="BOOKING_URL">{{ site.footer.demo }}</a></li>
               <li><a :href="`mailto:${CONTACT_EMAIL}`">{{ site.footer.write }}</a></li>
             </ul>

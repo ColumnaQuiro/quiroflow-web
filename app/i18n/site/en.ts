@@ -74,6 +74,7 @@ export const siteEn = {
       data: 'Your data',
       verifactuGuide: 'VeriFactu for clinics',
       resources: 'Resources',
+      help: 'Help centre',
       demo: 'Book a demo',
       write: 'Email us',
       privacy: 'Privacy',

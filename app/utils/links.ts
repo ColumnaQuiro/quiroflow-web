@@ -32,3 +32,7 @@ export const HOME_VIDEO_POSTER = '/video/quiroflow-dia.jpg'
 // developer portal's guide, which also links the privacy terms. The directory
 // listing itself is claude.ai/directory/connectors/quiroflow.
 export const AI_ASSISTANTS_DOCS_URL = 'https://developers.quiroflow.com/ai-assistants'
+
+// The help centre. It exists in Spanish and English; French readers get the
+// English one, and the link says so.
+export const helpUrl = (locale: string) => `https://learn.quiroflow.com/${locale === 'es' ? 'es/' : ''}`
