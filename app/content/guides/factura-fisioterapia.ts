@@ -17,6 +17,7 @@ export const PHYSIO_INVOICE: Guide = {
   seoTitle: 'Factura de fisioterapia: ¿lleva IVA? Ejemplo y datos | QuiroFlow',
   description: 'Cuándo una sesión de fisioterapia está exenta de IVA, cuándo lleva retención de IRPF, los datos que tiene que llevar la factura y qué cambia con VeriFactu.',
   crumb: 'Factura de fisioterapia',
+  video: 'factura',
   body: [
     { type: 'p', text: 'Casi todas las dudas de facturación de un fisioterapeuta se reducen a tres preguntas: si la sesión lleva IVA, si la factura lleva retención de IRPF y qué datos tiene que tener para ser válida. Aquí van las tres, con un ejemplo, y lo que cambia cuando el programa de facturación tenga que cumplir VeriFactu.' },
     { type: 'note', text: 'Es una guía general sobre la normativa estatal. Tu caso puede tener matices (territorio foral, sociedad o autónomo, venta de productos), así que confírmalo con tu gestoría.' },

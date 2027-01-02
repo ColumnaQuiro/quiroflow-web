@@ -142,6 +142,7 @@ usePageSeo({
         { name: CRUMB, url },
       ]),
       faqJsonLd(faqItems),
+      videoJsonLd('verifactu'),
     ],
   }),
 })
@@ -205,6 +206,8 @@ usePageSeo({
           </div>
         </div>
       </section>
+
+      <HsClipSection k="verifactu" />
 
       <section id="como-funciona" class="section hs-tint" aria-labelledby="como-funciona-h">
         <div class="wrap hs-stack">

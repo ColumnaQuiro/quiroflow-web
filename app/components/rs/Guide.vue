@@ -46,6 +46,7 @@ usePageSeo({
         { name: guide.crumb, url },
       ]),
       ...(guide.faq?.length ? [faqJsonLd(guide.faq)] : []),
+      ...(guide.video ? [videoJsonLd(guide.video)] : []),
     ],
   }),
 })
@@ -74,6 +75,7 @@ usePageSeo({
             </p>
             <h1 id="hero-h">{{ guide!.title }}</h1>
             <p class="hs-lead">{{ guide!.description }}</p>
+            <HsClip v-if="guide!.video" :k="guide!.video" />
             <div class="hs-article__body">
               <template v-for="(block, i) in guide!.body" :key="i">
                 <h2 v-if="block.type === 'h2'" :id="block.id">{{ block.text }}</h2>

@@ -26,6 +26,8 @@ const how = SHOTS[ft.how]
 const num = (i: number) => String(i + 1).padStart(2, '0')
 
 const specialties = computed(() => SPECIALTY_ORDER.map(k => ({ href: localePath(SPECIALTIES[k].route), name: sp.value.names[k], line: t.value.specialties.items[k] })))
+// Spanish narration, so Spanish only.
+const video = computed(() => (props.k === 'recepcionista' && locale.value === 'es' ? 'recepcionista' as const : null))
 const others = computed(() => [
   ...FEATURE_ORDER.filter(k => k !== props.k).map(k => ({ href: localePath(FEATURES[k].route), label: common.value.names[k] })),
   { href: localePath(featureRoute('verifactu', locale.value)), label: common.value.names.verifactu },
@@ -51,6 +53,7 @@ usePageSeo({
         { name: t.value.crumb, url },
       ]),
       faqJsonLd(faqItems.value),
+      ...(video.value ? [videoJsonLd(video.value)] : []),
     ],
   }),
 })
@@ -95,6 +98,8 @@ usePageSeo({
           <li v-for="f in facts" :key="f">{{ f }}</li>
         </ul>
       </div>
+
+      <HsClipSection v-if="video" :k="video" />
 
       <HsCards id="ventajas" :h2="t.benefits.h2" :items="t.benefits.items" />
       <HsCards id="incluye" :h2="t.features.h2" :items="t.features.items" tint />

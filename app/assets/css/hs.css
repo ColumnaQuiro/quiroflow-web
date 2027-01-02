@@ -204,3 +204,9 @@ footer.closing.closing--bare > .wrap { display: block; height: auto; }
 .hs .hs-article__body .hs-table td, .hs .hs-article__body .hs-table th { font-size: 15px; }
 .hs .hs-article__body .hs-table caption { caption-side: top; text-align: left; padding-bottom: 10px; }
 .hs .hs-article__body .hs-table td:last-child { min-width: 0; }
+
+/* The short explainers (components/hs/Clip.vue), in a guide's column or as a
+   section of a product page. */
+.hs .hs-clip { display: grid; gap: 10px; margin: 0; }
+.hs .hs-clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 12px; }
+.hs .hs-stack--clip { max-width: 960px; }

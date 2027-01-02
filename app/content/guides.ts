@@ -2,6 +2,7 @@ import { BEST_PHYSIO_SOFTWARE } from '~/content/guides/mejor-software-fisioterap
 import { PHYSIO_INVOICE } from '~/content/guides/factura-fisioterapia'
 import { PHYSIO_RECORDS } from '~/content/guides/historia-clinica-fisioterapia'
 import { WHATSAPP_REMINDERS } from '~/content/guides/recordatorio-citas-whatsapp'
+import type { VideoKey } from '~/utils/videos'
 
 /**
  * Guides in Spanish only. The posts in content/posts.ts exist in es, en and
@@ -44,6 +45,8 @@ export interface Guide {
   description: string
   /** A short line for the breadcrumb. */
   crumb: string
+  /** The explainer shown above the text, if the guide has one. */
+  video?: VideoKey
   body: GuideBlock[]
   faq?: { q: string; a: string }[]
   /** Pages to read next, shown under the article. */

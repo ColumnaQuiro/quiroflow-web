@@ -16,6 +16,7 @@ export const PHYSIO_RECORDS: Guide = {
   seoTitle: 'Historia clínica de fisioterapia: qué incluir y cuánto guardarla',
   description: 'Los apartados de una historia clínica de fisioterapia, de la anamnesis al alta, cuánto tiempo hay que conservarla, quién puede verla y cómo llevarla en digital.',
   crumb: 'Historia clínica de fisioterapia',
+  video: 'historia',
   body: [
     { type: 'p', text: 'La historia clínica es el registro de todo lo que pasa con un paciente en tu consulta: por qué vino, qué encontraste, qué hiciste y cómo evolucionó. Además de ser una herramienta de trabajo, es una obligación legal para cualquier profesional sanitario, también para el fisioterapeuta que trabaja solo.' },
 
