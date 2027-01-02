@@ -16,6 +16,7 @@ export const WHATSAPP_REMINDERS: Guide = {
   seoTitle: 'Recordatorio de citas por WhatsApp: gratis o automático',
   description: 'Las tres formas de recordar las citas por WhatsApp en una clínica, qué cuesta cada una, cuándo enviarlos y plantillas de mensaje listas para copiar.',
   crumb: 'Recordatorio de citas por WhatsApp',
+  video: 'recordatorios',
   body: [
     { type: 'p', text: 'Un paciente lee un WhatsApp en minutos y lo contesta; un email puede tardar días en abrirse. Por eso cada vez más clínicas recuerdan las citas por WhatsApp. Hay tres maneras de hacerlo, de la gratuita y manual a la automática, y la elección depende sobre todo de cuántas citas tienes al día.' },
 

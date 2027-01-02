@@ -35,6 +35,8 @@ const MORE: Partial<Record<SpecialtyKey, { href: string; label: string }[]>> = {
   quiro: [{ href: '/recursos/programas-gestion-clinica-quiropractica', label: 'Comparativa de programas de quiropráctica' }],
 }
 const more = computed(() => (locale.value === 'es' ? MORE[props.k] ?? [] : []))
+// Spanish narration, so Spanish only.
+const video = computed(() => (props.k === 'fisio' && locale.value === 'es' ? 'fisioterapia' as const : null))
 const others = computed(() => SPECIALTY_ORDER.filter(k => k !== props.k).map(k => ({ href: localePath(SPECIALTIES[k].route), label: common.value.names[k] })))
 
 // The FAQ schema lists exactly the questions shown on the page, and the
@@ -55,6 +57,7 @@ usePageSeo({
         { name: t.value.crumb, url },
       ]),
       faqJsonLd(faqItems.value),
+      ...(video.value ? [videoJsonLd(video.value)] : []),
     ],
   }),
 })
@@ -95,6 +98,8 @@ usePageSeo({
           <li v-for="f in facts" :key="f">{{ f }}</li>
         </ul>
       </div>
+
+      <HsClipSection v-if="video" :k="video" />
 
       <HsCards id="problemas" :h2="t.problems.h2" :items="t.problems.items" />
       <HsCards id="ventajas" :h2="t.benefits.h2" :items="t.benefits.items" tint />
